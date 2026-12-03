@@ -1,5 +1,6 @@
 ---
 source: crates/visusys-cli/tests/snapshots.rs
+assertion_line: 73
 expression: snap(&v)
 ---
 {
@@ -335,12 +336,12 @@ expression: snap(&v)
       "ok": true
     },
     {
-      "detail": "4 fields, 11 elements, 52427 bytes, lint clean",
+      "detail": "4 fields, 11 elements, 55250 bytes, lint clean",
       "name": "generate: faceplate -> payload -> decode",
       "ok": true
     },
     {
-      "detail": "group of 4 parts, 7743 bytes, lint clean",
+      "detail": "group of 4 parts, 7839 bytes, lint clean",
       "name": "generate: composite button -> payload -> decode",
       "ok": true
     }

@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use visusys_model::props::{self, PropKind};
 use visusys_model::value::{ColorValue, FontValue, Gradient, Point};
 use visusys_model::{Element, PropValue};
-use visusys_schema::{PanelNode, Repository, Schema, property_id};
+use visusys_schema::{PanelNode, Repository, Resolution, Schema, property_id};
 
 use crate::errors;
 
@@ -91,9 +91,31 @@ fn example(repo: &Repository, type_name: &str, hit: &(Vec<String>, u32)) -> Stri
     }
 }
 
+/// `a > B/c ` → `a/b/c` (case, blanks and the separator kind ignored).
+fn key_norm(s: &str) -> String {
+    s.replace('>', "/")
+        .split('/')
+        .map(norm)
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join("/")
+}
+
+/// Whether `id` is a member of `type_name` itself (its descriptor, a
+/// dynamic-array element or a synthetic member) — not a member that only
+/// another element type declares.
+pub fn is_own_member(repo: &Repository, type_name: &str, id: u32) -> bool {
+    matches!(
+        repo.resolve(type_name, id).map(|r| r.how),
+        Some(Resolution::Descriptor | Resolution::ArrayElement { .. } | Resolution::Synthetic)
+    )
+}
+
 /// Resolves a property given as numeric id, member path or Properties-panel
 /// label path (`Colors/Normal state/Fill color`, `>` also separates, case
-/// does not matter; a unique last label is enough).
+/// does not matter). Order: id, the exact label path, a member path of the
+/// type itself, a unique label-path suffix. Ambiguous and unknown keys are
+/// refused with the candidates.
 pub fn resolve_key(
     repo: &Repository,
     type_name: &str,
@@ -107,78 +129,81 @@ pub fn resolve_key(
             .map_err(|_| errors::input(format!("property id {k:?} is out of range")))?;
         return Ok(describe_ref(repo, type_name, id, lang));
     }
-    // member path
-    if !k.contains(['/', '>', ' ']) {
-        let id = property_id(k);
-        let known = repo.resolve(type_name, id).is_some()
-            || repo
-                .element(type_name)
-                .is_some_and(|t| t.member_by_path(k).is_some());
-        if known {
-            return Ok(describe_ref(repo, type_name, id, lang));
-        }
-    }
-    // label path
     let mut all = Vec::new();
     if let Some(panel) = repo.panel(type_name, lang) {
         collect_paths(&panel, &mut Vec::new(), &mut all);
     }
-    let wanted: Vec<String> = k
-        .split(['/', '>'])
-        .map(norm)
-        .filter(|s| !s.is_empty())
-        .collect();
-    if !wanted.is_empty() {
-        let matches = |p: &[String], n: usize| {
-            p.len() >= n
-                && p[p.len() - n..]
-                    .iter()
-                    .map(|s| norm(s))
-                    .eq(wanted[wanted.len() - n..].iter().cloned())
-        };
-        // 1. the exact label path; 2. a unique label-path suffix
-        let exact: Vec<&(Vec<String>, u32)> = all
-            .iter()
-            .filter(|(p, _)| p.len() == wanted.len() && matches(p, wanted.len()))
-            .collect();
-        let hits = if exact.is_empty() {
-            all.iter()
-                .filter(|(p, _)| matches(p, wanted.len()))
-                .collect()
-        } else {
-            exact
-        };
-        let hits = unique_ids(hits);
-        if hits.len() == 1 {
-            return Ok(describe_ref(repo, type_name, hits[0].1, lang));
+    let want = key_norm(k);
+    let ambiguous = |hits: &[&(Vec<String>, u32)]| {
+        errors::input_hint(
+            format!(
+                "property {k:?} is ambiguous for {type_name}: {}",
+                candidates(repo, type_name, hits)
+            ),
+            format!(
+                "give the full label path or the member path, e.g. {}",
+                example(repo, type_name, hits[0])
+            ),
+        )
+    };
+    // 1. the exact label path (labels may contain '/' themselves)
+    let exact = unique_ids(
+        all.iter()
+            .filter(|(p, _)| !want.is_empty() && key_norm(&p.join("/")) == want)
+            .collect(),
+    );
+    match exact.len() {
+        0 => {}
+        1 => return Ok(describe_ref(repo, type_name, exact[0].1, lang)),
+        _ => return Err(ambiguous(&exact)),
+    }
+    // 2. a member path of this type (a member that only another type
+    // declares does not count: setting it would have no visible effect)
+    if !k.contains(['/', '>', ' ']) {
+        let id = property_id(k);
+        let by_path = repo
+            .element(type_name)
+            .and_then(|t| t.member_by_path(k))
+            .map(|m| m.id);
+        if let Some(id) = by_path.or(is_own_member(repo, type_name, id).then_some(id)) {
+            return Ok(describe_ref(repo, type_name, id, lang));
         }
-        if hits.len() > 1 {
-            return Err(errors::input_hint(
-                format!(
-                    "property {k:?} is ambiguous for {type_name}: {}",
-                    candidates(repo, type_name, &hits)
-                ),
-                format!(
-                    "give the full label path or the member path, e.g. {}",
-                    example(repo, type_name, hits[0])
-                ),
-            ));
-        }
-        // nothing matched: offer the properties with the same last label
-        let near = unique_ids(all.iter().filter(|(p, _)| matches(p, 1)).collect());
-        if !near.is_empty() {
-            return Err(errors::input_hint(
-                format!(
-                    "{type_name} has no property {k:?}; properties named {:?}: {}",
-                    wanted[wanted.len() - 1],
-                    candidates(repo, type_name, &near)
-                ),
-                format!(
-                    "give one of these label paths or member paths, e.g. {}",
-                    example(repo, type_name, near[0])
-                ),
-            ));
-        }
+    }
+    // 3. a unique label-path suffix ("Fill color" if only one exists)
+    let suffix = unique_ids(
+        all.iter()
+            .filter(|(p, _)| {
+                !want.is_empty()
+                    && (1..p.len()).any(|n| key_norm(&p[p.len() - n..].join("/")) == want)
+            })
+            .collect(),
+    );
+    match suffix.len() {
+        0 => {}
+        1 => return Ok(describe_ref(repo, type_name, suffix[0].1, lang)),
+        _ => return Err(ambiguous(&suffix)),
+    }
+    // nothing matched: offer the properties with the same last label
+    let near = unique_ids(
+        all.iter()
+            .filter(|(p, _)| {
+                let last = p.last().map(|l| key_norm(l)).unwrap_or_default();
+                !last.is_empty() && (want == last || want.ends_with(&format!("/{last}")))
+            })
+            .collect(),
+    );
+    if !near.is_empty() {
+        return Err(errors::input_hint(
+            format!(
+                "{type_name} has no property {k:?}; properties named {:?}: {}",
+                near[0].0.last().cloned().unwrap_or_default(),
+                candidates(repo, type_name, &near)
+            ),
+            format!(
+                "give one of these label paths or member paths, e.g. {}",
+                example(repo, type_name, near[0])
+            ),
+        ));
     }
     Err(errors::input_hint(
         format!("{type_name} has no property {k:?}"),
@@ -517,6 +542,82 @@ pub fn parse_value(schema: &Schema, e: &Element, id: u32, text: &str) -> anyhow:
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every label the Properties panel shows, for every element type,
+    /// resolves (full path and last label alone) to its row or is refused as
+    /// ambiguous — never "no property". Checks the built-in schema and, when
+    /// present, the installed CODESYS profile.
+    fn audit_labels(repo: &Repository, source: &str) {
+        let mut bad = Vec::new();
+        let mut checked = 0usize;
+        for t in repo.elements() {
+            let ty = &t.type_name;
+            let Some(panel) = repo.panel(ty, "en") else {
+                continue;
+            };
+            let mut all = Vec::new();
+            collect_paths(&panel, &mut Vec::new(), &mut all);
+            for (path, id) in &all {
+                for key in [path.join("/"), path.last().cloned().unwrap_or_default()] {
+                    checked += 1;
+                    match resolve_key(repo, ty, &key, "en") {
+                        Ok(r) if r.id == *id => {}
+                        Ok(r) => {
+                            // the same label path on another row: only
+                            // acceptable for the bare last label
+                            let same = all.iter().any(|(p, i)| {
+                                *i == r.id && key_norm(&p.join("/")) == key_norm(&key)
+                            });
+                            let suffix = key != path.join("/");
+                            if !(same || suffix) {
+                                bad.push(format!("{ty}: {key:?} -> {} instead of {id}", r.id));
+                            }
+                        }
+                        Err(e) if e.to_string().contains("ambiguous") => {}
+                        Err(e) => bad.push(format!("{ty}: {key:?}: {e}")),
+                    }
+                }
+            }
+        }
+        assert!(checked > 1000, "{source}: only {checked} labels checked");
+        assert!(
+            bad.is_empty(),
+            "{source}: {} label(s) fail:\n{}",
+            bad.len(),
+            bad.join("\n")
+        );
+    }
+
+    #[test]
+    fn every_panel_label_resolves_builtin() {
+        let s = Schema::builtin().unwrap();
+        audit_labels(&s.repository, "builtin");
+    }
+
+    #[test]
+    fn every_panel_label_resolves_installed() {
+        match Schema::load_installed() {
+            Ok(s) => audit_labels(&s.repository, "installed"),
+            Err(e) => eprintln!("skipped: no installed CODESYS profile ({e})"),
+        }
+    }
+
+    #[test]
+    fn label_wins_over_a_member_of_another_type() {
+        // "Value" is the meter's main variable; its hash is also the id of a
+        // member that only another element type declares
+        for s in [
+            Some(Schema::builtin().unwrap()),
+            Schema::load_installed().ok(),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            let r = resolve_key(&s.repository, "VisuFbElemMeter360", "Value", "en").unwrap();
+            assert_eq!(r.id, 2216112);
+            assert!(is_own_member(&s.repository, "VisuFbElemMeter360", r.id));
+        }
+    }
 
     #[test]
     fn ints() {

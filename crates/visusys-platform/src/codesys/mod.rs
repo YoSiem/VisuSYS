@@ -27,7 +27,7 @@ pub mod toolbar;
 
 pub use discovery::{
     IdeInstallation, IdeVersion, ProfileToolbar, default_program_files_roots,
-    discover_installations, toolbar_files,
+    discover_installations, profile_toolbar, toolbar_files,
 };
 pub use install::{
     InstallOptions, IntegrationState, IntegrationTarget, UninstallOptions, check, install,
@@ -114,7 +114,7 @@ pub const OPEN_COMMAND: CommandSpec = CommandSpec {
 pub const IMPORT_COMMAND: CommandSpec = CommandSpec {
     key: "import",
     name: "VisuSYS Import",
-    desc: "Import new visualization pages from the VisuSYS outbox (experimental)",
+    desc: "Import or update visualization pages from the VisuSYS outbox (experimental)",
     script: "visusys_import.py",
     toolbar: false,
 };

@@ -42,6 +42,11 @@ enum DocOut {
     Whole(Kind),
 }
 
+/// The page that receives the generated elements.
+fn page_name(out: &GenOut) -> &str {
+    out.page_name.as_deref().unwrap_or("VisuSYS_Page")
+}
+
 fn new_doc(ctx: &Ctx, out: &GenOut, pages: &[String]) -> anyhow::Result<(Document, PageId)> {
     let schema = ctx.schema()?;
     let mut doc = Document::new(schema);
@@ -49,15 +54,16 @@ fn new_doc(ctx: &Ctx, out: &GenOut, pages: &[String]) -> anyhow::Result<(Documen
         doc.set_guid_generator(GuidGen::seeded(s));
     }
     let mut names: Vec<String> = pages.to_vec();
-    if !names.iter().any(|n| n.eq_ignore_ascii_case(&out.page_name)) {
-        names.insert(0, out.page_name.clone());
+    let host = page_name(out);
+    if !names.iter().any(|n| n.eq_ignore_ascii_case(host)) {
+        names.insert(0, host.to_string());
     }
     let mut target = None;
     for n in &names {
         let (pid, _) = doc
             .add_page(n, (1024, 768))
             .map_err(|e| errors::input(format!("page {n:?}: {e}")))?;
-        if n.eq_ignore_ascii_case(&out.page_name) {
+        if n.eq_ignore_ascii_case(host) {
             target = Some(pid);
         }
     }
@@ -172,6 +178,23 @@ fn faceplate(ctx: &Ctx, a: FaceplateArgs) -> anyhow::Result<()> {
             "give --instance PLC_PRG.fbPump1 (or --as-frame with --type)",
         ));
     }
+    // Frames: --instance first, then --frame-instances, duplicates dropped
+    let mut frame_instances: Vec<String> = Vec::new();
+    if a.as_frame {
+        for i in a.instance.iter().chain(a.frame_instances.iter()) {
+            let i = i.trim();
+            if !i.is_empty() && !frame_instances.iter().any(|f| f.eq_ignore_ascii_case(i)) {
+                frame_instances.push(i.to_string());
+            }
+        }
+    }
+    if a.as_frame && frame_instances.is_empty() && a.out.page_name.is_some() {
+        return Err(errors::input_hint(
+            "--page-name has no effect here: plain --as-frame writes only the frame visualization",
+            "name it with --visu-name, or give --instance / --frame-instances to place Frames on \
+             --page-name",
+        ));
+    }
     let (mut doc, page) = new_doc(ctx, &a.out, &[])?;
     let type_label = a
         .type_name
@@ -198,17 +221,25 @@ fn faceplate(ctx: &Ctx, a: FaceplateArgs) -> anyhow::Result<()> {
             visu_name: a.visu_name.clone().unwrap_or_else(|| format!("FP_{base}")),
             parameter: a.parameter.clone().unwrap_or_else(|| "inst".to_string()),
         }),
-        // --as-frame --instance X: the frame visualization plus a Frame for X
-        frame_instances: match (&a.instance, a.frame_instances.is_empty()) {
-            (Some(i), true) if a.as_frame => vec![i.clone()],
-            _ => a.frame_instances.clone(),
-        },
+        frame_instances,
         frame_layout: FrameLayout {
             columns: a.frame_columns.max(1),
             ..Default::default()
         },
         ..Default::default()
     };
+    let host_clash = |spec: &FaceplateSpec| match &spec.frame {
+        Some(f) if f.visu_name.eq_ignore_ascii_case(page_name(&a.out)) => Err(errors::input_hint(
+            format!(
+                "the frame visualization {:?} would have the name of the page that receives \
+                     the Frames (--page-name)",
+                f.visu_name
+            ),
+            "choose another --page-name or --visu-name",
+        )),
+        _ => Ok(()),
+    };
+    host_clash(&spec)?;
     let mut fp = generate::faceplate(&doc, Some(page), &index, &spec).map_err(edit_err)?;
     // --as-frame --instance without --type / --visu-name: name the frame
     // visualization after the resolved type (FP_FB_Pump, not FP_fbPump)
@@ -218,6 +249,7 @@ fn faceplate(ctx: &Ctx, a: FaceplateArgs) -> anyhow::Result<()> {
             let name = format!("FP_{ty}");
             if f.visu_name != name {
                 f.visu_name = name;
+                host_clash(&spec)?;
                 fp = generate::faceplate(&doc, Some(page), &index, &spec).map_err(edit_err)?;
             }
         }
@@ -270,7 +302,7 @@ fn faceplate(ctx: &Ctx, a: FaceplateArgs) -> anyhow::Result<()> {
             Some(n) if stamped => format!(
                 " as frame visualization {n:?}, {} Frame(s) on {:?}",
                 fp.frames.len(),
-                a.out.page_name
+                page_name(&a.out)
             ),
             Some(n) => format!(" as frame visualization {n:?}"),
             None => String::new(),
@@ -357,8 +389,8 @@ fn frames(ctx: &Ctx, a: FramesArgs) -> anyhow::Result<()> {
         (Some(p), Some(k)) => (super::page_of(&doc, Some(p))?, DocOut::Whole(k)),
         _ => {
             let (p, _) = doc
-                .add_page(&a.out.page_name, (1024, 768))
-                .map_err(|e| errors::input(format!("page {:?}: {e}", a.out.page_name)))?;
+                .add_page(page_name(&a.out), (1024, 768))
+                .map_err(|e| errors::input(format!("page {:?}: {e}", page_name(&a.out))))?;
             (p, DocOut::Page)
         }
     };
@@ -584,52 +616,190 @@ fn nav_bar(ctx: &Ctx, a: NavBarArgs) -> anyhow::Result<()> {
         gap: a.gap,
         vertical: a.vertical,
     };
-    let (mut doc, page, whole) = match &a.from {
+    let (mut doc, page, plan, doc_out) = match &a.from {
+        // a file: the bar goes on one of its pages (--page-name, else
+        // --current, else the first) and links all its visualization pages
         Some(f) => {
             let schema = ctx.schema()?;
             let l = input::load(f, &schema)?;
-            let Body::Doc(d) = l.body else {
+            let Body::Doc(mut d) = l.body else {
                 return Err(errors::input(
                     "--from needs a file with pages (.export, .xml, .visusys)",
                 ));
             };
-            let p = super::page_of(&d, a.current.as_deref())?;
-            (d, p, Some(l.kind))
-        }
-        None => {
-            let mut out = a.out.clone();
-            let cur = a.current.clone().or_else(|| a.pages.first().cloned());
-            if let Some(c) = &cur {
-                out.page_name = c.clone();
+            if let Some(s) = a.out.seed {
+                d.set_guid_generator(GuidGen::seeded(s));
             }
-            let (d, p) = new_doc(ctx, &out, &a.pages)?;
-            (d, p, None)
+            let host = a.out.page_name.as_deref().or(a.current.as_deref());
+            let p = super::page_of(&d, host)?;
+            let items = nav_items(
+                d.pages()
+                    .iter()
+                    .filter(|p| p.usage_type() == visusys_model::UsageType::Visualization)
+                    .map(|p| p.name().to_string()),
+            );
+            let cur = match &a.current {
+                Some(c) => Some(c.clone()),
+                None => d.page(p).map(|p| p.name().to_string()),
+            };
+            let plan = nav_plan(&d, p, &items, cur.as_deref(), &layout)?;
+            (d, p, plan, DocOut::Whole(l.kind))
+        }
+        // page names: the bar goes on --page-name
+        None => {
+            let items = nav_items(a.pages.iter().cloned());
+            let (d, p) = new_doc(ctx, &a.out, &[])?;
+            let host = page_name(&a.out);
+            let cur = a.current.clone().or_else(|| {
+                items
+                    .iter()
+                    .find(|n| n.eq_ignore_ascii_case(host))
+                    .or(items.first())
+                    .cloned()
+            });
+            let plan = nav_plan(&d, p, &items, cur.as_deref(), &layout)?;
+            (d, p, plan, DocOut::Page)
         }
     };
-    let plan = generate::navigation_bar(&doc, page, &layout).map_err(edit_err)?;
-    let (ids, _) = apply(&mut doc, &plan)?;
-    let names: Vec<String> = doc
-        .pages()
-        .iter()
-        .filter(|p| p.usage_type() == visusys_model::UsageType::Visualization)
+    // a button that shows a visualization with interface parameters
+    // (a frame visualization) leaves them unassigned
+    let index = match &a.symbols {
+        Some(p) => Some(build(&load_source(p)?).1),
+        None => None,
+    };
+    let mut parameterized = Vec::new();
+    for n in &plan.2 {
+        let params: Vec<String> = match doc.page_by_name(n) {
+            Some(p) => visusys_model::frames::interface_frame_parameters(p.interface())
+                .into_iter()
+                .map(|p| p.name)
+                .collect(),
+            None => index
+                .as_ref()
+                .and_then(|ix| {
+                    ix.app()
+                        .visus
+                        .iter()
+                        .find(|v| v.name.eq_ignore_ascii_case(n))
+                })
+                .map(|v| {
+                    v.interface
+                        .iter()
+                        .filter(|m| {
+                            matches!(
+                                m.section,
+                                visusys_symbols::ast::VarKind::Input
+                                    | visusys_symbols::ast::VarKind::InOut
+                            )
+                        })
+                        .map(|m| m.name.clone())
+                        .collect()
+                })
+                .unwrap_or_default(),
+        };
+        if !params.is_empty() {
+            ctx.out.warn(format!(
+                "nav-bar: {n:?} has interface parameters ({}); a button that shows it leaves \
+                 them unassigned and CODESYS does not download it with the application; show \
+                 it in a Frame instead",
+                params.join(", ")
+            ));
+            parameterized.push(n.clone());
+        }
+    }
+    let (ids, _) = apply(&mut doc, &plan.0)?;
+    let host = doc
+        .page(page)
         .map(|p| p.name().to_string())
-        .collect();
+        .unwrap_or_default();
     let report = json!({
         "generator": "nav-bar",
-        "current": doc.page(page).map(|p| p.name().to_string()),
-        "buttons": names,
+        "page": host,
+        "current": plan.1,
+        "buttons": plan.2,
+        "parameterized": parameterized,
     });
     let text = format!(
-        "{} navigation bar with {} button(s) ({}) on {:?}\n",
+        "{} navigation bar with {} button(s) ({}) on {:?}{}\n",
         style::ok("generated"),
         ids.len(),
-        names.join(", "),
-        doc.page(page)
-            .map(|p| p.name().to_string())
+        plan.2.join(", "),
+        host,
+        plan.1
+            .as_deref()
+            .map(|c| format!(", {c:?} highlighted"))
             .unwrap_or_default()
     );
-    let doc_out = whole.map_or(DocOut::Page, DocOut::Whole);
     deliver(ctx, &mut doc, page, &ids, &a.out, doc_out, report, text)
+}
+
+/// Trimmed, non-empty, case-insensitively unique page names.
+fn nav_items(names: impl Iterator<Item = String>) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for n in names {
+        let n = n.trim().to_string();
+        if !n.is_empty() && !out.iter().any(|o| o.eq_ignore_ascii_case(&n)) {
+            out.push(n);
+        }
+    }
+    out
+}
+
+/// One button per page (`current` primary, the rest secondary); returns the
+/// plan, the highlighted page and the captions.
+fn nav_plan(
+    doc: &Document,
+    page: PageId,
+    items: &[String],
+    current: Option<&str>,
+    layout: &BarLayout,
+) -> anyhow::Result<(Plan, Option<String>, Vec<String>)> {
+    if items.is_empty() {
+        return Err(errors::input("no pages for the navigation bar"));
+    }
+    let cur = match current {
+        Some(c) => Some(
+            items
+                .iter()
+                .find(|n| n.eq_ignore_ascii_case(c.trim()))
+                .cloned()
+                .ok_or_else(|| {
+                    errors::input_hint(
+                        format!("--current {c:?} is not one of the pages"),
+                        format!("pages: {}", items.join(", ")),
+                    )
+                })?,
+        ),
+        None => None,
+    };
+    let mut els = Vec::with_capacity(items.len());
+    for (k, n) in items.iter().enumerate() {
+        let preset = if cur.as_deref() == Some(n.as_str()) {
+            ButtonPreset::Primary
+        } else {
+            ButtonPreset::Secondary
+        };
+        let k = k as i32;
+        let r = if layout.vertical {
+            Rect::new(
+                layout.origin.x,
+                layout.origin.y + k * (layout.height + layout.gap),
+                layout.width,
+                layout.height,
+            )
+        } else {
+            Rect::new(
+                layout.origin.x + k * (layout.width + layout.gap),
+                layout.origin.y,
+                layout.width,
+                layout.height,
+            )
+        };
+        let b = CompositeButton::preset(preset, n, r, ButtonAction::ChangeVisu(n.clone()));
+        els.push(generate::composite_button_element(doc.repo(), &b).map_err(edit_err)?);
+    }
+    let plan = generate::insert_plan("Insert navigation bar", page, els);
+    Ok((plan, cur, items.to_vec()))
 }
 
 fn parse_column(s: &str) -> anyhow::Result<GridColumn> {

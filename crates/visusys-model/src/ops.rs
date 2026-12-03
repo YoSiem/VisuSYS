@@ -76,9 +76,18 @@ pub(crate) fn insert_detached(
             index.unwrap_or(len).min(len),
         )
     };
+    let taken: std::collections::HashSet<visusys_archive::Guid> = {
+        let p = tx.page(page)?;
+        p.all_ids()
+            .into_iter()
+            .filter_map(|i| p.element(i).and_then(Element::guid))
+            .chain(std::iter::once(p.guid()))
+            .collect()
+    };
     page::assign_identity(
         &mut elems,
         owner,
+        &taken,
         &mut tx.doc.guids,
         &mut next_id,
         &mut next_n,

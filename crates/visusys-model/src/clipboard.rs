@@ -93,6 +93,7 @@ pub fn elements_to_payload(
     };
     let mut roots = Vec::with_capacity(elems.len());
     let mut map = std::collections::HashMap::new();
+    let mut split = None;
     if opts.fresh_identity {
         // New GUIDs must not repeat any GUID already in the payload: with the
         // same seed as the document, the generator replays the page GUID
@@ -106,26 +107,30 @@ pub fn elements_to_payload(
         if let Some(g) = editor {
             used.insert(g);
         }
-        let mut old = Vec::new();
+        // GUIDs shared by several elements (stamped from one template) get
+        // one fresh GUID per element; unique ones are remapped consistently
+        let mut count = std::collections::HashMap::new();
         for e in elems {
-            e.node().walk(&mut |n| {
-                if n.type_name() == Some(ids::class::ELEMENT)
-                    && let Some(g) = n
-                        .field("VisualElementIdentification")
-                        .and_then(Node::as_guid)
-                    && !g.is_nil()
-                {
-                    old.push(g);
-                }
-            });
+            crate::page::count_guids(e.node(), &mut count);
         }
-        for g in old {
-            map.entry(g)
-                .or_insert_with(|| guidgen.next_unused(&mut used));
+        let mut keys: Vec<Guid> = count
+            .iter()
+            .filter(|(g, n)| **n == 1 && !g.is_nil())
+            .map(|(g, _)| *g)
+            .collect();
+        keys.sort();
+        for g in keys {
+            map.insert(g, guidgen.next_unused(&mut used));
         }
+        split = Some((count, used));
     }
     for e in elems {
         let mut node = Form::Binary.convert(e.node())?;
+        if let Some((count, used)) = split.as_mut() {
+            crate::page::split_shared(&mut node, count, &mut guidgen, used);
+        }
+        // CODESYS drops a pasted element whose text lacks its text id
+        crate::element::normalize_text_ids_node(&mut node);
         for (from, to) in &map {
             tree::replace_guid(&mut node, *from, *to);
         }

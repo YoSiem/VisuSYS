@@ -96,6 +96,13 @@ A property can be named in three ways (all case-insensitive):
 * the **member path**: `m_StaticPosition.iX`, `m_StaticColors.NormalColors.dwFillColor`;
 * the numeric **property id**: `2812299069`.
 
+Resolution order: numeric id, exact label path, member path of the element type itself, unique
+label-path suffix. A member that only another element type declares is never used, and
+`new --set` refuses any id the type does not have, so no assignment is dropped silently
+(`new Meter --set "Value=PLC_PRG.rActual"` binds the meter's *Value*). Labels follow the IDE:
+a hidden pointer around a single *Variable* row lends it its label (Scrollbar *Minimum value*,
+*Maximum value*, *Page size*; Lamp *Blink interval*).
+
 `visusys-cli schema show <type>` lists all three for every row.
 
 Values:
@@ -262,7 +269,9 @@ variables are checked and references to project variables are not reported. Rule
 symbols, a text measurer or the list of all visualizations are skipped and listed as such;
 `--complete` says the file holds every visualization of the project. The fixes include
 "Update frame parameters" (`frame-parameter-mismatch`: Frames whose stored parameters no
-longer match the referenced visualization's interface). Text overflow is measured with GDI+ (feature `render`;
+longer match the referenced visualization's interface). `action-target-has-parameters` warns
+about a button that shows a frame visualization (one with `VAR_INPUT` / `VAR_IN_OUT`
+parameters). Text overflow is measured with GDI+ (feature `render`;
 `--no-measure` skips it). `--fix` applies the automatic fixes one at a time, re-checks after
 each, and writes the result (`-o` or `--in-place`, same formats as `convert`).
 
@@ -288,7 +297,9 @@ each, and writes the result (`-o` or `--in-place`, same formats as `convert`).
 
 & $cli generate button --preset danger --text Stop --action toggle:GVL.xStop --size 140x44 --copy
 & $cli generate nav-bar --pages Overview,Pumps,Alarms --current Pumps --vertical --copy
-& $cli generate nav-bar --from Plant.export --current Pumps -o Plant_nav.export
+# the bar on a page of its own (imported as NavPage)
+& $cli generate nav-bar --pages Overview,Pumps,Alarms --page-name NavPage -o Nav.export
+& $cli generate nav-bar --from Plant.export --page-name Pumps -o Plant_nav.export
 & $cli generate array-grid --array GVL.aMotors --first 1 --last 8 `
     --column "Run=xRun;%d;50" --column "Speed=rSpeed;%.0f;80;numpad" --copy
 ```
@@ -301,6 +312,35 @@ the Frames); `-o` writes `.bin`, `.export` (the page as a new object; with
 `nav-bar --from` or `frames --page` the whole edited file) or `.visusys`. `--copy` and `-o`
 can be combined. Each Frame gets its instance assigned to the first `VAR_IN_OUT` parameter
 (else the first parameter).
+
+Rules shared by all generators:
+
+* `--page-name` names the page that receives the generated elements, which is the page written
+  to `.export` / `.visusys` (default `VisuSYS_Page`). With `nav-bar --from` it picks the page
+  of the file (default: `--current`, else the first page). With plain `faceplate --as-frame`,
+  where only the frame visualization is written, it is refused; name that page with
+  `--visu-name`. It may not equal the frame visualization's name.
+* `faceplate --as-frame` places Frames for `--instance` first, then for `--frame-instances`,
+  with duplicates dropped (case-insensitive). `--instance X --frame-instances Y,Z` gives three
+  Frames: X, Y, Z.
+* `nav-bar --pages` makes one button per listed page. The highlighted button is `--current`,
+  else `--page-name` when it is one of the pages, else the first. `--current` must be one of
+  the pages. `navigation-bar` is an alias.
+* `nav-bar` warns on stderr (exit code stays 0) about a page with interface parameters (a
+  frame visualization such as `FP_*`). It knows the interfaces from `--from`, or from
+  `--symbols` / `VISUSYS_SYMBOLS`. A button that shows such a page leaves its parameters
+  unassigned, and CODESYS does not download that visualization with the application. Show it
+  in a Frame instead. The lint rule `action-target-has-parameters` reports the same.
+* Every flag a generator accepts changes its output (the test suite checks this per
+  generator); flags that would have no effect are refused (`--frame-columns` without
+  `--as-frame`, `frames --page` together with `--page-name`).
+
+**`--seed` is for tests only.** `new`, `convert`, `clipboard` and `generate` accept a hidden
+`--seed N`. It makes the GUIDs deterministic, so the output is byte-identical between runs, and
+prints the warning "deterministic identities: for tests only, do not import into a real
+project". Files made with the same seed share dozens of identities: element ids, generated
+code objects, even page GUIDs. Two such pages in one CODESYS project break the build (live
+run 5). Never use `--seed` for files you import.
 
 ### Rename a variable everywhere
 
@@ -877,9 +917,6 @@ Options:
           [default: auto]
           [possible values: auto, always, never]
 
-      --seed <N>
-          Seed for generated GUIDs (reproducible output)
-
       --page-name <NAME>
           Page name when the input is a clipboard payload
 
@@ -1156,9 +1193,6 @@ Options:
           [default: auto]
           [possible values: auto, always, never]
 
-      --seed <N>
-          Seed for the fresh element GUIDs
-
       --schema <SCHEMA>
           Element schema: auto = the installed CODESYS profile if present, else the built-in 4.10.0.0 snapshot
 
@@ -1351,9 +1385,6 @@ Options:
           Page name for .export / .visusys output
 
           [default: VisuSYS_Page]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help
@@ -2206,7 +2237,7 @@ Options:
           Name of the VAR_IN_OUT parameter (default: inst)
 
       --frame-instances <PATHS>
-          With --as-frame: also place one Frame per instance (comma-separated) on the page, each with its instance assigned to the parameter
+          With --as-frame: also place one Frame per instance (comma-separated) on --page-name, each with its instance assigned to the parameter. With --instance too, Frames are placed for --instance first, then these (duplicates dropped, case-insensitive)
 
       --frame-columns <N>
           Frames per row
@@ -2220,17 +2251,12 @@ Options:
           Save to a file (.bin, .export, .visusys)
 
       --page-name <NAME>
-          Page name for .export / .visusys output
-
-          [default: VisuSYS_Page]
+          Name of the page that receives the generated elements (default VisuSYS_Page); it is the page written to .export / .visusys output
 
       --at <X,Y>
           Top-left corner X,Y
 
           [default: 10,10]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help
@@ -2314,17 +2340,12 @@ Options:
           Save to a file (.bin, .export, .visusys)
 
       --page-name <NAME>
-          Page name for .export / .visusys output
-
-          [default: VisuSYS_Page]
+          Name of the page that receives the generated elements (default VisuSYS_Page); it is the page written to .export / .visusys output
 
       --at <X,Y>
           Top-left corner X,Y
 
           [default: 10,10]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help
@@ -2345,16 +2366,16 @@ Options:
           Print machine-readable JSON on stdout instead of text
 
       --pages <NAMES>
-          Page names (comma-separated)
+          Page names (comma-separated), one button each; the bar is placed on --page-name
 
       --from <FILE>
-          Take the pages from a file (.export, .xml, .visusys)
+          Take the pages from a file (.export, .xml, .visusys); the bar is placed on its page --page-name (default: --current, else the first) and the whole file is written
 
   -v, --verbose...
           More log output on stderr (-v info, -vv debug, -vvv trace)
 
       --current <PAGE>
-          The page the bar is for (highlighted; default: the first)
+          The highlighted button (default: --page-name when it is one of the pages, else the first page)
 
   -q, --quiet
           Only errors on stderr; no progress or notes
@@ -2387,29 +2408,29 @@ Options:
           [default: auto]
           [possible values: auto, installed, builtin]
 
-      --copy
-          Put the elements on the clipboard (Ctrl+V in CODESYS)
-
       --lang <LANG>
           Language of Properties-panel labels (en, de, ...; non-English needs an installed CODESYS)
 
           [default: en]
 
+      --symbols <PATH>
+          symbols.json or cds-text-sync folder (or env VISUSYS_SYMBOLS): warn about pages that have interface parameters (frame visualizations)
+
+          [env: VISUSYS_SYMBOLS=]
+
+      --copy
+          Put the elements on the clipboard (Ctrl+V in CODESYS)
+
   -o, --output <FILE>
           Save to a file (.bin, .export, .visusys)
 
       --page-name <NAME>
-          Page name for .export / .visusys output
-
-          [default: VisuSYS_Page]
+          Name of the page that receives the generated elements (default VisuSYS_Page); it is the page written to .export / .visusys output
 
       --at <X,Y>
           Top-left corner X,Y
 
           [default: 10,10]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help
@@ -2492,17 +2513,12 @@ Options:
           Save to a file (.bin, .export, .visusys)
 
       --page-name <NAME>
-          Page name for .export / .visusys output
-
-          [default: VisuSYS_Page]
+          Name of the page that receives the generated elements (default VisuSYS_Page); it is the page written to .export / .visusys output
 
       --at <X,Y>
           Top-left corner X,Y
 
           [default: 10,10]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help
@@ -2550,7 +2566,7 @@ Options:
           [possible values: auto, always, never]
 
       --page <PAGE>
-          Put the Frames on this page of the --from file (default: a new page named --page-name)
+          Put the Frames on this page of the --from file and write the whole file (default: a new page named --page-name)
 
       --columns <COLUMNS>
           Frames per row
@@ -2583,17 +2599,12 @@ Options:
           Save to a file (.bin, .export, .visusys)
 
       --page-name <NAME>
-          Page name for .export / .visusys output
-
-          [default: VisuSYS_Page]
+          Name of the page that receives the generated elements (default VisuSYS_Page); it is the page written to .export / .visusys output
 
       --at <X,Y>
           Top-left corner X,Y
 
           [default: 10,10]
-
-      --seed <N>
-          Seed for generated GUIDs
 
   -h, --help
           Print help

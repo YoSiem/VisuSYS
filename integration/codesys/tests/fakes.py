@@ -97,7 +97,13 @@ class FakeLibMan(FakeObj):
         FakeObj.__init__(self, "Library Manager", LIBMAN)
         self._libs = libs
 
+    # Like the real ScriptLibManObject (3.5.22.30, measured live): get_libraries()
+    # returns plain name strings, the reference objects come from ``references``.
     def get_libraries(self, recursive=False):
+        return [lib.name for lib in self._libs]
+
+    @property
+    def references(self):
         return list(self._libs)
 
 
@@ -122,7 +128,7 @@ def native_export(visu_guid, name, interface, size=(1024, 600), start=True):
     """A minimal native export with one VisualObject entry (+ one POU entry)."""
     esc = interface.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return (u'<ExportFile>\r\n  <StructuredView Guid="{21af5390-6b4f-4d2e-a8a2-1d0e0e1b0e11}">\r\n'
-            u'    <Single xml:space="preserve" Type="{7f1ea3c1-0000-0000-0000-000000000000}" Method="IArchivable">\r\n'
+            u'    <Single xml:space="preserve" Type="{3daac5e4-660e-42e4-9cea-3711b98bfb63}" Method="IArchivable">\r\n'
             u'      <List2 Name="EntryList">\r\n'
             u'        <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">\r\n'
             u'          <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">\r\n'

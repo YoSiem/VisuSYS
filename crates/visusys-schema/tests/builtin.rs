@@ -80,3 +80,50 @@ fn installed_or_builtin_always_works() {
     let s = Schema::load_installed_or_builtin();
     assert!(s.repository.element("VisuFbElemSimple").is_some());
 }
+
+/// A hidden pointer around a single generic `Variable` leaf lends that row
+/// its label, as the IDE shows it (Scrollbar *Minimum value*, *Page size*).
+#[test]
+fn hidden_pointer_lends_its_label_to_its_single_row() {
+    let s = visusys_schema::Schema::builtin().unwrap();
+    let repo = &s.repository;
+    let panel = repo.panel("VisuFbElemScrollbar", "en").unwrap();
+    let top: Vec<&str> = panel.iter().map(|n| n.label.as_str()).collect();
+    assert!(
+        top.starts_with(&["Value", "Minimum value", "Maximum value", "Page size"]),
+        "{top:?}"
+    );
+    let page_size = panel.iter().find(|n| n.label == "Page size").unwrap();
+    assert_eq!(
+        repo.label_path("VisuFbElemScrollbar", page_size.id, "en")
+            .unwrap(),
+        vec!["Page size".to_string()]
+    );
+    // label paths agree with the panel for every row of every type (ids
+    // that a pointer shares with its leaf name two members and are skipped)
+    for t in repo.elements() {
+        fn walk(
+            repo: &visusys_schema::Repository,
+            t: &visusys_schema::ElementType,
+            nodes: &[visusys_schema::PanelNode],
+            prefix: &mut Vec<String>,
+        ) {
+            for n in nodes {
+                prefix.push(n.label.clone());
+                if t.members.iter().filter(|m| m.id == n.id).count() == 1 {
+                    assert_eq!(
+                        repo.label_path(&t.type_name, n.id, "en").as_deref(),
+                        Some(prefix.as_slice()),
+                        "{} {}",
+                        t.type_name,
+                        n.id
+                    );
+                }
+                walk(repo, t, &n.children, prefix);
+                prefix.pop();
+            }
+        }
+        let panel = repo.panel(&t.type_name, "en").unwrap_or_default();
+        walk(repo, t, &panel, &mut Vec::new());
+    }
+}

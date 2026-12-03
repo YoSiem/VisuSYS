@@ -153,6 +153,13 @@ pub fn all_rules() -> Vec<Box<dyn Rule>> {
             action_unknown_target,
         ),
         r(
+            "action-target-has-parameters",
+            "A change-visualization action shows a visualization with VAR_INPUT / VAR_IN_OUT parameters (a frame visualization); nothing assigns them, and CODESYS does not download such a visualization with the application.",
+            Level::Warning,
+            NONE,
+            action_target_has_parameters,
+        ),
+        r(
             "numeric-input-without-limits",
             "A numeric input (numpad, or a numeric write variable) has no minimum and maximum.",
             Level::Info,
@@ -777,6 +784,68 @@ fn action_unknown_target(pc: &PageCx<'_>, out: &mut Vec<Finding>, id: &'static s
                         Some(eid),
                         ev.event.clone(),
                         format!("{what}: visualization {name:?} does not exist"),
+                    ));
+                }
+            }
+        }
+    }
+}
+
+/// Parameter names of visualization `name` (document page interface, else
+/// the project symbols); empty if unknown or parameterless.
+pub(crate) fn visu_parameters(pc: &PageCx<'_>, name: &str) -> Vec<String> {
+    let n = name.trim();
+    if let Some(p) = pc.cx.doc.page_by_name(n) {
+        return frames::interface_frame_parameters(p.interface())
+            .into_iter()
+            .map(|p| p.name)
+            .collect();
+    }
+    pc.cx
+        .symbols
+        .and_then(|ix| {
+            ix.app()
+                .visus
+                .iter()
+                .find(|v| v.name.eq_ignore_ascii_case(n))
+        })
+        .map(|v| {
+            v.interface
+                .iter()
+                .filter(|m| matches!(m.section, VarKind::Input | VarKind::InOut))
+                .map(|m| m.name.clone())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn action_target_has_parameters(
+    pc: &PageCx<'_>,
+    out: &mut Vec<Finding>,
+    id: &'static str,
+    level: Level,
+) {
+    for (eid, e) in elements(pc) {
+        for ev in access::input_actions(e) {
+            for a in &ev.actions {
+                let InputAction::ChangeVisu { kind, target, .. } = a else {
+                    continue;
+                };
+                if kind != "Assignment" || target.trim().is_empty() {
+                    continue;
+                }
+                let params = visu_parameters(pc, target);
+                if !params.is_empty() {
+                    out.push(pc.finding(
+                        id,
+                        level,
+                        Some(eid),
+                        ev.event.clone(),
+                        format!(
+                            "Change shown visualization: {target:?} has interface parameters ({}); \
+                             show it in a Frame instead",
+                            params.join(", ")
+                        ),
                     ));
                 }
             }

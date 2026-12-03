@@ -13,6 +13,16 @@ Release notes on GitHub are taken from the matching section of this file.
 First public release. Requires Windows 10/11 x64; the CODESYS integration and the
 clipboard exchange require CODESYS 3.5.22.30 or newer with Visualization profile 4.10.
 
+Verified live on CODESYS V3.5 SP22 Patch 3 (3.5.22.30): native paste of VisuSYS clipboard
+payloads passes 16/16 cases (single elements, texts and tooltips with automatic
+GlobalTextList registration, button input actions, bindings, multi-selection, group,
+whole page); the `.export` round trip IDE → VisuSYS → IDE is identical apart from
+identities and builds with 0 errors; generated pages (faceplate frame with Frames for
+instances, value rows, composite button, navigation bar, array grid) import and build
+with 0 errors; the IDE scripts run in the real scripting engine. Not yet verified live:
+the toolbar-button installation (dry run only), the replace-on-import path of
+`visusys_import.py`, and copying from the GUI window by hand.
+
 ### Added
 
 - **Editor** (`visusys.exe`): CODESYS-style window with project tree, visualization
@@ -48,8 +58,10 @@ clipboard exchange require CODESYS 3.5.22.30 or newer with Visualization profile
   `new`, `props get/set`, `schema`, `symbols`, `lint`, `generate`, `replace`, `arrange`,
   `render`, `codesys list/check/install/uninstall`, `ipc`, `info`, `selftest`.
 - **CODESYS IDE integration**: *Open in VisuSYS* script command and optional toolbar
-  button, installed per user without admin rights; experimental *Import page from
-  VisuSYS*; single-instance hand-over between the IDE and a running VisuSYS.
+  button, installed per user without admin rights (toolbars of unsupported CODESYS
+  versions are left alone); experimental *Import page from VisuSYS*, which imports pages
+  as new objects or replaces existing visualizations of the same name; single-instance
+  hand-over between the IDE and a running VisuSYS.
 
 [Unreleased]: https://github.com/YoSiem/VisuSYS/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/YoSiem/VisuSYS/releases/tag/v0.1.0

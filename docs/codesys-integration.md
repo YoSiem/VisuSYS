@@ -64,8 +64,8 @@ rules:
 
 ### Automatic (`--toolbar`)
 
-The installer adds this item to the `Items` list of the toolbar named **Standard** in every
-`%APPDATA%\CODESYS\UserOptions-*\*.opt.tbar`:
+The installer adds this item to the `Items` list of the toolbar named **Standard** in the
+`%APPDATA%\CODESYS\UserOptions-*\*.opt.tbar` file of every **supported** profile (see below):
 
 ```xml
 <Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
@@ -82,6 +82,37 @@ The installer patches toolbars **only while no `CODESYS.exe` runs**, because COD
 rewrites these files when it exits. If CODESYS is running, the installer skips the toolbar,
 says so in its report, and you run it again later. A profile that has never been started has
 no `UserOptions` folder yet: start that CODESYS once, close it, and run the installer again.
+
+#### Which toolbar files belong to which CODESYS version
+
+The installer only touches the toolbar files of CODESYS **3.5.22.30 or newer**. It works out
+which version a toolbar file belongs to like this:
+
+1. Each `%APPDATA%\CODESYS\UserOptions-<hash>` folder holds the option files of one CODESYS
+   *profile*. You cannot work out the `<hash>` part from the version.
+2. Every file in the folder carries the profile name in its own file name:
+   `CODESYS (<profile name>).opt.tbar`, `.opt.menu` and `.opt.keyb`.
+3. The profile name is the file name of `<install folder>\CODESYS\Profiles\<profile
+   name>.profile.xml`. A standard CODESYS uses one fixed pattern for this name:
+   `CODESYS V3.5 SP<n>[ Patch <p>]`. For example, `CODESYS 3.5.22.30` has the profile
+   `CODESYS V3.5 SP22 Patch 3`, and `CODESYS 3.5.19.70` has `CODESYS V3.5 SP19 Patch 7`.
+   From this name the installer reads the version (3.5.*n*.*p*×10). The function that does
+   this is `IdeVersion::from_profile_name`.
+
+Each toolbar file is attributed on its own, by its own file name. What happens next depends on
+the result:
+
+* **Supported version**: the file is patched.
+* **Older version**: the file is listed as *skipped (unsupported version)* and never modified.
+* **No version can be read** (a vendor fork's profile name, or extra words such as `Hotfix`):
+  the file is listed as *skipped (cannot attribute)* and never modified. This is the safe
+  default.
+
+Only toolbar files are ever edited. The `.opt.menu` and `.opt.keyb` files are not touched.
+
+The shared `Script Commands\config.json` is per user and the same for every CODESYS version.
+It is written once, and each report lists it once, with every slot change in that single
+line.
 
 ### Manual
 
@@ -104,7 +135,10 @@ It never saves, builds or goes online. The script:
    textual declaration**. Graphical POUs (CFC, FBD, LD, SFC) are included, because they
    also have a textual declaration.
 3. Reads the library references of every Library Manager: name, placeholder, resolved
-   version, namespace, `qualified_only` and whether it is a system library.
+   version, namespace, `qualified_only` and whether it is a system library. It reads them from
+   the Library Manager's `references` property. On CODESYS 3.5.22.30, `get_libraries()`
+   returns only name strings. If `references` is missing, the script falls back to those
+   names, and the other fields stay empty.
 4. Exports the IO mappings of each top-level device (`export_io_mappings_as_csv`). This
    covers variables that the IO mapping creates.
 5. Exports all visualizations natively in **one** `export_native` call, into a new file name
@@ -115,7 +149,9 @@ It never saves, builds or goes online. The script:
 6. Writes `symbols.json` with the frozen schema `visusys.symbols/1`. The file is UTF-8
    without a byte order mark, written to `.part` and then renamed.
 7. Hands over to VisuSYS. If VisuSYS is running, the script sends one `open` message over the
-   pipe (§5). Otherwise it starts `visusys.exe --project "<p>" --symbols "<json>" --ide-pid
+   pipe (§5). The .NET pipe classes are in `System.Core`, which the IronPython in CODESYS does
+   not load by default. The script therefore calls `clr.AddReference("System.Core")` first.
+   Without that call, every hand-over would fall back to starting the exe. Otherwise it starts `visusys.exe --project "<p>" --symbols "<json>" --ide-pid
    <pid>`. It looks for the exe in this order:
    1. the path written into the script by the installer;
    2. `%VISUSYS_EXE%`;
@@ -133,19 +169,53 @@ script works the same on every CODESYS version. Two kinds of information are not
 
 ---
 
-## 4. Import page from VisuSYS (experimental)
+## 4. Getting pages from VisuSYS into CODESYS
 
-`visusys_import.py` takes each `%LOCALAPPDATA%\VisuSYS\outbox\*.export` and imports it into
-the **active application** with `import_native`:
+There are two ways to get pages from VisuSYS into CODESYS:
 
-* A page whose name does not exist yet is imported as it is.
-* If a page with the same name already exists, nothing is overwritten. CODESYS asks you to
-  choose between:
-  * **Import as `<name>_VisuSYS`**: the page gets a new object GUID. If that name is also
-    taken, `_VisuSYS_2`, `_VisuSYS_3` and so on are used.
-  * **Cancel this file**: the file stays in the outbox.
-* Imported files move to `outbox\imported\`. The script lists what it imported. It never
+* **Copy and paste (the primary way).** Copy elements or a whole page in VisuSYS, then press
+  Ctrl+V in the CODESYS visualization editor (§6). Pasting never replaces anything in the
+  project.
+* **Send Page to CODESYS (experimental).** VisuSYS writes the page as a native export to
+  `%LOCALAPPDATA%\VisuSYS\outbox\<page>.export`. Then you click **VisuSYS Import** in CODESYS.
+  This is the Script Command `visusys_import.py`, which the installer adds when you include the
+  import command.
+
+What `visusys_import.py` does with each outbox file:
+
+* It imports the file into the **active application** with
+  `import_native(file, None, handler)`. Before that, the file is brought into the
+  `EntryList` shape that CODESYS 3.5.22.30 requires.
+* A page whose name does not exist yet is **created**.
+* If pages of the file already exist, CODESYS asks once for each file:
+  * **Replace existing visualization(s)** updates each existing *visualization* of that name in
+    place. It stays the same object with the same GUID, so frames, references and the start
+    page that point to it keep working. Our page takes over the GUID of the existing page,
+    and the import handler answers `NativeImportResolve.replace` **only** for those objects.
+    Any other conflict gets an answer that does not replace anything. An object of another
+    kind with the same name (for example a CFC POU) is never replaced: it is imported as a
+    copy instead.
+  * **Import as copies** imports the pages as `<name>_VisuSYS` (then `_VisuSYS_2`, …), each
+    with a new object GUID.
+  * **Cancel this file** imports nothing, and the file stays in the outbox.
+* The import never goes through CODESYS's default conflict handling, because that handling
+  makes a duplicate (`<name>_1`, with a new GUID) instead of an update. This was measured on
+  3.5.22.30.
+* The script writes one line per page to the **CODESYS message view**: `created …`,
+  `replaced … (updated in place)` or `FAILED …`. The closing dialog lists the created and
+  replaced pages. A replace that CODESYS did not confirm is reported as a failure, and the
+  file stays in the outbox. So is an import that returned `no_changes`.
+* Files that were imported without errors move to `outbox\imported\`. The script never
   saves, builds or downloads.
+
+### Importing a `.export` by hand
+
+If the import command is not installed, you can import an exported page yourself:
+
+1. In CODESYS, select the application.
+2. Choose **Project > Import…** and pick the `.export` file.
+3. In the import dialog, choose **replace** for the pages that already exist. If you do not,
+   CODESYS adds them as copies named `<name>_1`.
 
 ---
 
@@ -214,10 +284,17 @@ following. It handles the transport only; the payload codec is in `visusys-archi
 `visusys-cli codesys uninstall` calls `visusys_platform::codesys::uninstall`. Close CODESYS
 first. It does the following:
 
-1. Removes VisuSYS toolbar buttons from every `*.opt.tbar` by their GUID. It does **not**
-   restore old backups blindly, because you may have changed your toolbars since. It deletes
-   the `.visusys-backup` only if it is identical to the cleaned file. Otherwise it keeps the
-   backup and tells you so.
+1. Removes VisuSYS toolbar buttons by their GUID. It cleans two kinds of toolbar file:
+   * the toolbar files of supported profiles;
+   * any toolbar file that VisuSYS patched before, even one that belongs to an unsupported
+     version. Such a file was patched by an older VisuSYS build. VisuSYS knows the file is
+     its own when the file is listed in the state file or has a `.visusys-backup` next to it.
+
+   It never modifies any other toolbar file of an unsupported or unknown profile. The report
+   lists such a file as skipped, even if the file holds a button with the VisuSYS slot GUID.
+   It does **not** restore old backups blindly, because you may have changed your toolbars
+   since. It deletes the `.visusys-backup` only if it is identical to the cleaned file.
+   Otherwise it keeps the backup and tells you so.
 2. In `config.json`, removes VisuSYS entries if they are at the end. Otherwise it replaces
    them with a small placeholder, **"VisuSYS (removed)"** (`VisuSYS.removed\removed.py`),
    so the entries after them keep their slot and their toolbar buttons. A later VisuSYS
@@ -246,6 +323,7 @@ skipped, note or problem, so the CLI and the GUI dialog show the same thing.
 | Install says "not a JSON array" | Another tool damaged `config.json`. Fix it, or move it away, and install again. |
 | "visusys.exe was not found" | VisuSYS moved after it was installed. Run `visusys-cli codesys install` again, or set `VISUSYS_EXE`. |
 | VisuSYS opens but stays behind CODESYS | Windows refused the focus change. Click the flashing taskbar button. |
+| A sent page shows up as `<name>_1` | The `.export` was imported with CODESYS's default conflict handling (for example by hand without choosing *replace*). Delete the copy, then use **VisuSYS Import** and choose *Replace*, or choose *replace* in **Project > Import…** (§4). |
 | Visualizations are missing in VisuSYS | Look at `diagnostics` in `symbols.json`. `export_native` errors are listed there. |
 | A button of another tool runs the wrong script | Something removed a `config.json` entry from the middle. Restore the order, for example from the other tool's installer. VisuSYS itself never does this. |
 | "VisuSYS (removed)" entry | This placeholder is left after an uninstall. Keep it: it holds the slot for the entries after it. |

@@ -153,22 +153,21 @@ fn unreadable_inputs_exit_3() {
 fn convert_roundtrips() {
     let tmp = tempfile::tempdir().unwrap();
     let t = tmp.path();
-    // native -> native: byte-identical
+    // native -> native. The hand-written fixture `visu_page.export` has a
+    // static text without its `_pstTextId` member, which CODESYS never
+    // writes (and drops on paste); the model heals exactly that member on the
+    // first write, after which the round trip is byte-identical.
+    let healed = t.join("healed.export");
+    json(&["convert", s(&visu_export()), "-o", s(&healed)], 0);
     let out = t.join("a.export");
     let v = json(
-        &[
-            "convert",
-            s(&visu_export()),
-            "-o",
-            s(&out),
-            "--check-roundtrip",
-        ],
+        &["convert", s(&healed), "-o", s(&out), "--check-roundtrip"],
         0,
     );
     assert_eq!(v["roundtrip"]["level"], "byte-identical");
     assert_eq!(
         std::fs::read(&out).unwrap(),
-        std::fs::read(visu_export()).unwrap()
+        std::fs::read(&healed).unwrap()
     );
     // native -> .visusys -> native: byte-identical
     let proj = t.join("main.visusys");
@@ -936,4 +935,43 @@ fn property_label_paths_resolve_deterministically() {
         0,
     );
     assert_eq!(v["set"][0]["property"], "Appearance variables > Line width");
+}
+
+#[test]
+fn new_set_main_variable_by_label_and_never_silently() {
+    let tmp = tempfile::tempdir().unwrap();
+    let out = tmp.path().join("m.bin");
+    // the main variable of measurement elements resolves by its label
+    for (entry, label) in [
+        ("Meter", "Value"),
+        ("Bar display", "Value"),
+        ("Potentiometer", "Variable"),
+        ("Slider", "Variable"),
+    ] {
+        let v = json(
+            &[
+                "new",
+                entry,
+                "--set",
+                &format!("{label}=PLC_PRG.rTemp"),
+                "-o",
+                s(&out),
+            ],
+            0,
+        );
+        let id = v["set"][0]["id"].clone();
+        assert!(id.is_u64(), "{v}");
+        let i = json(&["inspect", s(&out)], 0);
+        let b = i["pages"][0]["elements"][0]["bindings"].as_array().unwrap();
+        assert!(
+            b.iter()
+                .any(|x| x["expression"] == "PLC_PRG.rTemp" && x["id"] == id),
+            "{entry} {label}: {b:?}"
+        );
+    }
+    // an id the type does not have is refused, not written
+    let (code, _, err) = run(cli().args(["new", "Meter", "--set", "3702945584=1", "-o", s(&out)]));
+    assert_eq!(code, 3, "{err}");
+    let (code, _, err) = run(cli().args(["new", "Meter", "--set", "Nonsense=1", "-o", s(&out)]));
+    assert_eq!(code, 3, "{err}");
 }

@@ -24,6 +24,8 @@ pub const TEXT: u32 = 390574330;
 pub const TOOLTIP: u32 = 571893170;
 /// `_pstTextId` — GlobalTextList id of the static text.
 pub const TEXT_ID: u32 = 823443203;
+/// `_pstTooltipId` — GlobalTextList id of the static tooltip.
+pub const TOOLTIP_ID: u32 = 3438453433;
 /// `m_pTextChanges..pVarText` — text variable.
 pub const TEXT_VARIABLE: u32 = 2477733581;
 /// `m_pTextChanges..pVarTooltip` — tooltip variable.
@@ -180,6 +182,7 @@ mod tests {
             ("m_StaticTexts.pstText", TEXT),
             ("m_StaticTexts.pstToolTip", TOOLTIP),
             ("_pstTextId", TEXT_ID),
+            ("_pstTooltipId", TOOLTIP_ID),
             ("m_pTextChanges..pVarText", TEXT_VARIABLE),
             ("m_pTextChanges..pVarTooltip", TOOLTIP_VARIABLE),
             ("m_StaticColors.NormalColors.dwFillColor", FILL_COLOR),

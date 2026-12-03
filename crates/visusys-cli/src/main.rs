@@ -39,6 +39,12 @@ fn run() -> u8 {
         anstream::eprintln!("warning: logging not available: {e:#}");
     }
     let ctx = ctx::Ctx::new(&cli.global);
+    if std::env::args().any(|a| a == "--seed" || a.starts_with("--seed=")) {
+        ctx.out.warn(
+            "--seed: deterministic identities: for tests only, do not import into a real project \
+             (files made with the same seed share GUIDs and break the CODESYS build)",
+        );
+    }
     tracing::debug!(args = ?std::env::args().collect::<Vec<_>>(), "start");
     match cmd::run(&ctx, cli.command) {
         Ok(()) => 0,

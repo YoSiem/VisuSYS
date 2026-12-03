@@ -456,10 +456,119 @@ impl Element {
         ))
     }
 
-    /// Clears `_pstTextId` (the IDE assigns and registers a new GlobalTextList
-    /// id on paste/import).
+    /// Renews the GlobalTextList ids of the static text and tooltip after
+    /// their text changed (or the element was duplicated): a non-empty text
+    /// gets the id `''` — the unregistered state the IDE itself writes for a
+    /// freshly inserted element; it assigns and registers a real id on
+    /// paste/import — an empty text has no id member (as in every CODESYS
+    /// file).
     pub(crate) fn clear_text_id(&mut self) -> bool {
-        self.remove_member(ids::TEXT_ID).is_some()
+        let mut c = false;
+        for (text, id) in TEXT_ID_PAIRS {
+            c |= self.renew_text_id(text, id);
+        }
+        c
+    }
+
+    /// The text ids of a copy (duplicate, array duplicate): a non-empty
+    /// static text or tooltip gets the unregistered id `''` (the IDE
+    /// registers a fresh one on paste/import), an empty one none. Detached
+    /// children included. Returns `true` if changed.
+    pub fn renew_text_ids(&mut self) -> bool {
+        let mut c = self.clear_text_id();
+        if !self.child_nodes().is_empty() {
+            let form = self.form;
+            let mut kids = self.take_child_nodes();
+            for k in &mut kids {
+                if k.type_name() == Some(class::ELEMENT) {
+                    let mut e = Element::from_parts(k.clone(), form, EditorMeta::default());
+                    if e.renew_text_ids() {
+                        *k = e.into_node();
+                        c = true;
+                    }
+                }
+            }
+            self.set_child_nodes(kids);
+        }
+        c
+    }
+
+    /// See [`Element::clear_text_id`], for one text/id pair.
+    pub(crate) fn renew_text_id(&mut self, text: u32, id: u32) -> bool {
+        if self.member_str(text).is_some_and(|t| !t.is_empty()) {
+            self.set_member_str(id, "")
+        } else {
+            self.remove_member(id).is_some()
+        }
+    }
+
+    /// Adds the missing GlobalTextList id members: CODESYS 3.5.22.30
+    /// silently drops a pasted element whose static text (or tooltip) is
+    /// non-empty but which lacks `_pstTextId` (`_pstTooltipId`) — verified
+    /// live. A missing id is written as `''` (unregistered); existing ids are
+    /// never touched, so CODESYS data stays byte-identical. Detached
+    /// children (groups) are normalised too. Returns `true` if changed.
+    pub fn normalize_text_ids(&mut self) -> bool {
+        let mut c = false;
+        for (text, id) in TEXT_ID_PAIRS {
+            if self.member_str(text).is_some_and(|t| !t.is_empty()) && !self.has_member(id) {
+                c |= self.set_member_str(id, "");
+            }
+        }
+        if !self.child_nodes().is_empty() {
+            let form = self.form;
+            let mut kids = self.take_child_nodes();
+            for k in &mut kids {
+                if k.type_name() == Some(class::ELEMENT) {
+                    let mut e = Element::from_parts(k.clone(), form, EditorMeta::default());
+                    if e.normalize_text_ids() {
+                        *k = e.into_node();
+                        c = true;
+                    }
+                }
+            }
+            self.set_child_nodes(kids);
+        }
+        c
+    }
+}
+
+/// `(text member, GlobalTextList id member)` pairs of every element:
+/// `m_StaticTexts.pstText` / `_pstTextId`, `m_StaticTexts.pstToolTip` /
+/// `_pstTooltipId` (corpus: all 6,253 non-empty texts and all 72 non-empty
+/// tooltips carry their id; no empty one does).
+pub const TEXT_ID_PAIRS: [(u32, u32); 2] =
+    [(ids::TEXT, ids::TEXT_ID), (ids::TOOLTIP, ids::TOOLTIP_ID)];
+
+/// [`Element::normalize_text_ids`] on every element below `root` (a page
+/// entry, an element list …).
+pub(crate) fn normalize_text_ids_tree(root: &mut Node) -> bool {
+    if root.type_name() == Some(class::ELEMENT) {
+        return normalize_text_ids_node(root);
+    }
+    let mut c = false;
+    if let Some(kids) = root.children_mut() {
+        for k in kids {
+            c |= normalize_text_ids_tree(k);
+        }
+    }
+    c
+}
+
+/// [`Element::normalize_text_ids`] on an element object in any form.
+pub(crate) fn normalize_text_ids_node(node: &mut Node) -> bool {
+    if node.type_name() != Some(class::ELEMENT) {
+        return false;
+    }
+    let form = Form::detect(node);
+    let mut e = Element::from_parts(node.clone(), form, EditorMeta::default());
+    if e.normalize_text_ids() {
+        let name = node.name().map(str::to_string);
+        *node = e.into_node();
+        node.set_name(name.as_deref());
+        true
+    } else {
+        false
     }
 }
 

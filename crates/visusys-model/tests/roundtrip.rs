@@ -54,11 +54,30 @@ fn payload_json_payload_is_byte_identical() {
 
 #[test]
 fn native_xml_roundtrip_is_byte_identical() {
-    for bytes in [native_page_xml(), native_export()] {
-        let doc = Document::from_native(&bytes, schema()).unwrap();
-        assert_eq!(doc.pages().len(), 1);
-        assert_eq!(doc.to_native().unwrap(), bytes);
-    }
+    // a CODESYS project-view file: byte-identical
+    let bytes = native_page_xml();
+    let doc = Document::from_native(&bytes, schema()).unwrap();
+    assert_eq!(doc.pages().len(), 1);
+    assert_eq!(doc.to_native().unwrap(), bytes);
+    // the hand-written `.export` fixture has a text without `_pstTextId`
+    // (CODESYS never writes that and drops such an element on paste): the
+    // writer heals exactly that member, then round-trips byte-identically
+    let bytes = native_export();
+    let doc = Document::from_native(&bytes, schema()).unwrap();
+    let healed = doc.to_native().unwrap();
+    let after = Document::from_native(&healed, schema()).unwrap();
+    let (e0, e1) = (
+        doc.pages()[0].element(doc.pages()[0].roots()[0]).unwrap(),
+        after.pages()[0]
+            .element(after.pages()[0].roots()[0])
+            .unwrap(),
+    );
+    let (m, fields) = diff(e0, e1);
+    assert!(fields.is_empty());
+    assert_eq!(m, vec![visusys_model::ids::TEXT_ID]);
+    assert_eq!(e1.member_str(visusys_model::ids::TEXT_ID), Some(""));
+    let again = Document::from_native(&healed, schema()).unwrap();
+    assert_eq!(again.to_native().unwrap(), healed);
     let doc = Document::from_native(&native_page_xml(), schema()).unwrap();
     let p = &doc.pages()[0];
     assert_eq!(p.name(), "VisuMain");

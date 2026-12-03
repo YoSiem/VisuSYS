@@ -1,7 +1,7 @@
 //! [`Page`]: one visualization object — its project-object entry kept
 //! losslessly, plus the element tree in z-order with stable in-memory ids.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 use visusys_archive::{Guid, Node};
@@ -782,30 +782,79 @@ impl Page {
 pub(crate) fn assign_identity(
     elems: &mut [Element],
     owner: Guid,
+    taken: &HashSet<Guid>,
     guids: &mut GuidGen,
     next_id: &mut i64,
     next_n: &mut i64,
 ) {
-    let mut map: HashMap<Guid, Guid> = HashMap::new();
+    // every GUID already in use (the page, its elements, the new trees) is
+    // off limits for the fresh ones
+    let mut used: HashSet<Guid> = taken.clone();
+    used.insert(owner);
+    let mut count: HashMap<Guid, usize> = HashMap::new();
     for e in elems.iter() {
-        collect_guids(e.node(), &mut map, guids);
+        e.node().walk(&mut |n| {
+            if let Some(g) = n.as_guid() {
+                used.insert(g);
+            }
+        });
+        count_guids(e.node(), &mut count);
     }
+    // a GUID shared by several new elements (all stamped from one template)
+    // cannot be remapped one-to-one: each occurrence gets its own GUID and
+    // references to it are left alone (they are ambiguous anyway)
     for e in elems.iter_mut() {
-        assign_rec(e, owner, &map, next_id, next_n);
+        split_shared(e.node_mut(), &count, guids, &mut used);
+    }
+    // unique GUIDs are remapped consistently (frame selections and other
+    // references inside the new trees follow)
+    let mut map: HashMap<Guid, Guid> = HashMap::new();
+    for (g, n) in &count {
+        if *n == 1 && !g.is_nil() {
+            map.insert(*g, guids.next_unused(&mut used));
+        }
+    }
+    let mut keys: Vec<&Guid> = map.keys().collect();
+    keys.sort();
+    let pairs: Vec<(Guid, Guid)> = keys.into_iter().map(|k| (*k, map[k])).collect();
+    for e in elems.iter_mut() {
+        assign_rec(e, owner, &pairs, next_id, next_n);
     }
 }
 
-fn collect_guids(n: &Node, map: &mut HashMap<Guid, Guid>, guids: &mut GuidGen) {
+/// Element GUID occurrences in a tree (element objects and their
+/// `Elements` children).
+pub(crate) fn count_guids(n: &Node, count: &mut HashMap<Guid, usize>) {
     if let Some(g) = n
         .field("VisualElementIdentification")
         .and_then(Node::as_guid)
-        && !g.is_nil()
     {
-        map.entry(g).or_insert_with(|| guids.next_guid());
+        *count.entry(g).or_default() += 1;
     }
     if let Some(kids) = n.field("Elements") {
         for k in kids.children() {
-            collect_guids(k, map, guids);
+            count_guids(k, count);
+        }
+    }
+}
+
+pub(crate) fn split_shared(
+    n: &mut Node,
+    count: &HashMap<Guid, usize>,
+    guids: &mut GuidGen,
+    used: &mut HashSet<Guid>,
+) {
+    if let Some(g) = n
+        .field("VisualElementIdentification")
+        .and_then(Node::as_guid)
+        && (g.is_nil() || count.get(&g).copied().unwrap_or(0) > 1)
+    {
+        let fresh = guids.next_unused(used);
+        tree::set_field_guid(n, "VisualElementIdentification", fresh);
+    }
+    if let Some(kids) = n.field_mut("Elements").and_then(Node::children_mut) {
+        for k in kids {
+            split_shared(k, count, guids, used);
         }
     }
 }
@@ -813,7 +862,7 @@ fn collect_guids(n: &Node, map: &mut HashMap<Guid, Guid>, guids: &mut GuidGen) {
 fn assign_rec(
     e: &mut Element,
     owner: Guid,
-    map: &HashMap<Guid, Guid>,
+    map: &[(Guid, Guid)],
     next_id: &mut i64,
     next_n: &mut i64,
 ) {

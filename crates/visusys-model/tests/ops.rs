@@ -339,7 +339,13 @@ fn rename_and_duplicate() {
     let b = p.element(d[0]).unwrap();
     assert_ne!(a.guid(), b.guid());
     assert_ne!(a.identifier(), b.identifier());
-    assert!(!b.has_member(ids::TEXT_ID));
+    // duplicated static texts get an unregistered text id (the IDE
+    // registers it on paste/import); an empty text has none
+    if b.member_str(ids::TEXT).is_some_and(|t| !t.is_empty()) {
+        assert_eq!(b.member_str(ids::TEXT_ID), Some(""));
+    } else {
+        assert!(!b.has_member(ids::TEXT_ID));
+    }
     assert_eq!(geometry::frame(b), geometry::frame(a).translated(10, 10));
     assert_eq!(
         p.position(d[0]).unwrap().1,

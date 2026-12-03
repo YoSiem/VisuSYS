@@ -265,7 +265,7 @@ fn configuration_and_scope() {
     assert!(r.findings.iter().all(|f| f.element == Some(first)));
     assert_eq!(r.findings.len(), 1);
     assert_eq!(Level::parse("warn"), Some(Level::Warning));
-    assert_eq!(lint::all_rules().len(), 25);
+    assert_eq!(lint::all_rules().len(), 26);
 }
 
 #[test]
@@ -309,4 +309,34 @@ fn auto_fixes_resolve_their_findings() {
             .count();
         assert_eq!(left, 0, "{rule} still reported after its fix");
     }
+}
+
+#[test]
+fn navigation_to_a_parameterized_visu_is_reported() {
+    let (mut d, p) = doc();
+    let (fp, _) = d.add_page("FP_Motor", (300, 200)).unwrap();
+    d.set_page_interface(fp, "VAR_IN_OUT\n\tinst : ST_Motor;\nEND_VAR\n")
+        .unwrap();
+    let (plain, _) = d.add_page("Overview", (300, 200)).unwrap();
+    let _ = plain;
+    let go = |target: &str| InputAction::ChangeVisu {
+        kind: "Assignment".into(),
+        target: target.into(),
+        expr: String::new(),
+    };
+    let a = rect(&mut d, p, 10, 10, 120, 30);
+    click(&mut d, p, a, vec![go("FP_Motor")]);
+    let b = rect(&mut d, p, 10, 50, 120, 30);
+    click(&mut d, p, b, vec![go("Overview")]);
+    let cx = LintContext::new(&d);
+    let r = lint::run(&cx, &LintOptions::default());
+    let hits: Vec<_> = r
+        .findings
+        .iter()
+        .filter(|f| f.rule == "action-target-has-parameters")
+        .collect();
+    assert_eq!(hits.len(), 1, "{hits:?}");
+    assert_eq!(hits[0].element, Some(a));
+    assert_eq!(hits[0].level, Level::Warning);
+    assert!(hits[0].message.contains("inst"), "{}", hits[0].message);
 }

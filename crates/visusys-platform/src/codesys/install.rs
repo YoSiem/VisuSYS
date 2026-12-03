@@ -267,6 +267,20 @@ fn slot(spec: &CommandSpec, index: usize) -> CommandSlot {
     }
 }
 
+/// `<toolbar file>.visusys-backup`.
+fn backup_path(file: &Path) -> PathBuf {
+    PathBuf::from(format!("{}{BACKUP_SUFFIX}", file.display()))
+}
+
+/// The single report line of config.json.
+fn config_message(notes: &[String]) -> String {
+    if notes.is_empty() {
+        "Script Commands config.json".into()
+    } else {
+        format!("Script Commands config.json: {}", notes.join("; "))
+    }
+}
+
 /// (path, expected bytes, description) of each of our files.
 type ExpectedFiles = Vec<(PathBuf, Vec<u8>, &'static str)>;
 
@@ -359,6 +373,8 @@ pub fn install(target: &IntegrationTarget, opts: &InstallOptions) -> Report {
         .filter(|s| s.key != IMPORT_COMMAND.key || opts.include_import)
         .collect();
     let mut slots: Vec<(CommandSpec, usize)> = Vec::new();
+    // config.json is listed exactly once (step 3); these notes go into that line.
+    let mut cfg_notes: Vec<String> = Vec::new();
     for spec in &specs {
         match cfg.upsert(&spec.entry(), &placeholder_rel_path()) {
             Ok((i, placement)) => {
@@ -368,23 +384,15 @@ pub fn install(target: &IntegrationTarget, opts: &InstallOptions) -> Report {
                     Placement::ReusedPlaceholder => "entry put into our earlier placeholder slot",
                     Placement::Appended => "entry appended",
                 };
-                report.push(
-                    if placement == Placement::Unchanged {
-                        Action::Unchanged
-                    } else {
-                        Action::Patch
-                    },
-                    Some(config_path.clone()),
-                    format!("{}: {how} (slot {i}, {})", spec.name, command_name(i)),
-                );
+                cfg_notes.push(format!(
+                    "{}: {how} (slot {i}, {})",
+                    spec.name,
+                    command_name(i)
+                ));
                 report.commands.push(slot(spec, i));
                 slots.push((*spec, i));
             }
-            Err(e) => report.push(
-                Action::Problem,
-                Some(config_path.clone()),
-                format!("{}: {e}", spec.name),
-            ),
+            Err(e) => report.push(Action::Problem, None, format!("{}: {e}", spec.name)),
         }
     }
     // A previously installed import command that is no longer wanted.
@@ -393,14 +401,10 @@ pub fn install(target: &IntegrationTarget, opts: &InstallOptions) -> Report {
         for i in cfg.find_all_by_path(&IMPORT_COMMAND.rel_path()) {
             cfg.replace(i, &placeholder_entry());
             dropped_import = true;
-            report.push(
-                Action::Placeholder,
-                Some(config_path.clone()),
-                format!(
-                    "{}: slot {i} now holds the placeholder",
-                    IMPORT_COMMAND.name
-                ),
-            );
+            cfg_notes.push(format!(
+                "{}: slot {i} now holds the placeholder",
+                IMPORT_COMMAND.name
+            ));
         }
     }
     cfg.trim_trailing(&placeholder_rel_path());
@@ -430,20 +434,19 @@ pub fn install(target: &IntegrationTarget, opts: &InstallOptions) -> Report {
     }
     sync_placeholder(target, &cfg, &mut ops);
 
-    // 3. config.json itself.
+    // 3. config.json itself: one line, whatever happened to its entries.
     let new_bytes = cfg.to_bytes();
+    let cfg_msg = config_message(&cfg_notes);
     if old_bytes.as_deref() != Some(new_bytes.as_slice()) {
         let action = if old_bytes.is_some() {
             Action::Patch
         } else {
             Action::Write
         };
-        ops.write(
-            &config_path,
-            &new_bytes,
-            action,
-            "Script Commands config.json",
-        );
+        ops.write(&config_path, &new_bytes, action, &cfg_msg);
+    } else if !cfg_notes.is_empty() {
+        ops.report
+            .push(Action::Unchanged, Some(config_path.clone()), cfg_msg);
     }
     let config_created = prev
         .as_ref()
@@ -551,7 +554,23 @@ fn patch_toolbars(
         );
         return;
     }
+    if !files.iter().any(|t| t.supported()) {
+        ops.report.push(
+            Action::Note,
+            Some(target.codesys.roaming.clone()),
+            format!(
+                "no toolbar settings of a supported CODESYS ({} or newer) yet: start it once, \
+                 close it, then install again (or add the button via Tools > Customize)",
+                super::IdeVersion::MIN_SUPPORTED
+            ),
+        );
+    }
     for tb in files {
+        if let Some(why) = tb.unsupported_reason() {
+            ops.report
+                .push(Action::Skip, Some(tb.file), format!("{why}; not modified"));
+            continue;
+        }
         let file = tb.file;
         let bytes = match std::fs::read(&file) {
             Ok(b) => b,
@@ -570,7 +589,7 @@ fn patch_toolbars(
                 );
             }
             Ok(Some(new_bytes)) => {
-                let backup = PathBuf::from(format!("{}{BACKUP_SUFFIX}", file.display()));
+                let backup = backup_path(&file);
                 let mut backup_rec = None;
                 if !backup.exists() {
                     if ops.write(&backup, &bytes, Action::Backup, "toolbar backup (once)") {
@@ -643,18 +662,27 @@ pub fn uninstall(target: &IntegrationTarget, opts: &UninstallOptions) -> Report 
     // 1. Toolbars.
     let mut toolbar_pending = false;
     if !guids.is_empty() {
-        let mut files: BTreeSet<PathBuf> = toolbar_files(&target.codesys.roaming)
-            .into_iter()
-            .map(|t| t.file)
-            .collect();
-        if let Some(s) = &state {
-            files.extend(
-                s.toolbars
-                    .iter()
-                    .map(|t| t.file.clone())
-                    .filter(|f| f.exists()),
-            );
+        // Supported profiles, plus any file VisuSYS itself patched earlier
+        // (recorded in the state, or carrying our one-time backup) - also of
+        // unsupported versions patched by an older build.
+        let recorded: BTreeSet<PathBuf> = state
+            .as_ref()
+            .map(|s| s.toolbars.iter().map(|t| t.file.clone()).collect())
+            .unwrap_or_default();
+        let mut files: BTreeSet<PathBuf> = BTreeSet::new();
+        for tb in toolbar_files(&target.codesys.roaming) {
+            let ours_before = recorded.contains(&tb.file) || backup_path(&tb.file).exists();
+            match tb.unsupported_reason() {
+                Some(why) if !ours_before => {
+                    ops.report
+                        .push(Action::Skip, Some(tb.file), format!("{why}; not modified"))
+                }
+                _ => {
+                    files.insert(tb.file);
+                }
+            }
         }
+        files.extend(recorded.iter().filter(|f| f.exists()).cloned());
         let with_ours: Vec<(PathBuf, Vec<u8>)> = files
             .into_iter()
             .filter_map(|f| std::fs::read(&f).ok().map(|b| (f, b)))
@@ -684,7 +712,7 @@ pub fn uninstall(target: &IntegrationTarget, opts: &UninstallOptions) -> Report 
                     continue;
                 }
                 ops.write(&file, &cur, Action::Patch, "toolbar button removed");
-                let backup = PathBuf::from(format!("{}{BACKUP_SUFFIX}", file.display()));
+                let backup = backup_path(&file);
                 if let Ok(b) = std::fs::read(&backup) {
                     if b == cur {
                         ops.remove_file(&backup, "toolbar backup (identical to cleaned file)");
@@ -702,32 +730,29 @@ pub fn uninstall(target: &IntegrationTarget, opts: &UninstallOptions) -> Report 
 
     // 2. config.json.
     let had_entries = !ours.is_empty();
+    let mut cfg_notes: Vec<String> = Vec::new();
     for (spec, i) in &ours {
         cfg.replace(*i, &placeholder_entry());
-        ops.report.push(
-            Action::Placeholder,
-            Some(config_path.clone()),
-            format!("{}: slot {i} ({})", spec.name, command_name(*i)),
-        );
+        cfg_notes.push(format!(
+            "{}: slot {i} ({}) now holds the placeholder",
+            spec.name,
+            command_name(*i)
+        ));
     }
     if !toolbar_pending {
         let n = cfg.trim_trailing(&placeholder_rel_path());
         if n > 0 {
-            ops.report.push(
-                Action::Note,
-                Some(config_path.clone()),
-                format!("{n} trailing slot(s) released (no later entries depend on them)"),
-            );
+            cfg_notes.push(format!(
+                "{n} trailing slot(s) released (no later entries depend on them)"
+            ));
         }
     }
     sync_placeholder(target, &cfg, &mut ops);
     let created = state.as_ref().is_some_and(|s| s.config_created);
     if let Some(old) = &old_bytes {
         if cfg.is_empty() && created {
-            ops.remove_file(
-                &config_path,
-                "Script Commands config.json (created by VisuSYS)",
-            );
+            cfg_notes.push("created by VisuSYS and now empty".into());
+            ops.remove_file(&config_path, &config_message(&cfg_notes));
         } else {
             let new_bytes = cfg.to_bytes();
             if &new_bytes != old {
@@ -735,7 +760,7 @@ pub fn uninstall(target: &IntegrationTarget, opts: &UninstallOptions) -> Report 
                     &config_path,
                     &new_bytes,
                     Action::Patch,
-                    "Script Commands config.json",
+                    &config_message(&cfg_notes),
                 );
             }
         }
@@ -887,6 +912,17 @@ pub fn check(target: &IntegrationTarget, exe: Option<&Path>) -> Report {
             );
         }
         for t in &s.toolbars {
+            if let Some(why) = super::profile_toolbar(&t.file).unsupported_reason() {
+                report.push(
+                    Action::Note,
+                    Some(t.file.clone()),
+                    format!(
+                        "patched by an older VisuSYS although {why}; uninstall removes that \
+                         button, install no longer touches this file"
+                    ),
+                );
+                continue;
+            }
             match std::fs::read(&t.file) {
                 Ok(b) if toolbar::contains_button(&b, &t.guid).unwrap_or(false) => report.push(
                     Action::Unchanged,

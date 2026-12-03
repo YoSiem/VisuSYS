@@ -587,21 +587,93 @@ pub fn is_dynamic(repo: &Repository, e: &Element) -> bool {
 /// Maintains the invariants CODESYS expects after members `changed` were
 /// edited:
 ///
-/// * editing the static text or tooltip clears `_pstTextId` (the IDE
-///   assigns and registers a fresh GlobalTextList id on paste/import; a
-///   stale id would show the old text in other languages);
+/// * a static text or tooltip that is non-empty carries its GlobalTextList
+///   id member (`_pstTextId` / `_pstTooltipId`, also the ids of texts inside
+///   structures such as tab titles): editing the text resets the id to
+///   `''` (unregistered — the IDE assigns and registers a real id on
+///   paste/import; a stale id would show the old text in other languages),
+///   clearing the text removes it. CODESYS silently drops a pasted element
+///   whose non-empty text has no id member (verified live);
 /// * `__StaticElementMember`, if present, is recomputed: `False` whenever
 ///   the element has any expression, input action or complex input
 ///   (the IDE recomputes it on paste anyway; this keeps `.export` output
 ///   sensible);
 /// * `VisualElementIsRectangle` follows the type geometry.
 pub fn apply_invariants(repo: &Repository, e: &mut Element, changed: &[u32]) {
-    if changed.iter().any(|&i| i == ids::TEXT || i == ids::TOOLTIP) {
-        e.clear_text_id();
+    for &c in changed {
+        if let Some((text, id)) = crate::element::TEXT_ID_PAIRS.iter().find(|(t, _)| *t == c) {
+            e.renew_text_id(*text, *id);
+        } else if let Some(sib) = text_id_sibling(repo, e.type_name(), c) {
+            // structure texts (tab titles, unit labels …): the IDE keeps
+            // the id member also for empty texts
+            if e.member_str(c).is_some_and(|t| !t.is_empty()) || e.has_member(sib) {
+                e.set_member_str(sib, "");
+            }
+        }
     }
+    e.normalize_text_ids();
     refresh_static_flag(repo, e);
     let geometry = repo.element(e.type_name()).map(|t| t.geometry.clone());
     e.fix_rectangle_flag(geometry.as_deref());
+}
+
+/// The GlobalTextList id member that accompanies a text member inside a
+/// structure (`Tabs.Tabs.[k].pstTabTitle` → `Tabs.Tabs.[k].sTextId`,
+/// `…Tooltip.<text>` → `…Tooltip.sTooltipId`): the single sibling named
+/// `sTextId` / `sTextID` / `_pstTextId` (tooltips: `sTooltipId` /
+/// `_pstTooltipId`) of a literal STRING member that is the only text-like
+/// member of its structure. `None` for the element-level text and tooltip
+/// (see [`crate::element::TEXT_ID_PAIRS`]) and for anything else.
+pub fn text_id_sibling(repo: &Repository, type_name: &str, id: u32) -> Option<u32> {
+    if crate::element::TEXT_ID_PAIRS
+        .iter()
+        .any(|(t, i)| *t == id || *i == id)
+    {
+        return None;
+    }
+    let r = repo.resolve(type_name, id)?;
+    let m = r.member;
+    if m.accepts_expression
+        || !m.iec_type.to_ascii_uppercase().contains("STRING")
+        || is_text_id_name(&m.name)
+    {
+        return None;
+    }
+    let et = r.element?;
+    let parent = et.members.get(m.parent?)?;
+    let text_like = |x: &Member| {
+        x.iec_type.to_ascii_uppercase().contains("STRING")
+            && !x.accepts_expression
+            && !is_text_id_name(&x.name)
+            && !x.name.to_ascii_lowercase().contains("image")
+    };
+    let siblings: Vec<&Member> = parent
+        .children
+        .iter()
+        .filter_map(|&i| et.members.get(i))
+        .collect();
+    if siblings.iter().filter(|x| text_like(x)).count() != 1 || !text_like(m) {
+        return None;
+    }
+    let tooltip = m.name.to_ascii_lowercase().contains("tooltip");
+    let wanted: &[&str] = if tooltip {
+        &["sTooltipId", "_pstTooltipId"]
+    } else {
+        &["sTextId", "sTextID", "_pstTextId"]
+    };
+    let sib = siblings
+        .iter()
+        .find(|x| wanted.contains(&x.name.as_str()))?;
+    let mut segs = r.path.segments().to_vec();
+    segs.pop();
+    let mut p = visusys_schema::MemberPath(segs);
+    p.push(visusys_schema::Segment::Field(sib.name.clone()));
+    Some(property_id(&p.to_string()))
+}
+
+fn is_text_id_name(n: &str) -> bool {
+    let l = n.to_ascii_lowercase();
+    l.ends_with("textid") || l.ends_with("tooltipid")
 }
 
 /// Recomputes `__StaticElementMember` if present.

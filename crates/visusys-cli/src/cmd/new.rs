@@ -90,6 +90,22 @@ pub fn run(ctx: &Ctx, a: NewArgs) -> anyhow::Result<()> {
             .cloned()
             .ok_or_else(|| errors::input("element vanished"))?;
         let r = values::resolve_key(&schema.repository, elem.type_name(), k, &ctx.lang)?;
+        // never write a member the element type does not have: CODESYS would
+        // drop it, so the assignment would be lost without a word
+        if !values::is_own_member(&schema.repository, elem.type_name(), r.id) {
+            return Err(errors::input_hint(
+                format!(
+                    "--set {s:?}: {} has no property {} ({})",
+                    elem.type_name(),
+                    r.id,
+                    r.display()
+                ),
+                format!(
+                    "list its properties with `visusys-cli schema show {}`",
+                    elem.type_name()
+                ),
+            ));
+        }
         let val = values::parse_value(&schema, &elem, r.id, v)?;
         points_set |= matches!(val, PropValue::Points(_));
         doc.set_property(pid, &[id], r.id, val)

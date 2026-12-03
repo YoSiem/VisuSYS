@@ -355,7 +355,18 @@ fn uninstall_keeps_later_entries_in_place() {
 
     let u = uninstall(&env.target, &uninstall_opts(false));
     no_problems(&u);
-    assert_eq!(u.items_with(Action::Placeholder).count(), 2);
+    let cfg_lines = config_lines(&u, &env);
+    assert_eq!(
+        cfg_lines.len(),
+        1,
+        "config.json listed once:
+{u}"
+    );
+    assert_eq!(
+        cfg_lines[0].message.matches("placeholder").count(),
+        2,
+        "{u}"
+    );
     let cfg = env.config();
     golden("config_after_uninstall_with_later_entry.json", &cfg);
     let s = String::from_utf8(cfg).unwrap();
@@ -520,4 +531,201 @@ fn relative_exe_is_refused() {
     );
     assert!(r.has_problems());
     assert!(!env.target.script_commands().join("config.json").exists());
+}
+
+// ---------------------------------------------------------------------------
+// mixed CODESYS versions: only supported profiles are touched
+// ---------------------------------------------------------------------------
+
+fn config_lines<'a>(r: &'a Report, env: &Env) -> Vec<&'a visusys_platform::codesys::ReportItem> {
+    let cfg = env.target.script_commands().join("config.json");
+    r.items
+        .iter()
+        .filter(|i| i.path.as_deref() == Some(cfg.as_path()))
+        .collect()
+}
+
+/// UserOptions folders of five profiles plus one that cannot be attributed.
+struct Mixed {
+    env: Env,
+    sp19: PathBuf,
+    sp22p1: PathBuf,
+    sp22p3: PathBuf,
+    sp23: PathBuf,
+    vendor: PathBuf,
+}
+
+fn mixed() -> Mixed {
+    let env = Env::new(Some("config/one_foreign_entry.json"), false);
+    let put = |folder: &str, profile: &str| {
+        let d = env.target.codesys.roaming.join(folder);
+        std::fs::create_dir_all(&d).unwrap();
+        let f = d.join(format!("CODESYS ({profile}).opt.tbar"));
+        std::fs::write(&f, fixture("toolbar/standard_utf16.opt.tbar")).unwrap();
+        std::fs::write(d.join(format!("CODESYS ({profile}).opt.menu")), b"menu").unwrap();
+        f
+    };
+    Mixed {
+        sp19: put("UserOptions-E0000001", "CODESYS V3.5 SP19 Patch 7"),
+        sp22p1: put("UserOptions-E0000002", "CODESYS V3.5 SP22 Patch 1"),
+        sp22p3: put("UserOptions-E0000003", "CODESYS V3.5 SP22 Patch 3"),
+        sp23: put("UserOptions-E0000004", "CODESYS V3.5 SP23"),
+        vendor: put("UserOptions-E0000005", "Vendor Automation Studio 2.1"),
+        env,
+    }
+}
+
+fn skipped(r: &Report, f: &Path) -> Option<String> {
+    r.items
+        .iter()
+        .find(|i| i.action == Action::Skip && i.path.as_deref() == Some(f))
+        .map(|i| i.message.clone())
+}
+
+#[test]
+fn mixed_versions_only_supported_toolbars_are_patched() {
+    let m = mixed();
+    let orig = fixture("toolbar/standard_utf16.opt.tbar");
+    let root = m.env.target.codesys.roaming.clone();
+
+    // dry run plans exactly what the real run does
+    let before = snapshot_tree(&root);
+    let plan = install(
+        &m.env.target,
+        &InstallOptions {
+            dry_run: true,
+            ..m.env.opts()
+        },
+    );
+    no_problems(&plan);
+    assert_eq!(snapshot_tree(&root), before);
+    assert_eq!(
+        config_lines(&plan, &m.env).len(),
+        1,
+        "config.json once:\n{plan}"
+    );
+    let patched: Vec<&Path> = plan
+        .items_with(Action::Patch)
+        .filter_map(|i| i.path.as_deref())
+        .filter(|p| p.extension().is_some_and(|e| e == "tbar"))
+        .collect();
+    assert_eq!(
+        patched,
+        vec![m.sp22p3.as_path(), m.sp23.as_path()],
+        "{plan}"
+    );
+    for f in [&m.sp19, &m.sp22p1] {
+        assert!(
+            skipped(&plan, f).unwrap().contains("unsupported version"),
+            "{plan}"
+        );
+    }
+    assert!(
+        skipped(&plan, &m.vendor)
+            .unwrap()
+            .contains("cannot attribute"),
+        "{plan}"
+    );
+
+    let r = install(&m.env.target, &m.env.opts());
+    no_problems(&r);
+    assert_eq!(config_lines(&r, &m.env).len(), 1);
+    for f in [&m.sp19, &m.sp22p1, &m.vendor] {
+        assert_eq!(std::fs::read(f).unwrap(), orig, "{} untouched", f.display());
+        assert!(!PathBuf::from(format!("{}.visusys-backup", f.display())).exists());
+    }
+    for f in [&m.sp22p3, &m.sp23] {
+        assert!(toolbar::contains_button(&std::fs::read(f).unwrap(), COMMAND_GUIDS[1]).unwrap());
+    }
+    // the .opt.menu siblings are never touched
+    for f in [&m.sp19, &m.sp22p3] {
+        assert_eq!(std::fs::read(f.with_extension("menu")).unwrap(), b"menu");
+    }
+    no_problems(&check(&m.env.target, None));
+
+    let u = uninstall(&m.env.target, &uninstall_opts(false));
+    no_problems(&u);
+    assert!(config_lines(&u, &m.env).len() <= 1);
+    for f in [&m.sp19, &m.sp22p1, &m.sp22p3, &m.sp23, &m.vendor] {
+        assert_eq!(
+            std::fs::read(f).unwrap(),
+            orig,
+            "{} restored/untouched",
+            f.display()
+        );
+    }
+    assert!(skipped(&u, &m.sp19).is_some(), "{u}");
+}
+
+#[test]
+fn uninstall_cleans_unsupported_toolbars_patched_by_an_older_build() {
+    let m = mixed();
+    let orig = fixture("toolbar/standard_utf16.opt.tbar");
+    no_problems(&install(&m.env.target, &m.env.opts()));
+    let guid = COMMAND_GUIDS[1];
+    let old_patch = toolbar::with_button(&orig, guid, "VisuSYS", "old build")
+        .unwrap()
+        .unwrap();
+
+    // An older build patched SP19 and recorded it in the state file …
+    std::fs::write(&m.sp19, &old_patch).unwrap();
+    let mut state: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&m.env.target.state_file).unwrap()).unwrap();
+    state["toolbars"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "file": m.sp19, "guid": guid, "backup": null
+        }));
+    std::fs::write(
+        &m.env.target.state_file,
+        serde_json::to_vec(&state).unwrap(),
+    )
+    .unwrap();
+    // … and SP22 P1 without a record, but with its one-time backup.
+    std::fs::write(&m.sp22p1, &old_patch).unwrap();
+    std::fs::write(format!("{}.visusys-backup", m.sp22p1.display()), &orig).unwrap();
+    // A foreign button on our slot GUID in an unsupported profile without any
+    // sign of VisuSYS: left alone.
+    std::fs::write(&m.vendor, &old_patch).unwrap();
+
+    let c = check(&m.env.target, None);
+    assert!(c.to_string().contains("older VisuSYS"), "{c}");
+
+    let u = uninstall(&m.env.target, &uninstall_opts(false));
+    no_problems(&u);
+    for f in [&m.sp19, &m.sp22p1, &m.sp22p3, &m.sp23] {
+        assert_eq!(std::fs::read(f).unwrap(), orig, "{} cleaned", f.display());
+    }
+    assert!(!PathBuf::from(format!("{}.visusys-backup", m.sp22p1.display())).exists());
+    assert_eq!(
+        std::fs::read(&m.vendor).unwrap(),
+        old_patch,
+        "unattributable file untouched"
+    );
+    assert!(
+        skipped(&u, &m.vendor).unwrap().contains("cannot attribute"),
+        "{u}"
+    );
+}
+
+#[test]
+fn mixed_versions_running_codesys_still_blocks_toolbars() {
+    let m = mixed();
+    let orig = fixture("toolbar/standard_utf16.opt.tbar");
+    let r = install(
+        &m.env.target,
+        &InstallOptions {
+            codesys_running: true,
+            ..m.env.opts()
+        },
+    );
+    no_problems(&r);
+    for f in [&m.sp22p3, &m.sp23] {
+        assert_eq!(std::fs::read(f).unwrap(), orig);
+    }
+    assert!(
+        r.items_with(Action::Skip)
+            .any(|i| i.message.contains("running"))
+    );
 }

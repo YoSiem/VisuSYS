@@ -90,28 +90,111 @@ impl Document {
 
     /// Writes the document back into its native source file: edited pages
     /// replace their entries, removed pages are dropped, new pages are
-    /// appended as new `StructuredView`s (export files only, linked like the
-    /// file's first visualization). Unedited entries keep their bytes.
+    /// appended to the file's `EntryList` (linked like the file's first
+    /// visualization). Unedited entries keep their bytes, so a file CODESYS
+    /// wrote comes back byte-identical. Element identities are healed (shared
+    /// GUIDs / ids / names split, a no-op for CODESYS data). A file in the
+    /// old VisuSYS shape (one `StructuredView` per object, which
+    /// `import_native` ignores) is rewritten in the IDE's `EntryList` shape.
     pub fn to_native(&self) -> Result<Vec<u8>> {
         let src = self
             .native
             .as_ref()
             .ok_or_else(|| ModelError::invalid("document was not opened from a native file"))?;
-        let mut out = src.doc.clone();
-        let mut kept: HashSet<&NodePath> = HashSet::new();
-        let mut new_pages = Vec::new();
-        for page in &self.pages {
-            match &page.source_path {
-                Some(path) if src.page_paths.contains(path) => {
-                    kept.insert(path);
-                    let built = page.to_entry();
-                    let slot = tree::node_at_mut(&mut out.root, path)
-                        .ok_or_else(|| ModelError::invalid("entry path"))?;
-                    if *slot != built {
-                        *slot = built;
+        let repo = &self.schema().repository;
+        let built_entry = |page: &Page| -> Node {
+            let mut built = page.to_entry();
+            // no-ops for CODESYS data; heal elements created before text
+            // ids and unique identities were maintained
+            crate::element::normalize_text_ids_tree(&mut built);
+            let mut g = GuidGen::seeded(u64::from_le_bytes(
+                page.guid().as_bytes()[..8].try_into().unwrap_or([0; 8]),
+            ));
+            heal_identities(&mut built, &mut g);
+            built
+        };
+        let link = src
+            .page_paths
+            .first()
+            .and_then(|p| tree::node_at(&src.doc.root, p))
+            .map(parent_link);
+        let new_entry = |page: &Page| -> Node {
+            let mut entry = built_entry(page);
+            entry.clear_layout();
+            if let Some((g, path)) = &link {
+                set_parent_link(&mut entry, *g, path);
+            }
+            strip_parent_objects(&mut entry);
+            refresh_static_flags(repo, &mut entry);
+            entry
+        };
+        let by_path: HashMap<&NodePath, &Page> = self
+            .pages
+            .iter()
+            .filter_map(|p| p.source_path.as_ref().map(|sp| (sp, p)))
+            .filter(|(sp, _)| src.page_paths.contains(sp))
+            .collect();
+        let new_pages: Vec<&Page> = self
+            .pages
+            .iter()
+            .filter(|p| {
+                p.source_path
+                    .as_ref()
+                    .is_none_or(|sp| !src.page_paths.contains(sp))
+            })
+            .collect();
+        if is_per_object_export(&src.doc) {
+            let mut entries = Vec::new();
+            let mut view = None;
+            if let Node::Element(ef) = &src.doc.root {
+                for (i, sv) in ef.children.iter().enumerate() {
+                    let Node::Element(sve) = sv else { continue };
+                    if sve.tag != "StructuredView" {
+                        continue;
+                    }
+                    if view.is_none() {
+                        view = sve.attr("Guid").and_then(|g| Guid::parse(g).ok());
+                    }
+                    for (j, c) in sve.children.iter().enumerate() {
+                        if matches!(c, Node::Element(_)) {
+                            continue;
+                        }
+                        let path = vec![i, j];
+                        if src.page_paths.contains(&path) {
+                            if let Some(p) = by_path.get(&path) {
+                                let mut e = built_entry(p);
+                                e.clear_layout();
+                                entries.push(e);
+                            }
+                        } else {
+                            let mut e = c.clone();
+                            e.clear_layout();
+                            entries.push(e);
+                        }
                     }
                 }
-                _ => new_pages.push(page),
+            }
+            for p in &new_pages {
+                entries.push(new_entry(p));
+            }
+            let view = view.unwrap_or_else(|| {
+                let mut used = HashSet::new();
+                for e in &entries {
+                    tree::collect_all_guids(e, &mut used);
+                }
+                GuidGen::seeded(0x5653_5953).next_unused(&mut used)
+            });
+            return Ok(ide_export(entries, view).to_bytes());
+        }
+        let mut out = src.doc.clone();
+        let mut kept: HashSet<&NodePath> = HashSet::new();
+        for (path, page) in &by_path {
+            kept.insert(path);
+            let built = built_entry(page);
+            let slot = tree::node_at_mut(&mut out.root, path)
+                .ok_or_else(|| ModelError::invalid("entry path"))?;
+            if *slot != built {
+                *slot = built;
             }
         }
         let mut removed: Vec<&NodePath> = src
@@ -124,31 +207,11 @@ impl Document {
             remove_entry(&mut out.root, path);
         }
         if !new_pages.is_empty() {
-            let is_export = matches!(&out.root, Node::Element(e) if e.tag == "ExportFile");
-            if !is_export {
-                return Err(ModelError::invalid(
-                    "new pages can only be added to an .export file",
-                ));
-            }
-            let link = src
-                .page_paths
-                .first()
-                .and_then(|p| tree::node_at(&src.doc.root, p))
-                .map(parent_link);
-            for page in new_pages {
-                let mut entry = page.to_entry();
-                entry.clear_layout();
-                if let Some((g, path)) = &link {
-                    set_parent_link(&mut entry, *g, path);
-                }
-                strip_parent_objects(&mut entry);
-                refresh_static_flags(&self.schema().repository, &mut entry);
-                let view = XmlDocument::new_export(vec![(page.guid(), entry)]);
-                if let (Node::Element(dst), Node::Element(v)) = (&mut out.root, view.root)
-                    && let Some(sv) = v.children.into_iter().next()
-                {
-                    dst.children.push(sv);
-                }
+            let list = entry_list_mut(&mut out.root).ok_or_else(|| {
+                ModelError::invalid("new pages can only be added to an .export file")
+            })?;
+            for p in new_pages {
+                list.push(as_root_entry(new_entry(p)));
             }
         }
         Ok(out.to_bytes())
@@ -165,6 +228,7 @@ impl Document {
         for &pid in pages {
             let page = self.page_ref(pid)?;
             let mut entry = page.to_entry();
+            crate::element::normalize_text_ids_tree(&mut entry);
             entry.clear_layout();
             let old = page.guid();
             let mut used = HashSet::new();
@@ -187,9 +251,14 @@ impl Document {
             }
             fix_counters(&mut entry);
             refresh_static_flags(&self.schema().repository, &mut entry);
-            views.push((new, entry));
+            views.push(entry);
         }
-        Ok(XmlDocument::new_export(views).to_bytes())
+        let mut used = HashSet::new();
+        for e in &views {
+            tree::collect_all_guids(e, &mut used);
+        }
+        let view = guidgen.next_unused(&mut used);
+        Ok(ide_export(views, view).to_bytes())
     }
 }
 
@@ -280,6 +349,9 @@ fn collect_element_guids(n: &Node, out: &mut Vec<Guid>) {
 }
 
 pub(crate) fn renew_element_guids(entry: &mut Node, guidgen: &mut GuidGen) {
+    // shared GUIDs first get one GUID per element, so the one-to-one
+    // remapping below cannot merge them again
+    heal_identities(entry, guidgen);
     let mut gs = Vec::new();
     if let Some(list) = entry.at("Object/VisualElemList") {
         collect_element_guids(list, &mut gs);
@@ -412,5 +484,204 @@ fn refresh_static_flags(repo: &Repository, entry: &mut Node) {
     }
     if let Some(list) = entry.at_mut("Object/VisualElemList") {
         rec(repo, list);
+    }
+}
+
+/// Class id of the IDE's export container (`Profile`, `EntryList`,
+/// `ProfileName`).
+pub const EXPORT_CONTAINER: &str = "{3daac5e4-660e-42e4-9cea-3711b98bfb63}";
+
+/// An `.export` document in the shape the IDE writes and `import_native`
+/// accepts (CODESYS 3.5.22.30, verified live): `ExportFile` › one
+/// `StructuredView` › `{3daac5e4}` container with `Profile` (null), `List2
+/// EntryList` of object entries with `IsRoot = True`, `ProfileName` (null).
+/// One `StructuredView` per object entry (`IsRoot` False or True) is
+/// ignored by `import_native` (`no_changes`).
+pub fn ide_export(entries: Vec<Node>, view: Guid) -> XmlDocument {
+    let entries: Vec<Node> = entries.into_iter().map(as_root_entry).collect();
+    let mut list = Node::list(Some("EntryList"), "", entries);
+    if let Node::List(l) = &mut list {
+        l.kind = visusys_archive::ListKind::List2;
+        l.ty = None;
+    }
+    let container = Node::object(
+        None,
+        EXPORT_CONTAINER,
+        vec![
+            Node::null(Some("Profile")),
+            list,
+            Node::null(Some("ProfileName")),
+        ],
+    );
+    XmlDocument::new_export(vec![(view, container)])
+}
+
+/// An entry as a root entry of an export container: `IsRoot = True`, no
+/// per-object `xml:space` attribute.
+fn as_root_entry(mut e: Node) -> Node {
+    tree::set_field_bool(&mut e, "IsRoot", true, Form::Xml);
+    if let Node::Object(o) = &mut e {
+        o.extra_attrs.retain(|a| a.name != "xml:space");
+    }
+    e
+}
+
+/// The `EntryList` of an IDE-shaped export, if any.
+fn entry_list_mut(root: &mut Node) -> Option<&mut Vec<Node>> {
+    let Node::Element(ef) = root else { return None };
+    for sv in ef.children.iter_mut() {
+        if let Some(c) = sv.children_mut() {
+            for x in c.iter_mut() {
+                if x.type_name() == Some(EXPORT_CONTAINER) {
+                    return x.field_mut("EntryList").and_then(Node::children_mut);
+                }
+            }
+        }
+    }
+    None
+}
+
+/// `true` for an `ExportFile` with one `StructuredView` per object (the
+/// shape VisuSYS wrote before; `import_native` ignores it).
+fn is_per_object_export(doc: &XmlDocument) -> bool {
+    match &doc.root {
+        Node::Element(e) if e.tag == "ExportFile" => {
+            e.child_elements()
+                .filter(|sv| sv.tag == "StructuredView")
+                .all(|sv| {
+                    sv.children
+                        .iter()
+                        .all(|c| c.type_name() != Some(EXPORT_CONTAINER))
+                })
+                && e.child_elements().any(|sv| sv.tag == "StructuredView")
+        }
+        _ => false,
+    }
+}
+
+/// Makes the element identities of a page entry unique: the first element
+/// with a GUID / `VisualElementId` / `GenElemInst_N` keeps it, later
+/// duplicates (and nil GUIDs or the page's own GUID) get fresh values, and
+/// the page counters are raised to cover them. CODESYS rejects a page with
+/// shared element GUIDs (C0000 "nicht eindeutige IDs", C0087). A no-op for
+/// pages CODESYS wrote. Returns `true` if something changed.
+pub(crate) fn heal_identities(entry: &mut Node, guidgen: &mut GuidGen) -> bool {
+    let page_guid = entry.at("MetaObject/Guid").and_then(Node::as_guid);
+    let mut used = HashSet::new();
+    tree::collect_all_guids(entry, &mut used);
+    let mut max_id = 0i64;
+    let mut max_n = 0i64;
+    if let Some(list) = entry.at("Object/VisualElemList") {
+        list.walk(&mut |x| {
+            if x.type_name() == Some(class::ELEMENT) {
+                max_id = max_id.max(
+                    x.field("VisualElementId")
+                        .and_then(Node::as_i64)
+                        .unwrap_or(0),
+                );
+                if let Some(n) = gen_number(x) {
+                    max_n = max_n.max(n);
+                }
+            }
+        });
+    }
+    let mut st = HealState {
+        seen_guid: HashSet::new(),
+        seen_id: HashSet::new(),
+        seen_name: HashSet::new(),
+        next_id: max_id + 1,
+        next_n: max_n + 1,
+        changed: false,
+    };
+    if let Some(list) = entry.at_mut("Object/VisualElemList") {
+        heal_rec(list, page_guid, guidgen, &mut used, &mut st);
+    }
+    if st.changed
+        && let Some(o) = entry.field_mut("Object")
+    {
+        let counter = o
+            .field("UniqueIdGenerator")
+            .and_then(Node::as_i64)
+            .unwrap_or(0);
+        if st.next_id - 1 > counter {
+            tree::set_field_str(
+                o,
+                "UniqueIdGenerator",
+                &(st.next_id - 1).to_string(),
+                Form::Xml,
+            );
+        }
+        let last = o
+            .field("LastUsedIdForIdentifier")
+            .and_then(Node::as_i64)
+            .unwrap_or(0);
+        if st.next_n - 1 > last {
+            tree::set_field_i64(o, "LastUsedIdForIdentifier", st.next_n - 1, Form::Xml);
+        }
+    }
+    st.changed
+}
+
+struct HealState {
+    seen_guid: HashSet<Guid>,
+    seen_id: HashSet<i64>,
+    seen_name: HashSet<String>,
+    next_id: i64,
+    next_n: i64,
+    changed: bool,
+}
+
+fn gen_number(x: &Node) -> Option<i64> {
+    x.field("VisualElementIdentifier")
+        .and_then(Node::as_str)
+        .and_then(|s| s.strip_prefix("GenElemInst_"))
+        .and_then(|s| s.parse::<i64>().ok())
+}
+
+fn heal_rec(
+    n: &mut Node,
+    page_guid: Option<Guid>,
+    guidgen: &mut GuidGen,
+    used: &mut HashSet<Guid>,
+    st: &mut HealState,
+) {
+    if n.type_name() == Some(class::ELEMENT) {
+        let g = n
+            .field("VisualElementIdentification")
+            .and_then(Node::as_guid);
+        if let Some(g) = g
+            && (g.is_nil() || Some(g) == page_guid || !st.seen_guid.insert(g))
+        {
+            let fresh = guidgen.next_unused(used);
+            tree::set_field_guid(n, "VisualElementIdentification", fresh);
+            st.seen_guid.insert(fresh);
+            st.changed = true;
+        }
+        if let Some(id) = n.field("VisualElementId").and_then(Node::as_i64)
+            && !st.seen_id.insert(id)
+        {
+            tree::set_field_i64(n, "VisualElementId", st.next_id, Form::Xml);
+            st.seen_id.insert(st.next_id);
+            st.next_id += 1;
+            st.changed = true;
+        }
+        if let Some(name) = n
+            .field("VisualElementIdentifier")
+            .and_then(Node::as_str)
+            .map(str::to_string)
+            && !name.is_empty()
+            && !st.seen_name.insert(name)
+        {
+            let fresh = format!("GenElemInst_{}", st.next_n);
+            st.next_n += 1;
+            tree::set_field_str(n, "VisualElementIdentifier", &fresh, Form::Xml);
+            st.seen_name.insert(fresh);
+            st.changed = true;
+        }
+    }
+    if let Some(c) = n.children_mut() {
+        for x in c {
+            heal_rec(x, page_guid, guidgen, used, st);
+        }
     }
 }

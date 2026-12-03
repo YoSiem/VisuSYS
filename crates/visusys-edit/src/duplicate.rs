@@ -538,15 +538,14 @@ pub fn array_duplicate(
     Ok((plan, preview))
 }
 
-/// Removes the GlobalTextList ids (`_pstTextId`) of a detached element and
-/// its children: a copy must not share the original's text id (the IDE
-/// assigns fresh ones on paste/import).
+/// Renews the GlobalTextList ids (`_pstTextId`, `_pstTooltipId`) of a
+/// detached element and its children: a copy must not share the original's
+/// text id, but a non-empty text must keep an id member (CODESYS drops a
+/// pasted element whose text has none) — the unregistered id `''`, which
+/// the IDE replaces on paste/import (see `Element::renew_text_ids`).
 pub fn clear_text_ids(e: &mut Element) -> EditResult<()> {
-    e.remove_member(ids::TEXT_ID);
-    bindings::for_each_detached_child(e, &mut |k| {
-        k.remove_member(ids::TEXT_ID);
-        Ok(())
-    })
+    e.renew_text_ids();
+    Ok(())
 }
 
 /// Pushes `Replace` ops that turn the in-page subtree `id` into the

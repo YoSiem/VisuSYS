@@ -38,14 +38,27 @@ unchanged.
 
 ## Status
 
-**v0.1.0 — first public release.** The clipboard format and the paste path are validated
-against clipboard captures from CODESYS 3.5.22.30 (Visualization profile 4.10.0.0):
-payloads copied in CODESYS decode and re-encode byte for byte. End-to-end verification of
-0.1.0 inside the IDE is pending.
+**v0.1.0 — first public release.** Expect rough edges; please report what breaks (see
+[Contributing](#contributing)).
 
-<!-- live-verification: update -->
+### Verification status
 
-Expect rough edges; please report what breaks (see [Contributing](#contributing)).
+Checked live on **CODESYS V3.5 SP22 Patch 3 (3.5.22.30)**, Visualization profile 4.10.0.0,
+with a throwaway project:
+
+| Area | Result |
+|---|---|
+| Native Ctrl+V of VisuSYS clipboard payloads | **16/16 cases pass**: single elements, texts and tooltips (registered in the GlobalTextList automatically), button input actions, variable bindings, multi-selection, group, whole page |
+| `.export` round trip IDE → VisuSYS → IDE | Identical apart from object and element identities; the application builds with **0 errors** |
+| Generated pages: faceplate frame with Frames for instances, value rows, composite button, navigation bar, array grid | Import and build with **0 errors** |
+| IDE scripts: variable import, hand-over to the app | Run in the real CODESYS scripting engine |
+
+Not yet verified in a live IDE:
+
+- installing the toolbar button into a real CODESYS profile (dry run only);
+- the replace-on-import path of `visusys_import.py` (unit-tested against fakes);
+- copying from the GUI window by hand (same code path as the CLI; covered by automated UI
+  tests only).
 
 ## Features
 
@@ -245,7 +258,10 @@ Full reference with worked examples: [docs/cli.md](docs/cli.md).
 - **Variables:** `symbols.json` contains the project's own declarations; library function
   block types come from a built-in catalog, and implicit compiler variables are not
   included.
-- *Import page from VisuSYS* (an IDE script that imports exported pages) is experimental.
+- *Import page from VisuSYS* (an IDE script that imports exported pages) is experimental;
+  its replace-on-import path has not been run in a live IDE yet.
+- The toolbar-button installation has only been dry-run against a real CODESYS profile
+  (see [Verification status](#verification-status)).
 - CODESYS allows at most 16 Script Commands; the installer reports when none is free.
 
 ## How it works

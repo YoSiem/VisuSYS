@@ -253,22 +253,27 @@ fn export_new_page_is_importable_shape() {
         assert!(e.element_id().unwrap() <= bp.unique_id_generator());
         assert!(e.identifier_number().unwrap() <= bp.last_used_identifier());
     }
-    // the StructuredView carries the object GUID
+    // IDE shape: one StructuredView with its own GUID, the export container
+    // and the object as a root entry (see tests/identity_export.rs)
     let sv = match &xml.root {
-        Node::Element(e) => e
-            .child("StructuredView")
-            .unwrap()
-            .attr("Guid")
-            .unwrap()
-            .to_string(),
+        Node::Element(e) => e.child("StructuredView").unwrap().clone(),
         _ => panic!(),
     };
-    assert_eq!(sv, g.to_braced());
+    assert_ne!(sv.attr("Guid").unwrap(), g.to_braced());
+    assert_eq!(
+        sv.children[0].type_name(),
+        Some(visusys_model::native::EXPORT_CONTAINER)
+    );
 }
 
 #[test]
 fn edit_export_in_place_changes_only_that_page() {
-    let bytes = native_export();
+    // the hand-written fixture lacks the text id CODESYS always writes; the
+    // first write heals it (see roundtrip.rs) — start from the healed file
+    let bytes = Document::from_native(&native_export(), schema())
+        .unwrap()
+        .to_native()
+        .unwrap();
     let mut doc = Document::from_native(&bytes, schema()).unwrap();
     let page = doc.pages()[0].id();
     let id = doc.pages()[0].roots()[0];

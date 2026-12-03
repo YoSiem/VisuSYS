@@ -175,8 +175,9 @@ pub struct ConvertArgs {
     /// .bin output: keep element GUIDs (default: fresh ones, like a copy)
     #[arg(long)]
     pub keep_identity: bool,
-    /// Seed for generated GUIDs (reproducible output)
-    #[arg(long, value_name = "N")]
+    /// Tests only: seed for generated GUIDs (deterministic identities; never
+    /// import such files into a real project)
+    #[arg(long, value_name = "N", hide = true)]
     pub seed: Option<u64>,
     /// Page name when the input is a clipboard payload
     #[arg(long, default_value = "VisuSYS_Page", value_name = "NAME")]
@@ -235,8 +236,8 @@ pub enum ClipboardCmd {
         /// Do not add the plain-text summary (CF_UNICODETEXT)
         #[arg(long)]
         no_text: bool,
-        /// Seed for the fresh element GUIDs
-        #[arg(long, value_name = "N")]
+        /// Tests only: seed for the fresh element GUIDs
+        #[arg(long, value_name = "N", hide = true)]
         seed: Option<u64>,
     },
     /// Save what was copied in CODESYS (.bin, .export or .visusys)
@@ -303,8 +304,8 @@ pub struct NewArgs {
     /// Page name for .export / .visusys output
     #[arg(long, default_value = "VisuSYS_Page", value_name = "NAME")]
     pub page_name: String,
-    /// Seed for generated GUIDs
-    #[arg(long, value_name = "N")]
+    /// Tests only: seed for generated GUIDs (deterministic identities)
+    #[arg(long, value_name = "N", hide = true)]
     pub seed: Option<u64>,
 }
 
@@ -483,14 +484,15 @@ pub struct GenOut {
     /// Save to a file (.bin, .export, .visusys)
     #[arg(short, long, value_name = "FILE")]
     pub output: Option<PathBuf>,
-    /// Page name for .export / .visusys output
-    #[arg(long, default_value = "VisuSYS_Page", value_name = "NAME")]
-    pub page_name: String,
+    /// Name of the page that receives the generated elements (default
+    /// VisuSYS_Page); it is the page written to .export / .visusys output
+    #[arg(long, value_name = "NAME")]
+    pub page_name: Option<String>,
     /// Top-left corner X,Y
     #[arg(long, value_name = "X,Y", default_value = "10,10")]
     pub at: String,
-    /// Seed for generated GUIDs
-    #[arg(long, value_name = "N")]
+    /// Tests only: seed for generated GUIDs (deterministic identities)
+    #[arg(long, value_name = "N", hide = true)]
     pub seed: Option<u64>,
 }
 
@@ -501,6 +503,7 @@ pub enum GenerateCmd {
     /// A composite button (background, caption, overlays, input on top)
     Button(ButtonArgs),
     /// One composite button per visualization page that shows that page
+    #[command(alias = "navigation-bar")]
     NavBar(NavBarArgs),
     /// A table of value fields: one row per array element, one column per member
     ArrayGrid(ArrayGridArgs),
@@ -527,9 +530,9 @@ pub struct FramesArgs {
     /// ST_Motor; END_VAR" (needs --size)
     #[arg(long, value_name = "TEXT", requires = "size", conflicts_with = "page")]
     pub interface: Option<String>,
-    /// Put the Frames on this page of the --from file (default: a new page
-    /// named --page-name)
-    #[arg(long, value_name = "PAGE")]
+    /// Put the Frames on this page of the --from file and write the whole
+    /// file (default: a new page named --page-name)
+    #[arg(long, value_name = "PAGE", conflicts_with = "page_name")]
     pub page: Option<String>,
     /// Frames per row
     #[arg(long, default_value_t = 4)]
@@ -591,7 +594,9 @@ pub struct FaceplateArgs {
     #[arg(long, value_name = "NAME", requires = "as_frame")]
     pub parameter: Option<String>,
     /// With --as-frame: also place one Frame per instance (comma-separated)
-    /// on the page, each with its instance assigned to the parameter
+    /// on --page-name, each with its instance assigned to the parameter.
+    /// With --instance too, Frames are placed for --instance first, then
+    /// these (duplicates dropped, case-insensitive)
     #[arg(
         long,
         value_delimiter = ',',
@@ -600,7 +605,7 @@ pub struct FaceplateArgs {
     )]
     pub frame_instances: Vec<String>,
     /// Frames per row
-    #[arg(long, default_value_t = 4, value_name = "N")]
+    #[arg(long, default_value_t = 4, value_name = "N", requires = "as_frame")]
     pub frame_columns: u32,
     #[command(flatten)]
     pub out: GenOut,
@@ -651,13 +656,17 @@ pub struct ButtonArgs {
 #[command(group(clap::ArgGroup::new("target").required(true).multiple(true).args(["copy", "output"])))]
 #[command(group(clap::ArgGroup::new("source").required(true).args(["pages", "from"])))]
 pub struct NavBarArgs {
-    /// Page names (comma-separated)
+    /// Page names (comma-separated), one button each; the bar is placed on
+    /// --page-name
     #[arg(long, value_delimiter = ',', value_name = "NAMES")]
     pub pages: Vec<String>,
-    /// Take the pages from a file (.export, .xml, .visusys)
+    /// Take the pages from a file (.export, .xml, .visusys); the bar is
+    /// placed on its page --page-name (default: --current, else the first)
+    /// and the whole file is written
     #[arg(long, value_name = "FILE")]
     pub from: Option<PathBuf>,
-    /// The page the bar is for (highlighted; default: the first)
+    /// The highlighted button (default: --page-name when it is one of the
+    /// pages, else the first page)
     #[arg(long, value_name = "PAGE")]
     pub current: Option<String>,
     /// Vertical bar
@@ -669,6 +678,10 @@ pub struct NavBarArgs {
     /// Gap between buttons
     #[arg(long, default_value_t = 8)]
     pub gap: i32,
+    /// symbols.json or cds-text-sync folder (or env VISUSYS_SYMBOLS): warn
+    /// about pages that have interface parameters (frame visualizations)
+    #[arg(long, env = "VISUSYS_SYMBOLS", value_name = "PATH")]
+    pub symbols: Option<PathBuf>,
     #[command(flatten)]
     pub out: GenOut,
 }

@@ -310,5 +310,66 @@ class MainOffline(unittest.TestCase):
         self.assertIn("could not start", errors[0])
 
 
+class LiveIdeFindings(unittest.TestCase):
+    """Regressions found against the real CODESYS 3.5.22.30 ScriptEngine (Run 4)."""
+
+    def test_libraries_come_from_references_not_get_libraries(self):
+        # Real get_libraries() returns name strings; reading attributes of those
+        # gave 17 all-null library records in the live symbols.json.
+        lm = fakes.FakeLibMan([fakes.FakeLib("Standard, * (System)", placeholder="Standard",
+                                             resolution="Standard, 3.5.17.0 (System)",
+                                             namespace="Standard", system_library=True)])
+        recs = vo.library_records([], lm)
+        self.assertEqual(len(recs), 1)
+        self.assertEqual((recs[0].get("display"), recs[0].get("placeholder"), recs[0].get("resolved"),
+                          recs[0].get("namespace"), recs[0].get("system")),
+                         ("Standard, * (System)", "Standard", "Standard, 3.5.17.0 (System)",
+                          "Standard", True))
+
+    def test_libraries_fall_back_to_names(self):
+        class NamesOnly(object):
+            @property
+            def references(self):
+                raise AttributeError("no references before 3.5.5")
+
+            def get_libraries(self, recursive=False):
+                return ["Standard, 3.5.17.0 (System)"]
+        diag = []
+        recs = vo.library_records(diag, NamesOnly())
+        self.assertEqual([(r.get("display"), r.get("resolved")) for r in recs],
+                         [("Standard, 3.5.17.0 (System)", "Standard, 3.5.17.0 (System)")])
+        self.assertEqual(len(diag), 1)
+
+    def test_pipe_types_need_system_core_reference(self):
+        # IronPython in CODESYS: "No module named Pipes" until System.Core is referenced.
+        import types
+        pipes = types.ModuleType("System.IO.Pipes")
+        pipes.NamedPipeClientStream, pipes.PipeDirection, pipes.PipeOptions = "S", "D", "O"
+        system = types.ModuleType("System")
+        system_io = types.ModuleType("System.IO")
+        system.IO = system_io
+        added = []
+        clr = types.ModuleType("clr")
+
+        def add_reference(name):
+            added.append(name)
+            if name == "System.Core":
+                sys.modules["System.IO.Pipes"] = pipes
+                system_io.Pipes = pipes
+        clr.AddReference = add_reference
+        saved = {k: sys.modules.get(k) for k in ("clr", "System", "System.IO", "System.IO.Pipes")}
+        sys.modules.update({"clr": clr, "System": system, "System.IO": system_io})
+        sys.modules.pop("System.IO.Pipes", None)
+        try:
+            self.assertEqual(vo.load_pipe_types(), ("S", "D", "O"))
+            self.assertEqual(added, ["System.Core"])
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+
+
 if __name__ == "__main__":
     unittest.main()

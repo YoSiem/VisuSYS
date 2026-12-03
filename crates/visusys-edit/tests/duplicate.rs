@@ -239,8 +239,15 @@ fn groups_are_rewritten_recursively_with_preview_snapshot() {
             .member_str(ids::TEXT_VARIABLE),
         Some("PLC_PRG.fbPump3.rActual")
     );
-    // copies have no GlobalTextList id of their own
-    assert!(!page.element(copy[0]).unwrap().has_member(ids::TEXT_ID));
+    // copies do not share the original's GlobalTextList id: a non-empty
+    // text gets the unregistered id '' (CODESYS drops a pasted text element
+    // without any id member and registers a real one on paste/import)
+    let c0 = page.element(copy[0]).unwrap();
+    if c0.member_str(ids::TEXT).is_some_and(|t| !t.is_empty()) {
+        assert_eq!(c0.member_str(ids::TEXT_ID), Some(""));
+    } else {
+        assert!(!c0.has_member(ids::TEXT_ID));
+    }
     d.undo().unwrap();
     assert!(d == original);
 }

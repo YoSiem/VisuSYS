@@ -3,7 +3,7 @@ source: crates/visusys-cli/tests/snapshots.rs
 expression: snap(&v)
 ---
 {
-  "changes": 6,
+  "changes": 5,
   "problems": 0,
   "report": {
     "commands": [
@@ -23,11 +23,6 @@ expression: snap(&v)
         "path": "C:/Program Files/VisuSYS/visusys.exe"
       },
       {
-        "action": "patch",
-        "message": "VisuSYS: entry appended (slot 1, ExecuteScript11)",
-        "path": "<TMP>/Local/CODESYS/Script Commands/config.json"
-      },
-      {
         "action": "write",
         "message": "command icon",
         "path": "<TMP>/Local/CODESYS/Script Commands/VisuSYS/visusys.ico"
@@ -39,7 +34,7 @@ expression: snap(&v)
       },
       {
         "action": "patch",
-        "message": "Script Commands config.json",
+        "message": "Script Commands config.json: VisuSYS: entry appended (slot 1, ExecuteScript11)",
         "path": "<TMP>/Local/CODESYS/Script Commands/config.json"
       },
       {

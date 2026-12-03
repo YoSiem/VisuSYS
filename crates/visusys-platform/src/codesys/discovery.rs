@@ -34,6 +34,31 @@ impl IdeVersion {
         *self >= Self::MIN_SUPPORTED
     }
 
+    /// Version of a standard CODESYS profile name, the inverse of
+    /// [`profile_style`](Self::profile_style): `CODESYS V3.5 SP22 Patch 3` →
+    /// `3.5.22.30`, `CODESYS V3.5 SP23` → `3.5.23.0`. Anything else (vendor
+    /// forks, extra words) is `None`: the profile cannot be attributed.
+    pub fn from_profile_name(name: &str) -> Option<Self> {
+        let rest = name.strip_prefix("CODESYS V")?;
+        let (ab, rest) = rest.split_once(" SP")?;
+        let (a, b) = ab.split_once('.')?;
+        let (sp, patch) = match rest.split_once(" Patch ") {
+            Some((sp, p)) => (sp, Some(p)),
+            None => (rest, None),
+        };
+        let num = |s: &str| -> Option<u32> {
+            if s.is_empty() || !s.bytes().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            s.parse().ok()
+        };
+        let patch = match patch {
+            Some(p) => num(p)?.checked_mul(10)?,
+            None => 0,
+        };
+        Some(Self([num(a)?, num(b)?, num(sp)?, patch]))
+    }
+
     /// Profile-style name, e.g. `CODESYS V3.5 SP22 Patch 3`.
     pub fn profile_style(&self) -> String {
         let [a, b, sp, p] = self.0;
@@ -150,14 +175,65 @@ pub fn discover_installations(roots: &[PathBuf]) -> Vec<IdeInstallation> {
 }
 
 /// A profile's toolbar file.
+///
+/// Mapping rule: a `UserOptions-<hash>` folder holds the option files of a
+/// CODESYS *profile*. The hash cannot be derived, but every file in the
+/// folder is named `CODESYS (<profile name>).opt.*`, and the profile name is
+/// the stem of `<install>\CODESYS\Profiles\<profile name>.profile.xml` of one
+/// installation. Standard profile names encode the version
+/// ([`IdeVersion::from_profile_name`]), so each toolbar file is attributed to
+/// a version by its own file name. Files that cannot be attributed are never
+/// modified.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ProfileToolbar {
     pub file: PathBuf,
     /// Profile name from `CODESYS (<profile>).opt.tbar`, when it matches.
     pub profile: Option<String>,
+    /// Version the profile belongs to, when the name can be attributed.
+    pub version: Option<IdeVersion>,
 }
 
-/// Every `<codesys_roaming>\UserOptions-*\*.opt.tbar`, sorted.
+impl ProfileToolbar {
+    /// Attributed to a supported version (>= 3.5.22.30).
+    pub fn supported(&self) -> bool {
+        self.version.is_some_and(|v| v.is_supported())
+    }
+
+    /// Why VisuSYS must not modify this file, or `None` when it may.
+    pub fn unsupported_reason(&self) -> Option<String> {
+        match (&self.profile, self.version) {
+            (_, Some(v)) if v.is_supported() => None,
+            (Some(p), Some(v)) => Some(format!(
+                "unsupported version: profile \"{p}\" is CODESYS {v}; VisuSYS needs {} or newer",
+                IdeVersion::MIN_SUPPORTED
+            )),
+            (Some(p), None) => Some(format!(
+                "cannot attribute profile \"{p}\" to a CODESYS version"
+            )),
+            (None, _) => Some("cannot attribute this file to a CODESYS profile".into()),
+        }
+    }
+}
+
+/// The toolbar file `path`, attributed by its file name.
+pub fn profile_toolbar(path: &Path) -> ProfileToolbar {
+    let profile = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .and_then(|n| n.strip_suffix(".opt.tbar"))
+        .and_then(|s| s.strip_prefix("CODESYS ("))
+        .and_then(|s| s.strip_suffix(')'))
+        .map(str::to_string);
+    let version = profile.as_deref().and_then(IdeVersion::from_profile_name);
+    ProfileToolbar {
+        file: path.to_path_buf(),
+        profile,
+        version,
+    }
+}
+
+/// Every `<codesys_roaming>\UserOptions-*\*.opt.tbar`, sorted, of every
+/// version (filter with [`ProfileToolbar::supported`]).
 pub fn toolbar_files(codesys_roaming: &Path) -> Vec<ProfileToolbar> {
     let mut out = Vec::new();
     for dir in sorted_dir(codesys_roaming) {
@@ -175,14 +251,10 @@ pub fn toolbar_files(codesys_roaming: &Path) -> Vec<ProfileToolbar> {
             let Some(stem) = name.strip_suffix(".opt.tbar") else {
                 continue;
             };
-            if !f.is_file() {
+            if stem.is_empty() || !f.is_file() {
                 continue;
             }
-            let profile = stem
-                .strip_prefix("CODESYS (")
-                .and_then(|s| s.strip_suffix(')'))
-                .map(str::to_string);
-            out.push(ProfileToolbar { file: f, profile });
+            out.push(profile_toolbar(&f));
         }
     }
     out
@@ -258,5 +330,38 @@ mod tests {
         let f = toolbar_files(t.path());
         assert_eq!(f.len(), 1);
         assert_eq!(f[0].profile.as_deref(), Some("CODESYS V3.5 SP22 Patch 3"));
+        assert_eq!(f[0].version, IdeVersion::parse("3.5.22.30"));
+        assert!(f[0].supported());
+    }
+
+    #[test]
+    fn profile_names() {
+        let p = IdeVersion::from_profile_name;
+        assert_eq!(
+            p("CODESYS V3.5 SP22 Patch 3"),
+            IdeVersion::parse("3.5.22.30")
+        );
+        assert_eq!(
+            p("CODESYS V3.5 SP19 Patch 7"),
+            IdeVersion::parse("3.5.19.70")
+        );
+        assert_eq!(p("CODESYS V3.5 SP23"), IdeVersion::parse("3.5.23.0"));
+        for bad in [
+            "Vendor IDE 1.0",
+            "CODESYS V3.5 SP22 Patch 3 Hotfix",
+            "CODESYS V3.5 SPx",
+            "",
+        ] {
+            assert_eq!(p(bad), None, "{bad}");
+        }
+        for v in ["3.5.22.30", "3.5.19.70", "3.5.23.0"] {
+            let v = IdeVersion::parse(v).unwrap();
+            assert_eq!(p(&v.profile_style()), Some(v));
+        }
+        let t = profile_toolbar(Path::new("X/CODESYS (CODESYS V3.5 SP22 Patch 1).opt.tbar"));
+        assert!(!t.supported());
+        assert!(t.unsupported_reason().unwrap().contains("3.5.22.10"));
+        let t = profile_toolbar(Path::new("X/CODESYS (Vendor IDE).opt.tbar"));
+        assert!(t.unsupported_reason().unwrap().contains("cannot attribute"));
     }
 }

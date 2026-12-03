@@ -81,11 +81,11 @@ members have none. `reset_to_default` writes it or removes the member.
 | centre | moving moves the centre by the same delta; resizing keeps a geometric centre (±1 px) geometric, otherwise maps it like a point; a missing centre is written on insert/move/rotate | CODESYS never recomputes the centre from a payload and treats a missing one as (0,0) (verified) |
 | `__StaticElementMember` | if present, recomputed after every edit: `False` when any expression member is non-empty (placeholders `<toggle/tap variable>` count as empty), any input action or complex input exists; recomputed on export | CODESYS recomputes it on paste, so the value only matters for `.export` output |
 | `VisualElementIsRectangle` | follows the type geometry (False for Polygon/Pie/Line) | research 04 §1 |
-| `_pstTextId` | removed when the static text or tooltip is edited and on duplicate; never invented | the IDE assigns and registers GlobalTextList ids automatically on paste/import (verified) |
+| `_pstTextId` / `_pstTooltipId` | a non-empty static text (tooltip) always carries its id member (string); setting or changing the text writes `''` (unregistered, as the IDE writes it for fresh elements), clearing the text removes it; structure texts (tab titles …) use their sibling `sTextId`; payloads and `.export` writes add a missing id, existing ids are never rewritten | CODESYS 3.5.22.30 silently drops a pasted element whose text lacks the id (verified live); corpus: 6,253/6,253 texts, 72/72 tooltips; the IDE registers ids on paste |
 | line elements | `access::line_width/line_style` read `_StaticLineWidth` / `_StaticPenStyle`; the rectangle-style members lines also carry are ignored by CODESYS | verified rendering |
 | explicit font colour | writing an explicit colour sets `NamedColor` null | CODESYS ignores an explicit colour while a named one is set |
 | member order | preserved; new members are appended (XML lists already sorted by decimal id keep that order) | order is free and preserved by CODESYS |
-| identities | inserted/pasted/duplicated elements get fresh GUIDs (references inside the pasted set remapped), owner = page GUID, `VisualElementId` = max(`UniqueIdGenerator`, max id)+1, `GenElemInst_N` = max(`LastUsedIdForIdentifier`, max N)+1; counters are raised in the page entry (undoable) | research 04 §7, export skill recipe 6 |
+| identities | inserted/pasted/duplicated elements get fresh GUIDs, one per element even when several share a GUID (stamped from one template; unique GUIDs are remapped consistently with their references), owner = page GUID, `VisualElementId` = max(`UniqueIdGenerator`, max id)+1, `GenElemInst_N` = max(`LastUsedIdForIdentifier`, max N)+1; counters are raised in the page entry (undoable) | research 04 §7, export skill recipe 6 |
 | element names | `rename_element` requires an IEC identifier unique on the page | identifiers are unique per page |
 
 ## 4. Coordinates
@@ -170,6 +170,16 @@ stripped, optional parent GUID / `Path` (`ExportOptions`), duplicate
 recomputed, canonical CRLF export formatting. New pages come from
 `data/page_template.xml` (the IDE-written page object of the ClipA test
 project, elements removed, counters 0, GUID replaced on use).
+
+**Export shape.** `import_native` of CODESYS 3.5.22.30 accepts only the
+IDE's shape (verified live): `ExportFile` › one `StructuredView` (own GUID)
+› `{3daac5e4}` container with `Null Profile`, `List2 EntryList` of object
+entries with `IsRoot = True`, `Null ProfileName`. One `StructuredView` per
+object is ignored (`no_changes`). `export_pages_as_new` writes that shape,
+`to_native` appends new pages to the file's `EntryList` and rewrites files
+in the old per-object shape. Both heal shared element identities (GUID,
+`VisualElementId`, `GenElemInst_N`: the first occurrence keeps its
+identity) — CODESYS rejects shared element GUIDs with C0000/C0087.
 
 **`.visusys` project file** (`project`): one UTF-8 JSON document,
 pretty-printed, keys sorted, LF, trailing newline:

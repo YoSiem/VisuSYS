@@ -34,6 +34,13 @@ LIVE-IDE CHECKS STILL OPEN (research 02 section 8; run on a real IDE):
   L8  That ``export_io_mappings_as_csv`` exists on top-level devices and
       writes Windows-1252 CSV ("CoDeSys Mapping Export V1.2").
   L9  That IScriptTaskObject exposes ``interval`` / ``pous`` on task objects.
+
+MEASURED headless on 3.5.22.30 (--noUI, research 07 "Run 4"): L2 visus have
+no textual_declaration (export path used); L5 hashlib/ctypes/codecs/uuid/json
+import; L6 1.2 s / 0.6 s on a 19-object application; L7 positional
+export_native works; L9 interval/pous read. Fixed then: libraries come from
+``references`` (get_libraries() returns names only), System.IO.Pipes needs
+clr.AddReference("System.Core").
 """
 from __future__ import print_function
 
@@ -417,6 +424,8 @@ def io_records(rows, device_paths):
 # ---------------------------------------------------------------------------
 
 _ENTRY_OPEN = u'<Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}"'
+# Attribute order is not fixed (VisuSYS writes xml:space="preserve" first).
+_ENTRY_OPEN_RE = re.compile(u'<Single\\b[^>]*?\\bType="\\{6198ad31-4b98-445c-927f-3258a0e82fe3\\}"', re.I)
 
 
 def xml_unescape(s):
@@ -441,11 +450,9 @@ def _single(name, typ, text, start=0):
 def parse_native_export_visus(text):
     """guid -> {name, size, is_start, interface} for every VisualObject entry."""
     result = {}
-    pos = text.find(_ENTRY_OPEN)
-    while pos >= 0:
-        nxt = text.find(_ENTRY_OPEN, pos + 1)
-        entry = text[pos:nxt if nxt >= 0 else len(text)]
-        pos = nxt
+    starts = [m.start() for m in _ENTRY_OPEN_RE.finditer(text)]
+    for i, pos in enumerate(starts):
+        entry = text[pos:starts[i + 1] if i + 1 < len(starts) else len(text)]
         meta = entry.find(u'Name="MetaObject"')
         if meta < 0:
             continue
@@ -629,9 +636,15 @@ def task_record(diag, guid, obj, name):
 
 
 def library_records(diag, libman):
-    refs = safe(diag, None, u"get_libraries", lambda: list(libman.get_libraries(False)), None)
+    # Measured on 3.5.22.30: get_libraries() returns plain name strings; the
+    # reference objects (placeholder, resolution, namespace, flags) are in
+    # ``references`` (ScriptEngine 3.5.5.0+). Names only are the fallback.
+    refs = safe(diag, None, u"references", lambda: list(libman.references), None)
     if refs is None:
-        refs = safe(diag, None, u"get_libraries()", lambda: list(libman.get_libraries()), []) or []
+        names = safe(diag, None, u"get_libraries", lambda: list(libman.get_libraries(False)), []) or []
+        return [Obj((u"display", text_type(n)), (u"placeholder", None), (u"resolved", text_type(n)),
+                    (u"namespace", None), (u"qualified_only", False), (u"system", False))
+                for n in names if n is not None]
     out = []
     for r in refs:
         def a(n):
@@ -856,16 +869,32 @@ def allow_foreground():
         pass
 
 
+def load_pipe_types():
+    """(NamedPipeClientStream, PipeDirection, PipeOptions) from .NET.
+
+    On .NET Framework System.IO.Pipes lives in System.Core.dll, which the
+    CODESYS IronPython does not reference by default (measured on 3.5.22.30:
+    "No module named Pipes" without the AddReference).
+    """
+    import clr
+    try:
+        clr.AddReference("System.Core")
+    except Exception:
+        pass
+    from System.IO.Pipes import NamedPipeClientStream, PipeDirection, PipeOptions
+    return NamedPipeClientStream, PipeDirection, PipeOptions
+
+
 def send_to_running(line, sid):
     """True when a running VisuSYS took the request (or at least connected)."""
     if not sid:
         return False
     try:
-        import clr  # noqa: F401
-        from System.IO.Pipes import NamedPipeClientStream, PipeDirection, PipeOptions
+        NamedPipeClientStream, PipeDirection, PipeOptions = load_pipe_types()
         from System.Text import UTF8Encoding
         from System import Array, Byte
-    except Exception:
+    except Exception as e:
+        write_message(u"VisuSYS: named pipes unavailable (%s); starting the exe instead" % text_type(e))
         return False
     stream = NamedPipeClientStream(u".", pipe_name(sid), PipeDirection.InOut, PipeOptions.Asynchronous)
     try:
