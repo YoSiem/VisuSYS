@@ -1,0 +1,12 @@
+---
+source: crates/visusys-edit/tests/duplicate.rs
+expression: table
+---
+copy 1 at (120, 0)
+  GenElemInst_3/GenElemInst_1 [m_pTextChanges..pVarText] PLC_PRG.fbPump1.rActual -> PLC_PRG.fbPump2.rActual
+  GenElemInst_3/GenElemInst_2 [Toggle variable] PLC_PRG.fbPump1.xEnable -> PLC_PRG.fbPump2.xEnable
+  text "Pump 1 %.1f" -> "Pump 2 %.1f"
+copy 2 at (240, 0)
+  GenElemInst_3/GenElemInst_1 [m_pTextChanges..pVarText] PLC_PRG.fbPump1.rActual -> PLC_PRG.fbPump3.rActual
+  GenElemInst_3/GenElemInst_2 [Toggle variable] PLC_PRG.fbPump1.xEnable -> PLC_PRG.fbPump3.xEnable
+  text "Pump 1 %.1f" -> "Pump 3 %.1f"

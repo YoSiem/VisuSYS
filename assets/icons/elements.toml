@@ -1,0 +1,461 @@
+# VisuSYS toolbox element icon manifest.
+# file      -> assets/icons/elements/<file>.svg
+# type_name -> CODESYS element function-block type (VisualElementTypeName)
+# variant   -> sub type (VISU_ST_* / VISU_PT_*) or frame reference; empty = any
+# Order = toolbox order (CODESYS toolbox categories).
+
+[[element]]
+file = "VisuFbElemSimple-rectangle"
+type_name = "VisuFbElemSimple"
+variant = "VISU_ST_RECTANGLE"
+label = "Rectangle"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemSimple-roundrect"
+type_name = "VisuFbElemSimple"
+variant = "VISU_ST_ROUNDRECT"
+label = "Rounded rectangle"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemSimple-ellipse"
+type_name = "VisuFbElemSimple"
+variant = "VISU_ST_CIRCLE"
+label = "Ellipse"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemLine"
+type_name = "VisuFbElemLine"
+variant = ""
+label = "Line"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemPolygon-polygon"
+type_name = "VisuFbElemPolygon"
+variant = "VISU_PT_POLYGON"
+label = "Polygon"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemPolygon-polyline"
+type_name = "VisuFbElemPolygon"
+variant = "VISU_PT_POLYLINE"
+label = "Polyline"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemPolygon-bezier"
+type_name = "VisuFbElemPolygon"
+variant = "VISU_PT_POLYBEZIERS"
+label = "Bézier curve"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemPie"
+type_name = "VisuFbElemPie"
+variant = ""
+label = "Pie"
+category = "Basic"
+
+[[element]]
+file = "VisuFbElemImage"
+type_name = "VisuFbElemImage"
+variant = ""
+label = "Image"
+category = "Basic"
+
+[[element]]
+file = "VisuFbFrame"
+type_name = "VisuFbFrame"
+variant = ""
+label = "Frame"
+category = "Basic"
+
+[[element]]
+file = "VisuFbLabel"
+type_name = "VisuFbLabel"
+variant = ""
+label = "Label"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbComboBoxInteger"
+type_name = "VisuFbComboBoxInteger"
+variant = ""
+label = "Combo box, integer"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbComboBoxArray"
+type_name = "VisuFbComboBoxArray"
+variant = ""
+label = "Combo box, array"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbTabControl"
+type_name = "VisuFbTabControl"
+variant = ""
+label = "Tabs"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemButton"
+type_name = "VisuFbElemButton"
+variant = ""
+label = "Button"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbGroupBox"
+type_name = "VisuFbGroupBox"
+variant = ""
+label = "Group box"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemTable"
+type_name = "VisuFbElemTable"
+variant = ""
+label = "Table"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemTextfield"
+type_name = "VisuFbElemTextfield"
+variant = ""
+label = "Text field"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemScrollbar"
+type_name = "VisuFbElemScrollbar"
+variant = ""
+label = "Scroll bar"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemSlider"
+type_name = "VisuFbElemSlider"
+variant = ""
+label = "Slider"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemSpinControl"
+type_name = "VisuFbElemSpinControl"
+variant = ""
+label = "Spin box"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemInvisibleInput"
+type_name = "VisuFbElemInvisibleInput"
+variant = ""
+label = "Invisible input"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbCheckbox"
+type_name = "VisuFbCheckbox"
+variant = ""
+label = "Check box"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbProgressBar"
+type_name = "VisuFbProgressBar"
+variant = ""
+label = "Progress bar"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbRadioButton"
+type_name = "VisuFbRadioButton"
+variant = ""
+label = "Radio buttons"
+category = "Common controls"
+
+[[element]]
+file = "VisuFbElemAlarmTable"
+type_name = "VisuFbElemAlarmTable"
+variant = ""
+label = "Alarm table"
+category = "Alarm manager"
+
+[[element]]
+file = "VisuFbElemAlarmBanner"
+type_name = "VisuFbElemAlarmBanner"
+variant = ""
+label = "Alarm banner"
+category = "Alarm manager"
+
+[[element]]
+file = "VisuFbElemBarDisplayImage"
+type_name = "VisuFbElemBarDisplayImage"
+variant = ""
+label = "Bar display"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbElemMeter90"
+type_name = "VisuFbElemMeter90"
+variant = ""
+label = "Meter 90°"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbElemMeter180"
+type_name = "VisuFbElemMeter180"
+variant = ""
+label = "Meter 180°"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbElemMeter360"
+type_name = "VisuFbElemMeter360"
+variant = ""
+label = "Meter"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbElemPotentiometer360"
+type_name = "VisuFbElemPotentiometer360"
+variant = ""
+label = "Potentiometer"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbDonutChart"
+type_name = "VisuFbDonutChart"
+variant = ""
+label = "Donut chart"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbRoundSlider"
+type_name = "VisuFbRoundSlider"
+variant = ""
+label = "Round slider"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbHistogram"
+type_name = "VisuFbHistogram"
+variant = ""
+label = "Histogram"
+category = "Measurement controls"
+
+[[element]]
+file = "VisuFbImageSwitcher"
+type_name = "VisuFbImageSwitcher"
+variant = ""
+label = "Image switcher"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemLamp"
+type_name = "VisuFbElemLamp"
+variant = ""
+label = "Lamp"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemDipSwitch"
+type_name = "VisuFbElemDipSwitch"
+variant = ""
+label = "Dip switch"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemPowerSwitch"
+type_name = "VisuFbElemPowerSwitch"
+variant = ""
+label = "Power switch"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemPushSwitch"
+type_name = "VisuFbElemPushSwitch"
+variant = ""
+label = "Push switch"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemPushSwitchLed"
+type_name = "VisuFbElemPushSwitchLed"
+variant = ""
+label = "Push switch LED"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemRockerSwitch"
+type_name = "VisuFbElemRockerSwitch"
+variant = ""
+label = "Rocker switch"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemRotarySwitch"
+type_name = "VisuFbElemRotarySwitch"
+variant = ""
+label = "Rotary switch"
+category = "Lamps/switches/bitmaps"
+
+[[element]]
+file = "VisuFbElemRuntimeTrace"
+type_name = "VisuFbElemRuntimeTrace"
+variant = ""
+label = "Trace"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbElemTrend"
+type_name = "VisuFbElemTrend"
+variant = ""
+label = "Trend"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbElemLegendDisplayer"
+type_name = "VisuFbElemLegendDisplayer"
+variant = ""
+label = "Legend"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbNativeElement"
+type_name = "VisuFbNativeElement"
+variant = ""
+label = "ActiveX"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbWebBrowser"
+type_name = "VisuFbWebBrowser"
+variant = ""
+label = "Web browser"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbWaitingCube"
+type_name = "VisuFbWaitingCube"
+variant = ""
+label = "Busy symbol, cube"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbWaitingFlower"
+type_name = "VisuFbWaitingFlower"
+variant = ""
+label = "Busy symbol, flower"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbElemTextEditor"
+type_name = "VisuFbElemTextEditor"
+variant = ""
+label = "Text editor"
+category = "Special controls"
+
+[[element]]
+file = "VisuFb3DPathViewElement"
+type_name = "VisuFb3DPathViewElement"
+variant = ""
+label = "Path3D"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbFrame-controlpanel"
+type_name = "VisuFbFrame"
+variant = "VisuElem3DPath.ControlPanel"
+label = "Control panel"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbElemXYChart"
+type_name = "VisuFbElemXYChart"
+variant = ""
+label = "Cartesian XY chart"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbCamDisplayer"
+type_name = "VisuFbCamDisplayer"
+variant = ""
+label = "Cam displayer"
+category = "Special controls"
+
+[[element]]
+file = "VisuFbElemDateRangeSelector"
+type_name = "VisuFbElemDateRangeSelector"
+variant = ""
+label = "Date range picker"
+category = "Date/time controls"
+
+[[element]]
+file = "VisuFbElemTimeSelector"
+type_name = "VisuFbElemTimeSelector"
+variant = ""
+label = "Time range picker"
+category = "Date/time controls"
+
+[[element]]
+file = "VisuFbCalendarElement"
+type_name = "VisuFbCalendarElement"
+variant = ""
+label = "Date picker"
+category = "Date/time controls"
+
+[[element]]
+file = "VisuFbAnalogClockElement"
+type_name = "VisuFbAnalogClockElement"
+variant = ""
+label = "Analog clock"
+category = "Date/time controls"
+
+[[element]]
+file = "VisuFbDateTimePicker"
+type_name = "VisuFbDateTimePicker"
+variant = ""
+label = "Date/time picker"
+category = "Date/time controls"
+
+[[element]]
+file = "VisuFbGroup"
+type_name = "VisuFbGroup"
+variant = ""
+label = "Group"
+category = "Other"
+
+[[element]]
+file = "html5"
+type_name = ""
+variant = ""
+label = "HTML5 control"
+category = "Other"
+
+[[element]]
+file = "unknown"
+type_name = ""
+variant = ""
+label = "Unknown element"
+category = "Other"
+
+[[alias]]
+type_name = "VisuFbElemBarDisplay"
+file = "VisuFbElemBarDisplayImage"
+label = "Bar display, free configurable"
+
+[[alias]]
+type_name = "VisuFbElemMeter"
+file = "VisuFbElemMeter360"
+label = "Meter, free configurable"
+
+[[alias]]
+type_name = "VisuFbElemPotentiometer"
+file = "VisuFbElemPotentiometer360"
+label = "Potentiometer, free configurable"

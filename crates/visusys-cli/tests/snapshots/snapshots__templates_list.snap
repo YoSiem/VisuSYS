@@ -1,0 +1,697 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+[
+  {
+    "category": "Basis",
+    "category_en": "Basic",
+    "entries": [
+      {
+        "de": "Abgerundetes Rechteck",
+        "en": "Rounded rectangle",
+        "key": "Basis/Abgerundetes_Rechteck",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemSimple",
+        "variant": "VISU_ST_ROUNDRECT"
+      },
+      {
+        "de": "Linie",
+        "en": "Line",
+        "key": "Basis/Linie",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemLine",
+        "variant": null
+      },
+      {
+        "de": "Polygon",
+        "en": "Polygon",
+        "key": "Basis/Polygon",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemPolygon",
+        "variant": "VISU_PT_POLYGON"
+      },
+      {
+        "de": "Linienzug",
+        "en": "Polyline",
+        "key": "Basis/Linienzug",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemPolygon",
+        "variant": "VISU_PT_POLYLINE"
+      },
+      {
+        "de": "Bezierkurve",
+        "en": "Bezier curve",
+        "key": "Basis/Bezierkurve",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemPolygon",
+        "variant": "VISU_PT_POLYBEZIERS"
+      },
+      {
+        "de": "Kreissektor",
+        "en": "Pie",
+        "key": "Basis/Kreissektor",
+        "size": {
+          "h": 150,
+          "w": 150
+        },
+        "type": "VisuFbElemPie",
+        "variant": null
+      },
+      {
+        "de": "Bild",
+        "en": "Image",
+        "key": "Basis/Bild",
+        "size": {
+          "h": 150,
+          "w": 150
+        },
+        "type": "VisuFbElemImage",
+        "variant": null
+      },
+      {
+        "de": "Frame",
+        "en": "Frame",
+        "key": "Basis/Frame",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbFrame",
+        "variant": null
+      },
+      {
+        "de": "Rechteck",
+        "en": "Rectangle",
+        "key": "Basis/Rechteck",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemSimple",
+        "variant": "VISU_ST_RECTANGLE"
+      },
+      {
+        "de": "Ellipse",
+        "en": "Ellipse",
+        "key": "Basis/Ellipse",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemSimple",
+        "variant": "VISU_ST_CIRCLE"
+      }
+    ]
+  },
+  {
+    "category": "Allgemeine_Steuerelemente",
+    "category_en": "Common controls",
+    "entries": [
+      {
+        "de": "Beschriftung",
+        "en": "Label",
+        "key": "Allgemeine_Steuerelemente/Beschriftung",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbLabel",
+        "variant": null
+      },
+      {
+        "de": "Combobox, Integer",
+        "en": "Combo Box, Integer",
+        "key": "Allgemeine_Steuerelemente/Combobox__Integer",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbComboBoxInteger",
+        "variant": null
+      },
+      {
+        "de": "Combobox, Array",
+        "en": "Combo Box, Array",
+        "key": "Allgemeine_Steuerelemente/Combobox__Array",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbComboBoxArray",
+        "variant": null
+      },
+      {
+        "de": "Registerkarten",
+        "en": "Tabs",
+        "key": "Allgemeine_Steuerelemente/Registerkarten",
+        "size": {
+          "h": 150,
+          "w": 250
+        },
+        "type": "VisuFbTabControl",
+        "variant": null
+      },
+      {
+        "de": "Schaltflaeche",
+        "en": "Button",
+        "key": "Allgemeine_Steuerelemente/Schaltflaeche",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemButton",
+        "variant": null
+      },
+      {
+        "de": "Groupbox",
+        "en": "Group Box",
+        "key": "Allgemeine_Steuerelemente/Groupbox",
+        "size": {
+          "h": 150,
+          "w": 250
+        },
+        "type": "VisuFbGroupBox",
+        "variant": null
+      },
+      {
+        "de": "Tabelle",
+        "en": "Table",
+        "key": "Allgemeine_Steuerelemente/Tabelle",
+        "size": {
+          "h": 130,
+          "w": 230
+        },
+        "type": "VisuFbElemTable",
+        "variant": null
+      },
+      {
+        "de": "Textfeld",
+        "en": "Text Field",
+        "key": "Allgemeine_Steuerelemente/Textfeld",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemTextfield",
+        "variant": null
+      },
+      {
+        "de": "Scrollbar",
+        "en": "Scroll Bar",
+        "key": "Allgemeine_Steuerelemente/Scrollbar",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemScrollbar",
+        "variant": null
+      },
+      {
+        "de": "Schieberegler",
+        "en": "Slider",
+        "key": "Allgemeine_Steuerelemente/Schieberegler",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemSlider",
+        "variant": null
+      },
+      {
+        "de": "Spinbox",
+        "en": "Spin Box",
+        "key": "Allgemeine_Steuerelemente/Spinbox",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemSpinControl",
+        "variant": null
+      },
+      {
+        "de": "Unsichtbare Eingabe",
+        "en": "Invisible Input",
+        "key": "Allgemeine_Steuerelemente/Unsichtbare_Eingabe",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemInvisibleInput",
+        "variant": null
+      },
+      {
+        "de": "Radiobuttons",
+        "en": "Radio Buttons",
+        "key": "Allgemeine_Steuerelemente/Radiobuttons",
+        "size": {
+          "h": 150,
+          "w": 150
+        },
+        "type": "VisuFbRadioButton",
+        "variant": null
+      },
+      {
+        "de": "Fortschrittsbalken",
+        "en": "Progress Bar",
+        "key": "Allgemeine_Steuerelemente/Fortschrittsbalken",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbProgressBar",
+        "variant": null
+      },
+      {
+        "de": "Checkbox",
+        "en": "Check Box",
+        "key": "Allgemeine_Steuerelemente/Checkbox",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbCheckbox",
+        "variant": null
+      }
+    ]
+  },
+  {
+    "category": "Alarmmanager",
+    "category_en": "Alarm manager",
+    "entries": [
+      {
+        "de": "Alarmtabelle",
+        "en": "Alarm Table",
+        "key": "Alarmmanager/Alarmtabelle",
+        "size": {
+          "h": 130,
+          "w": 450
+        },
+        "type": "VisuFbElemAlarmTable",
+        "variant": null
+      },
+      {
+        "de": "Alarmbanner",
+        "en": "Alarm Banner",
+        "key": "Alarmmanager/Alarmbanner",
+        "size": {
+          "h": 25,
+          "w": 450
+        },
+        "type": "VisuFbElemAlarmBanner",
+        "variant": null
+      }
+    ]
+  },
+  {
+    "category": "Messgeraete",
+    "category_en": "Measurement controls",
+    "entries": [
+      {
+        "de": "Balkenanzeige",
+        "en": "Bar Display",
+        "key": "Messgeraete/Balkenanzeige",
+        "size": {
+          "h": 50,
+          "w": 300
+        },
+        "type": "VisuFbElemBarDisplayImage",
+        "variant": null
+      },
+      {
+        "de": "Zeigerinstrument 90",
+        "en": "Meter 90°",
+        "key": "Messgeraete/Zeigerinstrument_90",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbElemMeter90",
+        "variant": null
+      },
+      {
+        "de": "Zeigerinstrument 180",
+        "en": "Meter 180°",
+        "key": "Messgeraete/Zeigerinstrument_180",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbElemMeter180",
+        "variant": null
+      },
+      {
+        "de": "Zeigerinstrument",
+        "en": "Meter",
+        "key": "Messgeraete/Zeigerinstrument",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbElemMeter360",
+        "variant": null
+      },
+      {
+        "de": "Potentiometer",
+        "en": "Potentiometer",
+        "key": "Messgeraete/Potentiometer",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbElemPotentiometer360",
+        "variant": null
+      },
+      {
+        "de": "Runder Schieberegler",
+        "en": "Round Slider",
+        "key": "Messgeraete/Runder_Schieberegler",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbRoundSlider",
+        "variant": null
+      },
+      {
+        "de": "Histogramm",
+        "en": "Histogram",
+        "key": "Messgeraete/Histogramm",
+        "size": {
+          "h": 150,
+          "w": 250
+        },
+        "type": "VisuFbHistogram",
+        "variant": null
+      },
+      {
+        "de": "Donut-Diagramm",
+        "en": "Donut Chart",
+        "key": "Messgeraete/Donut-Diagramm",
+        "size": {
+          "h": 250,
+          "w": 250
+        },
+        "type": "VisuFbDonutChart",
+        "variant": null
+      }
+    ]
+  },
+  {
+    "category": "Lampen_Schalter_Bilder",
+    "category_en": "Lamps/Switches/Images",
+    "entries": [
+      {
+        "de": "Bildwechsler",
+        "en": "Image Switcher",
+        "key": "Lampen_Schalter_Bilder/Bildwechsler",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbImageSwitcher",
+        "variant": null
+      },
+      {
+        "de": "Lampe",
+        "en": "Lamp",
+        "key": "Lampen_Schalter_Bilder/Lampe",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemLamp",
+        "variant": null
+      },
+      {
+        "de": "Hebelschalter",
+        "en": "Dip Switch",
+        "key": "Lampen_Schalter_Bilder/Hebelschalter",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemDipSwitch",
+        "variant": null
+      },
+      {
+        "de": "Energieschalter",
+        "en": "Power Switch",
+        "key": "Lampen_Schalter_Bilder/Energieschalter",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemPowerSwitch",
+        "variant": null
+      },
+      {
+        "de": "Drueckschalter",
+        "en": "Push Switch",
+        "key": "Lampen_Schalter_Bilder/Drueckschalter",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemPushSwitch",
+        "variant": null
+      },
+      {
+        "de": "Drueckschalter LED",
+        "en": "Push Switch LED",
+        "key": "Lampen_Schalter_Bilder/Drueckschalter_LED",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemPushSwitchLed",
+        "variant": null
+      },
+      {
+        "de": "Kippschalter",
+        "en": "Rocker Switch",
+        "key": "Lampen_Schalter_Bilder/Kippschalter",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemRockerSwitch",
+        "variant": null
+      },
+      {
+        "de": "Drehschalter",
+        "en": "Rotary Switch",
+        "key": "Lampen_Schalter_Bilder/Drehschalter",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbElemRotarySwitch",
+        "variant": null
+      }
+    ]
+  },
+  {
+    "category": "Spezielle_Steuerelemente",
+    "category_en": "Special controls",
+    "entries": [
+      {
+        "de": "Trace",
+        "en": "Trace",
+        "key": "Spezielle_Steuerelemente/Trace",
+        "size": {
+          "h": 300,
+          "w": 500
+        },
+        "type": "VisuFbElemRuntimeTrace",
+        "variant": null
+      },
+      {
+        "de": "Trend",
+        "en": "Trend",
+        "key": "Spezielle_Steuerelemente/Trend",
+        "size": {
+          "h": 300,
+          "w": 620
+        },
+        "type": "VisuFbElemTrend",
+        "variant": null
+      },
+      {
+        "de": "Legende",
+        "en": "Legend",
+        "key": "Spezielle_Steuerelemente/Legende",
+        "size": {
+          "h": 30,
+          "w": 250
+        },
+        "type": "VisuFbElemLegendDisplayer",
+        "variant": null
+      },
+      {
+        "de": "ActiveX",
+        "en": "ActiveX",
+        "key": "Spezielle_Steuerelemente/ActiveX",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbNativeElement",
+        "variant": null
+      },
+      {
+        "de": "Webbrowser",
+        "en": "Web Browser",
+        "key": "Spezielle_Steuerelemente/Webbrowser",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbWebBrowser",
+        "variant": null
+      },
+      {
+        "de": "Wartesymbol, Wuerfel",
+        "en": "Busy Symbol, Cube",
+        "key": "Spezielle_Steuerelemente/Wartesymbol__Wuerfel",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbWaitingCube",
+        "variant": null
+      },
+      {
+        "de": "Wartesymbol, Blume",
+        "en": "Busy Symbol, Flower",
+        "key": "Spezielle_Steuerelemente/Wartesymbol__Blume",
+        "size": {
+          "h": 70,
+          "w": 70
+        },
+        "type": "VisuFbWaitingFlower",
+        "variant": null
+      },
+      {
+        "de": "Texteditor",
+        "en": "Text Editor",
+        "key": "Spezielle_Steuerelemente/Texteditor",
+        "size": {
+          "h": 150,
+          "w": 250
+        },
+        "type": "VisuFbElemTextEditor",
+        "variant": null
+      },
+      {
+        "de": "Kartesisches XY-Diagramm",
+        "en": "Cartesian XY Chart",
+        "key": "Spezielle_Steuerelemente/Kartesisches_XY-Diagramm",
+        "size": {
+          "h": 300,
+          "w": 500
+        },
+        "type": "VisuFbElemXYChart",
+        "variant": null
+      },
+      {
+        "de": "Path3D",
+        "en": "Path3D",
+        "key": "Spezielle_Steuerelemente/Path3D",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFb3DPathViewElement",
+        "variant": null
+      },
+      {
+        "de": "ControlPanel",
+        "en": "ControlPanel",
+        "key": "Spezielle_Steuerelemente/ControlPanel",
+        "size": {
+          "h": 160,
+          "w": 320
+        },
+        "type": "VisuFbFrame",
+        "variant": null
+      }
+    ]
+  },
+  {
+    "category": "Datum_Zeit",
+    "category_en": "Date/Time controls",
+    "entries": [
+      {
+        "de": "Datumsbereichsauswahl",
+        "en": "Date Range Picker",
+        "key": "Datum_Zeit/Datumsbereichsauswahl",
+        "size": {
+          "h": 50,
+          "w": 680
+        },
+        "type": "VisuFbElemDateRangeSelector",
+        "variant": null
+      },
+      {
+        "de": "Zeitbereichsauswahl",
+        "en": "Time Range Picker",
+        "key": "Datum_Zeit/Zeitbereichsauswahl",
+        "size": {
+          "h": 30,
+          "w": 150
+        },
+        "type": "VisuFbElemTimeSelector",
+        "variant": null
+      },
+      {
+        "de": "Datumsauswahl",
+        "en": "Date Picker",
+        "key": "Datum_Zeit/Datumsauswahl",
+        "size": {
+          "h": 200,
+          "w": 200
+        },
+        "type": "VisuFbCalendarElement",
+        "variant": null
+      },
+      {
+        "de": "Analoge Uhr",
+        "en": "Analog Clock",
+        "key": "Datum_Zeit/Analoge_Uhr",
+        "size": {
+          "h": 100,
+          "w": 100
+        },
+        "type": "VisuFbAnalogClockElement",
+        "variant": null
+      },
+      {
+        "de": "Datums-_Uhrzeitauswahl",
+        "en": "Date/Time Picker",
+        "key": "Datum_Zeit/Datums-_Uhrzeitauswahl",
+        "size": {
+          "h": 30,
+          "w": 200
+        },
+        "type": "VisuFbDateTimePicker",
+        "variant": null
+      }
+    ]
+  }
+]

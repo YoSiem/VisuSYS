@@ -1,0 +1,350 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "checks": [
+    {
+      "detail": "59 element types",
+      "name": "schema: built-in snapshot",
+      "ok": true
+    },
+    {
+      "detail": "builtin (CODESYS Visualization 4.10.0.0, 59 element types)",
+      "name": "schema: in use",
+      "ok": true
+    },
+    {
+      "detail": "59 toolbox entries, 60 total",
+      "name": "templates: embedded",
+      "ok": true
+    },
+    {
+      "detail": "parses",
+      "name": "templates: page template",
+      "ok": true
+    },
+    {
+      "detail": "Colors > Normal state > Fill color and X by member path",
+      "name": "props: label path / member path",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Abgerundetes_Rechteck",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Linie",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Polygon",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Linienzug",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Bezierkurve",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Kreissektor",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Bild",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Frame",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Beschriftung",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Combobox__Integer",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Combobox__Array",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Registerkarten",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Schaltflaeche",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Groupbox",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Tabelle",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Textfeld",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Scrollbar",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Schieberegler",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Spinbox",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Unsichtbare_Eingabe",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Radiobuttons",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Fortschrittsbalken",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Allgemeine_Steuerelemente/Checkbox",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Rechteck",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Basis/Ellipse",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Alarmmanager/Alarmtabelle",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Alarmmanager/Alarmbanner",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Balkenanzeige",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Zeigerinstrument_90",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Zeigerinstrument_180",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Zeigerinstrument",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Potentiometer",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Runder_Schieberegler",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Histogramm",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Messgeraete/Donut-Diagramm",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Bildwechsler",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Lampe",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Hebelschalter",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Energieschalter",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Drueckschalter",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Drueckschalter_LED",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Kippschalter",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Lampen_Schalter_Bilder/Drehschalter",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Trace",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Trend",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Legende",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/ActiveX",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Webbrowser",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Wartesymbol__Wuerfel",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Wartesymbol__Blume",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Texteditor",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Kartesisches_XY-Diagramm",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/Path3D",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Spezielle_Steuerelemente/ControlPanel",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Datum_Zeit/Datumsbereichsauswahl",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Datum_Zeit/Zeitbereichsauswahl",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Datum_Zeit/Datumsauswahl",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Datum_Zeit/Analoge_Uhr",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Datum_Zeit/Datums-_Uhrzeitauswahl",
+      "ok": true
+    },
+    {
+      "detail": "payload byte-identical, export ok, visusys ok",
+      "name": "template Intern/Gruppe",
+      "ok": true
+    },
+    {
+      "detail": "59 templates: 0 errors, 0 warnings, 3 infos",
+      "name": "lint: every template",
+      "ok": true
+    },
+    {
+      "detail": "4 fields, 11 elements, 52427 bytes, lint clean",
+      "name": "generate: faceplate -> payload -> decode",
+      "ok": true
+    },
+    {
+      "detail": "group of 4 parts, 7743 bytes, lint clean",
+      "name": "generate: composite button -> payload -> decode",
+      "ok": true
+    }
+  ],
+  "failed": 0,
+  "passed": 68
+}

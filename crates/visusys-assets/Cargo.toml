@@ -1,0 +1,33 @@
+[package]
+name = "visusys-assets"
+description = "VisuSYS visual identity: embedded SVG icons (UI + toolbox elements), app icons, design tokens and a small SVG rasteriser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["icons", "design-tokens", "svg", "codesys", "hmi"]
+categories = ["gui", "rendering"]
+build = "build.rs"
+# The crate embeds files from the repository-level `assets/` directory.
+publish = false
+
+[dependencies]
+resvg.workspace = true
+serde.workspace = true
+toml.workspace = true
+# Lucide icon SVGs (MIT AND ISC) as a plain data crate; no GUI dependency.
+# Not in [workspace.dependencies] yet, hence the explicit version.
+lucide-static-svg = { version = "1.85.0", default-features = false, features = ["svg"] }
+
+[build-dependencies]
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+image.workspace = true
+
+[lints]
+workspace = true

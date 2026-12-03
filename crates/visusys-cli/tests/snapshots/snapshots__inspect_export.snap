@@ -1,0 +1,46 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "file": "crates/visusys-archive/tests/fixtures/xml/visu_page.export",
+  "kind": "native",
+  "pages": [
+    {
+      "element_count": 1,
+      "elements": [
+        {
+          "angle": 0,
+          "bindings": [
+            {
+              "expression": "PLC_PRG.xToggle",
+              "id": null,
+              "property": "Input configuration > OnMouseClick > action 1",
+              "write": false
+            }
+          ],
+          "children": [],
+          "frame": {
+            "h": 60,
+            "w": 100,
+            "x": 20,
+            "y": 30
+          },
+          "guid": "7c1d9e04-58a2-4f6b-a3e0-9b4c2d1f8e67",
+          "id": 1,
+          "identifier": "GenElemInst_1",
+          "name": "Rectangle",
+          "path": "0",
+          "template": "Basis/Rechteck",
+          "text": "T < 5 & %s",
+          "tooltip": null,
+          "type": "VisuFbElemSimple",
+          "variant": "VISU_ST_RECTANGLE"
+        }
+      ],
+      "name": "VisuTest",
+      "number": 1,
+      "size": null
+    }
+  ]
+}

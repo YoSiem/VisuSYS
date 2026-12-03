@@ -1,0 +1,87 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "file": "crates/visusys-archive/tests/fixtures/clipboard/e_group.bin",
+  "kind": "payload",
+  "pages": [
+    {
+      "element_count": 3,
+      "elements": [
+        {
+          "angle": 0,
+          "bindings": [],
+          "children": [
+            {
+              "angle": 0,
+              "bindings": [],
+              "children": [],
+              "frame": {
+                "h": 24,
+                "w": 92,
+                "x": 0,
+                "y": 1
+              },
+              "guid": "00000008-0000-4000-8000-000000000000",
+              "id": 6,
+              "identifier": "GenElemInst_8",
+              "name": "Label",
+              "path": "0.0",
+              "template": "Allgemeine_Steuerelemente/Beschriftung",
+              "text": "Hallo Label",
+              "tooltip": "",
+              "type": "VisuFbLabel",
+              "variant": null
+            },
+            {
+              "angle": 0,
+              "bindings": [],
+              "children": [],
+              "frame": {
+                "h": 30,
+                "w": 40,
+                "x": 124,
+                "y": 0
+              },
+              "guid": "7aa47194-c841-4b9f-89f7-285bd853efa4",
+              "id": 8,
+              "identifier": "GenElemInst_10",
+              "name": "Polygon",
+              "path": "0.1",
+              "template": "Basis/Polygon",
+              "text": "",
+              "tooltip": "",
+              "type": "VisuFbElemPolygon",
+              "variant": "VISU_PT_POLYGON"
+            }
+          ],
+          "frame": {
+            "h": 30,
+            "w": 164,
+            "x": 420,
+            "y": 123
+          },
+          "guid": "974228da-f49d-4d40-987f-92dc89a7f8aa",
+          "id": 14,
+          "identifier": "GenElemInst_14",
+          "name": "Group",
+          "path": "0",
+          "template": "Intern/Gruppe",
+          "text": "",
+          "tooltip": "",
+          "type": "VisuFbGroup",
+          "variant": null
+        }
+      ],
+      "name": "(clipboard)",
+      "number": 1,
+      "size": null
+    }
+  ],
+  "payload": {
+    "archives": 1,
+    "bytes": 14864,
+    "editor_guid": "3f0cb170-ad60-4e3d-803f-9676b88f799e"
+  }
+}

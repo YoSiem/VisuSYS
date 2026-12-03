@@ -1,0 +1,8 @@
+[
+    {
+        "Desc": "Open the current project in VisuSYS and import all project variables",
+        "Icon": "VisuSYS\\visusys.ico",
+        "Name": "VisuSYS",
+        "Path": "VisuSYS\\visusys_open.py"
+    }
+]

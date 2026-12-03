@@ -1,0 +1,62 @@
+[package]
+name = "visusys-cli"
+description = "Headless command-line tool of VisuSYS: inspect, convert, clipboard, CODESYS integration, IPC and self-test"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["codesys", "plc", "visualization", "cli"]
+categories = ["command-line-utilities"]
+build = "build.rs"
+# Depends on visusys-platform (publish = false).
+publish = false
+
+[[bin]]
+name = "visusys-cli"
+path = "src/main.rs"
+
+[features]
+default = ["render", "edit"]
+# `render` (PNG export through the GDI+ renderer). On by default: the crate
+# builds and its helpers work. Turn it off with `--no-default-features` when
+# visusys-render is broken during development.
+render = ["dep:visusys-render"]
+# `edit` (lint, generate, replace, arrange; `symbols check` uses the lint
+# binding rules) through visusys-edit. On by default: the crate builds and
+# its tests pass. Without it those commands exit with 5.
+edit = ["dep:visusys-edit"]
+
+[dependencies]
+visusys-archive.workspace = true
+visusys-schema.workspace = true
+visusys-model.workspace = true
+visusys-symbols = { path = "../visusys-symbols" }
+visusys-platform.workspace = true
+visusys-render = { workspace = true, optional = true }
+visusys-edit = { workspace = true, optional = true }
+# `env`: VISUSYS_SYMBOLS as default for --symbols.
+clap = { workspace = true, features = ["env"] }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# Not in [workspace.dependencies]; already in the graph through clap.
+anstream = "1.0.0"
+anstyle = "1.0.14"
+
+[target.'cfg(windows)'.dependencies]
+# Additive feature on top of the workspace set: console code page.
+windows = { workspace = true, features = ["Win32_System_Console"] }
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+tempfile.workspace = true
+insta.workspace = true
+
+[lints]
+workspace = true

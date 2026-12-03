@@ -1,0 +1,40 @@
+{
+  "schema": "visusys.symbols/1",
+  "generator": { "name": "hand-written test fixture", "version": "1" },
+  "project": { "name": "ClipTest" },
+  "applications": [
+    {
+      "guid": "app",
+      "name": "Application",
+      "active": true,
+      "tree_path": ["PLC", "Plc Logic", "Application"],
+      "objects": [
+        {
+          "guid": "g1",
+          "kind": "gvl",
+          "name": "GVL_Clip",
+          "declaration": "VAR_GLOBAL\n  xToggle : BOOL; // toggled by the button\n  sText : STRING(80);\n  rValue : REAL;\n  iCount : INT;\n  aMotors : ARRAY[1..4] OF ST_Motor;\nEND_VAR"
+        },
+        {
+          "guid": "g2",
+          "kind": "pou_program",
+          "name": "PLC_PRG",
+          "declaration": "PROGRAM PLC_PRG\nVAR\n  xRun : BOOL;\n  rTemp : REAL;\n  fbPump : FB_Pump;\nEND_VAR"
+        },
+        {
+          "guid": "g3",
+          "kind": "dut",
+          "name": "ST_Motor",
+          "declaration": "TYPE ST_Motor :\nSTRUCT\n  xRun : BOOL; // Running\n  rSpeed : REAL; // Speed [rpm]\n  rCurrent : REAL; // Current [A]\nEND_STRUCT\nEND_TYPE"
+        },
+        {
+          "guid": "g4",
+          "kind": "pou_fb",
+          "name": "FB_Pump",
+          "declaration": "FUNCTION_BLOCK FB_Pump\nVAR_INPUT\n  xEnable : BOOL; // Enable\n  rSetpoint : REAL; // Setpoint (%)\nEND_VAR\nVAR_OUTPUT\n  xRunning : BOOL; // Running\n  rActual : REAL; // Actual speed [rpm]\nEND_VAR\nVAR\n  tDelay : TON;\nEND_VAR"
+        }
+      ],
+      "visus": [ { "guid": "v1", "name": "VisuMain" }, { "guid": "v2", "name": "Settings" } ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+    {
+        "Desc": "Another tool (slot 0)",
+        "Icon": "other-tool\\other-tool.ico",
+        "Name": "other-tool",
+        "Path": "other-tool\\other-tool.py"
+    },
+    {
+        "Desc": "Open the current project in VisuSYS and import all project variables",
+        "Icon": "VisuSYS\\visusys.ico",
+        "Name": "VisuSYS",
+        "Path": "VisuSYS\\visusys_open.py"
+    },
+    {
+        "Desc": "Import new visualization pages from the VisuSYS outbox (experimental)",
+        "Icon": "VisuSYS\\visusys.ico",
+        "Name": "VisuSYS Import",
+        "Path": "VisuSYS\\visusys_import.py"
+    }
+]

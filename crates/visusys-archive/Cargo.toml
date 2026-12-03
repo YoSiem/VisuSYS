@@ -1,0 +1,25 @@
+[package]
+name = "visusys-archive"
+description = "Lossless reader/writer for the CODESYS archive object graph: native .export / project-view XML, binary archives (descriptors, clipboard)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+keywords = ["codesys", "plc", "visualization", "xml", "archive"]
+categories = ["parser-implementations", "encoding"]
+
+[dependencies]
+thiserror.workspace = true
+crc32fast.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+pretty_assertions.workspace = true
+
+[lints]
+workspace = true

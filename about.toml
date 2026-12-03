@@ -1,0 +1,40 @@
+# cargo-about configuration: produces THIRD_PARTY_LICENSES.html for releases.
+#
+#   cargo install cargo-about --locked        # or: taiki-e/install-action
+#   cargo about generate --workspace scripts/about.hbs -o THIRD_PARTY_LICENSES.html
+#
+# scripts/package.ps1 runs this automatically when cargo-about is installed.
+# Keep `accepted` in sync with [licenses].allow in deny.toml.
+
+accepted = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "OFL-1.1",
+    "LicenseRef-UFL-1.0",
+]
+
+# Only what ends up in the Windows x64 binaries.
+targets = ["x86_64-pc-windows-msvc"]
+ignore-dev-dependencies = true
+ignore-build-dependencies = true
+
+# The workspace's own crates are MIT and covered by LICENSE.
+private = { ignore = true }
+
+# Do not query clearlydefined.io; use the licence files shipped in the crates.
+no-clearly-defined = true
+
+# MPL-2.0 is accepted per crate only (see deny.toml exceptions).
+[nucleo-matcher]
+accepted = ["MPL-2.0"]

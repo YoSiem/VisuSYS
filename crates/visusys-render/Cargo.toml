@@ -1,0 +1,37 @@
+[package]
+name = "visusys-render"
+description = "Page renderer of VisuSYS: CODESYS-faithful GDI+ rendering of visualization pages into BGRA bitmaps, display list, calibration harness"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+keywords = ["codesys", "visualization", "gdiplus", "renderer"]
+categories = ["graphics", "rendering"]
+
+[dependencies]
+visusys-archive.workspace = true
+visusys-schema.workspace = true
+visusys-model.workspace = true
+thiserror.workspace = true
+image.workspace = true
+resvg.workspace = true
+usvg.workspace = true
+tiny-skia.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+flate2.workspace = true
+
+[[bench]]
+name = "render"
+harness = false
+
+[lints]
+workspace = true

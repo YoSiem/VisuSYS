@@ -1,0 +1,98 @@
+# cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/)
+#
+#   cargo deny check                 # everything
+#   cargo deny check licenses bans sources
+#
+# CI runs this in .github/workflows/ci.yml (job "deny"); advisories are
+# reported there but do not block a merge.
+
+[graph]
+# VisuSYS ships Windows x64 binaries only; resolve the graph for that target
+# so Linux/macOS-only crates do not show up (CI runs cargo-deny on Linux).
+targets = ["x86_64-pc-windows-msvc"]
+# Dev-dependencies (criterion, proptest, kittest, ...) are never distributed.
+exclude-dev = true
+
+[output]
+feature-depth = 1
+
+# ---------------------------------------------------------------------------
+[advisories]
+version = 2
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "warn"
+# Unmaintained crates deep in the tree are noise; report the ones we choose.
+unmaintained = "workspace"
+# Every ignored advisory needs an id, a reason and a date to look at it again.
+ignore = [
+    # { id = "RUSTSEC-0000-0000", reason = "…, revisit 2027-01" },
+]
+
+# ---------------------------------------------------------------------------
+[licenses]
+version = 2
+confidence-threshold = 0.9
+# Licences that allow redistribution inside an MIT-licensed binary release.
+# Their texts end up in THIRD_PARTY_LICENSES.html (see about.toml); keep the
+# two lists in sync.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",            # clipboard-win, error-code
+    "ISC",                # lucide-static-svg (icons)
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "OFL-1.1",            # fonts compiled into egui (epaint_default_fonts)
+    "LicenseRef-UFL-1.0", # Ubuntu font in epaint_default_fonts
+]
+exceptions = [
+    # MPL-2.0 is file-level copyleft: fine to link unmodified, but every new
+    # MPL dependency should be a conscious decision. Listed per crate.
+    { allow = ["MPL-2.0"], crate = "nucleo-matcher" },
+]
+
+[licenses.private]
+# The workspace crates themselves (MIT) are not third-party code.
+ignore = true
+
+# ---------------------------------------------------------------------------
+[bans]
+# Two versions of the same crate cost binary size and compile time. Reported as
+# warnings so an upstream lag (e.g. the egui family pinned to 0.37) never blocks
+# a merge; look at the list when bumping dependencies.
+multiple-versions = "warn"
+highlight = "all"
+# Internal crates use path dependencies without a version; that is allowed
+# because every workspace crate has `publish = false`. Any `*` requirement on a
+# crates.io dependency is an error.
+wildcards = "deny"
+allow-wildcard-paths = true
+workspace-default-features = "allow"
+external-default-features = "allow"
+
+deny = [
+    { crate = "openssl-sys", reason = "Windows-only binary: use SChannel/rustls, no OpenSSL to ship" },
+    { crate = "openssl", reason = "Windows-only binary: use SChannel/rustls, no OpenSSL to ship" },
+]
+
+# Heavy crates that must not be duplicated: a second copy of any of these is a
+# real size/compile-time regression. They stay warnings (see above); the
+# comment keeps the list visible for reviewers of dependency bumps.
+#   windows, windows-sys, wgpu, wgpu-core, wgpu-hal, naga, egui, epaint,
+#   eframe, image, resvg, usvg, tiny-skia, syn, quick-xml
+skip = []
+skip-tree = []
+
+# ---------------------------------------------------------------------------
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

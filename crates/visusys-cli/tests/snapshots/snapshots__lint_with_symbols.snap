@@ -1,0 +1,38 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "by_rule": {
+    "frame-missing-visu": 1
+  },
+  "counts": {
+    "error": 1
+  },
+  "file": "crates/visusys-archive/tests/fixtures/clipboard/VisuMain_v2_with_group.xml",
+  "findings": [
+    {
+      "element": "GenElemInst_11",
+      "fix": null,
+      "level": "error",
+      "location": "References › 0",
+      "message": "referenced visualization \"Visu2\" does not exist",
+      "page": "VisuMain",
+      "path": "8",
+      "rule": "frame-missing-visu"
+    }
+  ],
+  "fixed": [],
+  "skipped": [
+    {
+      "reason": "disabled",
+      "rule": "toggle-placeholder-without-input"
+    },
+    {
+      "reason": "no text measurement available",
+      "rule": "text-overflow"
+    }
+  ],
+  "symbols": "crates/visusys-cli/tests/fixtures/symbols.json",
+  "written": null
+}

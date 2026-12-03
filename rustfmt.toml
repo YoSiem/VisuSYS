@@ -1,0 +1,6 @@
+# Stable rustfmt options only (CI uses the stable toolchain).
+# Default formatting otherwise; do not add options that reformat the whole
+# tree without a dedicated PR.
+edition = "2024"
+style_edition = "2024"
+max_width = 100

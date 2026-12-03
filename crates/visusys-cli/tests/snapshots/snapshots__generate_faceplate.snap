@@ -1,0 +1,56 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "elements": 11,
+  "fields": [
+    {
+      "binding": "PLC_PRG.fbPump.xEnable",
+      "format": "%d",
+      "kind": "toggle",
+      "label": "Enable",
+      "member": "xEnable",
+      "type": "BOOL",
+      "unit": null,
+      "writable": true
+    },
+    {
+      "binding": "PLC_PRG.fbPump.rSetpoint",
+      "format": "%.1f",
+      "kind": "value",
+      "label": "Setpoint",
+      "member": "rSetpoint",
+      "type": "REAL",
+      "unit": "%",
+      "writable": true
+    },
+    {
+      "binding": "PLC_PRG.fbPump.xRunning",
+      "format": "%d",
+      "kind": "lamp",
+      "label": "Running",
+      "member": "xRunning",
+      "type": "BOOL",
+      "unit": null,
+      "writable": false
+    },
+    {
+      "binding": "PLC_PRG.fbPump.rActual",
+      "format": "%.1f",
+      "kind": "value",
+      "label": "Actual speed",
+      "member": "rActual",
+      "type": "REAL",
+      "unit": "rpm",
+      "writable": false
+    }
+  ],
+  "frame_visu": null,
+  "frames": 0,
+  "generator": "faceplate",
+  "instance": "PLC_PRG.fbPump",
+  "interface": null,
+  "output": "<TMP>/fp.bin",
+  "type": "PLC_PRG.fbPump"
+}

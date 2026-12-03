@@ -1,0 +1,63 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "changes": 6,
+  "problems": 0,
+  "report": {
+    "commands": [
+      {
+        "command": "ExecuteScript11",
+        "guid": "ac633e0f-4b35-4ba7-9397-c17dae2fab17",
+        "index": 1,
+        "key": "open",
+        "name": "VisuSYS"
+      }
+    ],
+    "dry_run": true,
+    "items": [
+      {
+        "action": "note",
+        "message": "visusys.exe not found there (yet); the script will report it when run",
+        "path": "C:/Program Files/VisuSYS/visusys.exe"
+      },
+      {
+        "action": "patch",
+        "message": "VisuSYS: entry appended (slot 1, ExecuteScript11)",
+        "path": "<TMP>/Local/CODESYS/Script Commands/config.json"
+      },
+      {
+        "action": "write",
+        "message": "command icon",
+        "path": "<TMP>/Local/CODESYS/Script Commands/VisuSYS/visusys.ico"
+      },
+      {
+        "action": "write",
+        "message": "\"Open in VisuSYS\" script",
+        "path": "<TMP>/Local/CODESYS/Script Commands/VisuSYS/visusys_open.py"
+      },
+      {
+        "action": "patch",
+        "message": "Script Commands config.json",
+        "path": "<TMP>/Local/CODESYS/Script Commands/config.json"
+      },
+      {
+        "action": "backup",
+        "message": "toolbar backup (once)",
+        "path": "<TMP>/Roaming/CODESYS/UserOptions-0000TEST/CODESYS (CODESYS V3.5 SP22 Patch 3).opt.tbar.visusys-backup"
+      },
+      {
+        "action": "patch",
+        "message": "toolbar button added",
+        "path": "<TMP>/Roaming/CODESYS/UserOptions-0000TEST/CODESYS (CODESYS V3.5 SP22 Patch 3).opt.tbar"
+      }
+    ],
+    "operation": "install"
+  },
+  "target": {
+    "codesys_roaming": "<TMP>/Roaming/CODESYS",
+    "script_commands": "<TMP>/Local/CODESYS/Script Commands",
+    "state_file": "<TMP>/Local/VisuSYS/codesys-integration.json"
+  }
+}

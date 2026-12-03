@@ -1,0 +1,15 @@
+# Clippy configuration. Lint levels live in [workspace.lints] in Cargo.toml;
+# this file only tunes lint parameters. The MSRV is taken from
+# `rust-version` in Cargo.toml.
+
+# dbg!/unwrap/expect are fine inside #[test] code.
+allow-dbg-in-tests = true
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true
+
+# Product and format names that doc_markdown should not ask to backtick.
+doc-valid-idents = [
+    "CODESYS", "IronPython", "PLCopenXML", "WinCC", "GDI+", "DirectWrite",
+    "..",
+]

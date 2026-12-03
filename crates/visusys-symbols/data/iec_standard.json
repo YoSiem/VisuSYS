@@ -1,0 +1,199 @@
+{
+  "schema": "visusys.catalog/1",
+  "note": "Hand-written for VisuSYS from the public IEC 61131-3 interface definitions of the standard function blocks and functions. Contains interfaces only, no implementation. Counter PV/CV use INT as in IEC 61131-3 (CODESYS' Standard library declares them as WORD); input names follow the CODESYS spelling (RESET, LOAD).",
+  "libraries": [
+    {
+      "title": "Standard",
+      "namespace": "Standard",
+      "always_available": true,
+      "source": "IEC 61131-3 standard function blocks and functions",
+      "types": [
+        {
+          "name": "TON", "kind": "function_block",
+          "doc": "On-delay timer: Q becomes TRUE when IN has been TRUE for PT.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Start the delay on a rising edge, reset when FALSE." },
+            { "name": "PT", "type": "TIME", "section": "input", "doc": "Preset delay time." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE once the delay has elapsed while IN is TRUE." },
+            { "name": "ET", "type": "TIME", "section": "output", "doc": "Elapsed time, limited to PT." }
+          ]
+        },
+        {
+          "name": "TOF", "kind": "function_block",
+          "doc": "Off-delay timer: Q stays TRUE for PT after IN goes FALSE.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Signal whose falling edge starts the delay." },
+            { "name": "PT", "type": "TIME", "section": "input", "doc": "Preset delay time." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE while IN is TRUE and until the delay after its falling edge elapsed." },
+            { "name": "ET", "type": "TIME", "section": "output", "doc": "Elapsed time, limited to PT." }
+          ]
+        },
+        {
+          "name": "TP", "kind": "function_block",
+          "doc": "Pulse timer: a rising edge of IN produces a pulse of length PT on Q.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Trigger; a rising edge starts the pulse." },
+            { "name": "PT", "type": "TIME", "section": "input", "doc": "Pulse length." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "Pulse output." },
+            { "name": "ET", "type": "TIME", "section": "output", "doc": "Elapsed pulse time." }
+          ]
+        },
+        {
+          "name": "LTON", "kind": "function_block",
+          "doc": "On-delay timer with LTIME resolution.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Start the delay on a rising edge, reset when FALSE." },
+            { "name": "PT", "type": "LTIME", "section": "input", "doc": "Preset delay time." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE once the delay has elapsed while IN is TRUE." },
+            { "name": "ET", "type": "LTIME", "section": "output", "doc": "Elapsed time, limited to PT." }
+          ]
+        },
+        {
+          "name": "LTOF", "kind": "function_block",
+          "doc": "Off-delay timer with LTIME resolution.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Signal whose falling edge starts the delay." },
+            { "name": "PT", "type": "LTIME", "section": "input", "doc": "Preset delay time." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "Delayed output." },
+            { "name": "ET", "type": "LTIME", "section": "output", "doc": "Elapsed time, limited to PT." }
+          ]
+        },
+        {
+          "name": "LTP", "kind": "function_block",
+          "doc": "Pulse timer with LTIME resolution.",
+          "members": [
+            { "name": "IN", "type": "BOOL", "section": "input", "doc": "Trigger; a rising edge starts the pulse." },
+            { "name": "PT", "type": "LTIME", "section": "input", "doc": "Pulse length." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "Pulse output." },
+            { "name": "ET", "type": "LTIME", "section": "output", "doc": "Elapsed pulse time." }
+          ]
+        },
+        {
+          "name": "RTC", "kind": "function_block",
+          "doc": "Real-time clock: counts from the preset date and time PDT once EN is TRUE.",
+          "members": [
+            { "name": "EN", "type": "BOOL", "section": "input", "doc": "A rising edge loads PDT; the clock runs while TRUE." },
+            { "name": "PDT", "type": "DT", "section": "input", "doc": "Preset date and time." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE while CDT is valid." },
+            { "name": "CDT", "type": "DT", "section": "output", "doc": "Current date and time." }
+          ]
+        },
+        {
+          "name": "R_TRIG", "kind": "function_block",
+          "doc": "Rising-edge detector: Q is TRUE for one call after CLK went from FALSE to TRUE.",
+          "members": [
+            { "name": "CLK", "type": "BOOL", "section": "input", "doc": "Monitored signal." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "Edge pulse." }
+          ]
+        },
+        {
+          "name": "F_TRIG", "kind": "function_block",
+          "doc": "Falling-edge detector: Q is TRUE for one call after CLK went from TRUE to FALSE.",
+          "members": [
+            { "name": "CLK", "type": "BOOL", "section": "input", "doc": "Monitored signal." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "Edge pulse." }
+          ]
+        },
+        {
+          "name": "CTU", "kind": "function_block",
+          "doc": "Up counter: CV counts rising edges of CU; Q is TRUE when CV >= PV.",
+          "members": [
+            { "name": "CU", "type": "BOOL", "section": "input", "doc": "Count input (rising edges)." },
+            { "name": "RESET", "type": "BOOL", "section": "input", "doc": "Resets CV to 0." },
+            { "name": "PV", "type": "INT", "section": "input", "doc": "Preset value." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE when CV has reached PV." },
+            { "name": "CV", "type": "INT", "section": "output", "doc": "Current count." }
+          ]
+        },
+        {
+          "name": "CTD", "kind": "function_block",
+          "doc": "Down counter: CV counts down on rising edges of CD; Q is TRUE when CV <= 0.",
+          "members": [
+            { "name": "CD", "type": "BOOL", "section": "input", "doc": "Count input (rising edges)." },
+            { "name": "LOAD", "type": "BOOL", "section": "input", "doc": "Loads PV into CV." },
+            { "name": "PV", "type": "INT", "section": "input", "doc": "Preset value." },
+            { "name": "Q", "type": "BOOL", "section": "output", "doc": "TRUE when CV has reached 0." },
+            { "name": "CV", "type": "INT", "section": "output", "doc": "Current count." }
+          ]
+        },
+        {
+          "name": "CTUD", "kind": "function_block",
+          "doc": "Up/down counter.",
+          "members": [
+            { "name": "CU", "type": "BOOL", "section": "input", "doc": "Count up (rising edges)." },
+            { "name": "CD", "type": "BOOL", "section": "input", "doc": "Count down (rising edges)." },
+            { "name": "RESET", "type": "BOOL", "section": "input", "doc": "Resets CV to 0." },
+            { "name": "LOAD", "type": "BOOL", "section": "input", "doc": "Loads PV into CV." },
+            { "name": "PV", "type": "INT", "section": "input", "doc": "Preset value." },
+            { "name": "QU", "type": "BOOL", "section": "output", "doc": "TRUE when CV >= PV." },
+            { "name": "QD", "type": "BOOL", "section": "output", "doc": "TRUE when CV <= 0." },
+            { "name": "CV", "type": "INT", "section": "output", "doc": "Current count." }
+          ]
+        },
+        {
+          "name": "SR", "kind": "function_block",
+          "doc": "Bistable, set dominant: Q1 := SET1 OR (NOT RESET AND Q1).",
+          "members": [
+            { "name": "SET1", "type": "BOOL", "section": "input", "doc": "Set (dominant)." },
+            { "name": "RESET", "type": "BOOL", "section": "input", "doc": "Reset." },
+            { "name": "Q1", "type": "BOOL", "section": "output", "doc": "State." }
+          ]
+        },
+        {
+          "name": "RS", "kind": "function_block",
+          "doc": "Bistable, reset dominant: Q1 := NOT RESET1 AND (SET OR Q1).",
+          "members": [
+            { "name": "SET", "type": "BOOL", "section": "input", "doc": "Set." },
+            { "name": "RESET1", "type": "BOOL", "section": "input", "doc": "Reset (dominant)." },
+            { "name": "Q1", "type": "BOOL", "section": "output", "doc": "State." }
+          ]
+        }
+      ],
+      "functions": [
+        { "name": "LEN", "return_type": "INT", "doc": "Number of characters of STR.",
+          "params": [ { "name": "STR", "type": "STRING" } ] },
+        { "name": "LEFT", "return_type": "STRING", "doc": "The first SIZE characters of STR.",
+          "params": [ { "name": "STR", "type": "STRING" }, { "name": "SIZE", "type": "INT" } ] },
+        { "name": "RIGHT", "return_type": "STRING", "doc": "The last SIZE characters of STR.",
+          "params": [ { "name": "STR", "type": "STRING" }, { "name": "SIZE", "type": "INT" } ] },
+        { "name": "MID", "return_type": "STRING", "doc": "LEN characters of STR starting at position POS (1-based).",
+          "params": [ { "name": "STR", "type": "STRING" }, { "name": "LEN", "type": "INT" }, { "name": "POS", "type": "INT" } ] },
+        { "name": "CONCAT", "return_type": "STRING", "doc": "STR1 followed by STR2.",
+          "params": [ { "name": "STR1", "type": "STRING" }, { "name": "STR2", "type": "STRING" } ] },
+        { "name": "INSERT", "return_type": "STRING", "doc": "STR2 inserted into STR1 after position POS.",
+          "params": [ { "name": "STR1", "type": "STRING" }, { "name": "STR2", "type": "STRING" }, { "name": "POS", "type": "INT" } ] },
+        { "name": "DELETE", "return_type": "STRING", "doc": "STR with LEN characters removed starting at POS.",
+          "params": [ { "name": "STR", "type": "STRING" }, { "name": "LEN", "type": "INT" }, { "name": "POS", "type": "INT" } ] },
+        { "name": "REPLACE", "return_type": "STRING", "doc": "STR1 with L characters at position P replaced by STR2.",
+          "params": [ { "name": "STR1", "type": "STRING" }, { "name": "STR2", "type": "STRING" }, { "name": "L", "type": "INT" }, { "name": "P", "type": "INT" } ] },
+        { "name": "FIND", "return_type": "INT", "doc": "Position of the first occurrence of STR2 in STR1, 0 if absent.",
+          "params": [ { "name": "STR1", "type": "STRING" }, { "name": "STR2", "type": "STRING" } ] }
+      ],
+      "globals": []
+    }
+  ],
+  "elementary": [
+    { "name": "BOOL", "doc": "Boolean, TRUE or FALSE." },
+    { "name": "BYTE", "doc": "8-bit bit string." },
+    { "name": "WORD", "doc": "16-bit bit string." },
+    { "name": "DWORD", "doc": "32-bit bit string." },
+    { "name": "LWORD", "doc": "64-bit bit string." },
+    { "name": "SINT", "doc": "8-bit signed integer." },
+    { "name": "USINT", "doc": "8-bit unsigned integer." },
+    { "name": "INT", "doc": "16-bit signed integer." },
+    { "name": "UINT", "doc": "16-bit unsigned integer." },
+    { "name": "DINT", "doc": "32-bit signed integer." },
+    { "name": "UDINT", "doc": "32-bit unsigned integer." },
+    { "name": "LINT", "doc": "64-bit signed integer." },
+    { "name": "ULINT", "doc": "64-bit unsigned integer." },
+    { "name": "REAL", "doc": "32-bit floating point number." },
+    { "name": "LREAL", "doc": "64-bit floating point number." },
+    { "name": "STRING", "doc": "Single-byte character string, default length 80 characters." },
+    { "name": "WSTRING", "doc": "Two-byte (UCS-2) character string, default length 80 characters." },
+    { "name": "TIME", "doc": "Duration in milliseconds (32 bit), literal T#1h2m3s." },
+    { "name": "LTIME", "doc": "Duration in nanoseconds (64 bit), literal LTIME#5ns." },
+    { "name": "DATE", "doc": "Calendar date, literal D#2024-01-31." },
+    { "name": "TIME_OF_DAY", "doc": "Time of day (TOD), literal TOD#12:30:00." },
+    { "name": "DATE_AND_TIME", "doc": "Date and time (DT), literal DT#2024-01-31-12:30:00." }
+  ]
+}

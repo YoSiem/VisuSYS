@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an improvement or a new feature.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is slow, tedious or impossible today (in VisuSYS or in the CODESYS visualization editor)?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should VisuSYS do? Mock-ups and examples from other tools are welcome.
+    validations:
+      required: true
+
+  - type: input
+    id: elements
+    attributes:
+      label: Element types or CODESYS features involved
+      placeholder: "Frames, text lists, style colours, ..."
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and workarounds
+      description: How do you solve it today?
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues and discussions.
+          required: true

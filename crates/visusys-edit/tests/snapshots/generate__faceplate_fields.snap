@@ -1,0 +1,10 @@
+---
+source: crates/visusys-edit/tests/generate.rs
+expression: "table.join(\"\\n\")"
+---
+xEnable | Enable | None | BOOL | Toggle | writable=true | %d
+rSetpoint | Setpoint | Some("%") | REAL | Value | writable=true | %.1f
+sTag | Tag | None | STRING | Value | writable=true | %s
+xRunning | Running | None | BOOL | Lamp | writable=false | %d
+rActual | Actual speed | Some("rpm") | REAL | Value | writable=false | %.1f
+iState | State | None | INT | Value | writable=false | %d

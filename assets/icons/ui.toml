@@ -1,0 +1,730 @@
+# VisuSYS UI icon manifest - drives the generated `visusys_assets::Icon` enum.
+# source = "lucide:<name>"  -> SVG from the lucide-static-svg crate (ISC, see assets/THIRD_PARTY_NOTICES.md)
+# source = "file"           -> assets/icons/ui/<name>.svg (VisuSYS original, MIT)
+# Order = order in contact sheets and in `Icon::ALL`.
+
+[[icon]]
+name = "file-new"
+label = "New"
+group = "file"
+source = "lucide:file-plus"
+
+[[icon]]
+name = "file-open"
+label = "Open"
+group = "file"
+source = "lucide:folder-open"
+
+[[icon]]
+name = "save"
+label = "Save"
+group = "file"
+source = "lucide:save"
+
+[[icon]]
+name = "save-as"
+label = "Save as"
+group = "file"
+source = "lucide:save-pen"
+
+[[icon]]
+name = "import"
+label = "Import"
+group = "file"
+source = "lucide:import"
+
+[[icon]]
+name = "export"
+label = "Export"
+group = "file"
+source = "file"
+
+[[icon]]
+name = "folder"
+label = "Folder"
+group = "file"
+source = "lucide:folder"
+
+[[icon]]
+name = "history"
+label = "History"
+group = "file"
+source = "file"
+
+[[icon]]
+name = "undo"
+label = "Undo"
+group = "edit"
+source = "lucide:undo-2"
+
+[[icon]]
+name = "redo"
+label = "Redo"
+group = "edit"
+source = "lucide:redo-2"
+
+[[icon]]
+name = "cut"
+label = "Cut"
+group = "edit"
+source = "lucide:scissors"
+
+[[icon]]
+name = "copy"
+label = "Copy"
+group = "edit"
+source = "lucide:copy"
+
+[[icon]]
+name = "paste"
+label = "Paste"
+group = "edit"
+source = "lucide:clipboard-paste"
+
+[[icon]]
+name = "duplicate"
+label = "Duplicate"
+group = "edit"
+source = "lucide:copy-plus"
+
+[[icon]]
+name = "delete"
+label = "Delete"
+group = "edit"
+source = "lucide:trash"
+
+[[icon]]
+name = "codesys-copy"
+label = "Copy for CODESYS"
+group = "edit"
+source = "file"
+
+[[icon]]
+name = "codesys-paste"
+label = "Paste from CODESYS"
+group = "edit"
+source = "file"
+
+[[icon]]
+name = "codesys"
+label = "CODESYS integration"
+group = "edit"
+source = "file"
+
+[[icon]]
+name = "tool-select"
+label = "Select"
+group = "tools"
+source = "lucide:mouse-pointer-2"
+
+[[icon]]
+name = "tool-pan"
+label = "Pan"
+group = "tools"
+source = "lucide:hand"
+
+[[icon]]
+name = "tool-zoom"
+label = "Zoom tool"
+group = "tools"
+source = "lucide:zoom-in"
+
+[[icon]]
+name = "tool-text"
+label = "Text"
+group = "tools"
+source = "lucide:type"
+
+[[icon]]
+name = "tool-pen"
+label = "Pen (polyline / Bezier)"
+group = "tools"
+source = "lucide:pen-tool"
+
+[[icon]]
+name = "eyedropper"
+label = "Eyedropper"
+group = "tools"
+source = "lucide:pipette"
+
+[[icon]]
+name = "zoom-in"
+label = "Zoom in"
+group = "view"
+source = "lucide:zoom-in"
+
+[[icon]]
+name = "zoom-out"
+label = "Zoom out"
+group = "view"
+source = "lucide:zoom-out"
+
+[[icon]]
+name = "zoom-fit"
+label = "Zoom to fit page"
+group = "view"
+source = "file"
+
+[[icon]]
+name = "zoom-selection"
+label = "Zoom to selection"
+group = "view"
+source = "file"
+
+[[icon]]
+name = "zoom-100"
+label = "Zoom 100 %"
+group = "view"
+source = "file"
+
+[[icon]]
+name = "grid"
+label = "Grid"
+group = "view"
+source = "lucide:grid-3x3"
+
+[[icon]]
+name = "snap"
+label = "Snap"
+group = "view"
+source = "lucide:magnet"
+
+[[icon]]
+name = "rulers"
+label = "Rulers"
+group = "view"
+source = "file"
+
+[[icon]]
+name = "guides"
+label = "Guides"
+group = "view"
+source = "file"
+
+[[icon]]
+name = "outline-mode"
+label = "Outline mode"
+group = "view"
+source = "lucide:square-dashed"
+
+[[icon]]
+name = "preview"
+label = "Preview"
+group = "view"
+source = "lucide:play"
+
+[[icon]]
+name = "align-left"
+label = "Align left"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "align-center-h"
+label = "Align horizontal centres"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "align-right"
+label = "Align right"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "align-top"
+label = "Align top"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "align-middle-v"
+label = "Align vertical centres"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "align-bottom"
+label = "Align bottom"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "distribute-h"
+label = "Distribute horizontally (centres)"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "distribute-v"
+label = "Distribute vertically (centres)"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "space-h"
+label = "Equal horizontal spacing"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "space-v"
+label = "Equal vertical spacing"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "same-width"
+label = "Same width"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "same-height"
+label = "Same height"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "same-size"
+label = "Same size"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "bring-to-front"
+label = "Bring to front"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "bring-forward"
+label = "Bring forward"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "send-backward"
+label = "Send backward"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "send-to-back"
+label = "Send to back"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "group"
+label = "Group"
+group = "arrange"
+source = "lucide:group"
+
+[[icon]]
+name = "ungroup"
+label = "Ungroup"
+group = "arrange"
+source = "lucide:ungroup"
+
+[[icon]]
+name = "lock"
+label = "Lock"
+group = "arrange"
+source = "lucide:lock"
+
+[[icon]]
+name = "unlock"
+label = "Unlock"
+group = "arrange"
+source = "lucide:lock-open"
+
+[[icon]]
+name = "show"
+label = "Show"
+group = "arrange"
+source = "lucide:eye"
+
+[[icon]]
+name = "hide"
+label = "Hide"
+group = "arrange"
+source = "lucide:eye-off"
+
+[[icon]]
+name = "rotate-cw"
+label = "Rotate 90° clockwise"
+group = "arrange"
+source = "lucide:rotate-cw-square"
+
+[[icon]]
+name = "rotate-ccw"
+label = "Rotate 90° counter-clockwise"
+group = "arrange"
+source = "lucide:rotate-ccw-square"
+
+[[icon]]
+name = "flip-h"
+label = "Flip horizontal"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "flip-v"
+label = "Flip vertical"
+group = "arrange"
+source = "file"
+
+[[icon]]
+name = "layers"
+label = "Layers"
+group = "panels"
+source = "lucide:layers"
+
+[[icon]]
+name = "properties"
+label = "Properties"
+group = "panels"
+source = "lucide:sliders-horizontal"
+
+[[icon]]
+name = "toolbox"
+label = "Toolbox"
+group = "panels"
+source = "lucide:shapes"
+
+[[icon]]
+name = "variables"
+label = "Variables"
+group = "panels"
+source = "lucide:variable"
+
+[[icon]]
+name = "pages"
+label = "Pages"
+group = "panels"
+source = "lucide:files"
+
+[[icon]]
+name = "problems"
+label = "Problems"
+group = "panels"
+source = "lucide:list-checks"
+
+[[icon]]
+name = "panel-left"
+label = "Toggle left dock"
+group = "panels"
+source = "lucide:panel-left"
+
+[[icon]]
+name = "panel-right"
+label = "Toggle right dock"
+group = "panels"
+source = "lucide:panel-right"
+
+[[icon]]
+name = "panel-bottom"
+label = "Toggle bottom dock"
+group = "panels"
+source = "lucide:panel-bottom"
+
+[[icon]]
+name = "search"
+label = "Search"
+group = "find"
+source = "lucide:search"
+
+[[icon]]
+name = "replace"
+label = "Replace"
+group = "find"
+source = "lucide:replace"
+
+[[icon]]
+name = "filter"
+label = "Filter"
+group = "find"
+source = "lucide:funnel"
+
+[[icon]]
+name = "command-palette"
+label = "Command palette"
+group = "find"
+source = "file"
+
+[[icon]]
+name = "lint"
+label = "Lint"
+group = "status"
+source = "file"
+
+[[icon]]
+name = "error"
+label = "Error"
+group = "status"
+source = "lucide:circle-x"
+
+[[icon]]
+name = "warning"
+label = "Warning"
+group = "status"
+source = "lucide:triangle-exclamation-point"
+
+[[icon]]
+name = "info"
+label = "Information"
+group = "status"
+source = "lucide:info"
+
+[[icon]]
+name = "success"
+label = "Success"
+group = "status"
+source = "lucide:circle-check"
+
+[[icon]]
+name = "notification"
+label = "Notifications"
+group = "status"
+source = "lucide:bell"
+
+[[icon]]
+name = "codesys-connected"
+label = "CODESYS connected"
+group = "status"
+source = "lucide:plug-zap"
+
+[[icon]]
+name = "codesys-disconnected"
+label = "CODESYS not connected"
+group = "status"
+source = "lucide:unplug"
+
+[[icon]]
+name = "busy"
+label = "Working"
+group = "status"
+source = "lucide:loader-circle"
+
+[[icon]]
+name = "link"
+label = "Bind to variable"
+group = "binding"
+source = "lucide:link"
+
+[[icon]]
+name = "unlink"
+label = "Remove binding"
+group = "binding"
+source = "lucide:link-off"
+
+[[icon]]
+name = "import-variables"
+label = "Import variables"
+group = "binding"
+source = "file"
+
+[[icon]]
+name = "refresh"
+label = "Refresh"
+group = "binding"
+source = "lucide:refresh-cw"
+
+[[icon]]
+name = "style-token"
+label = "Style token"
+group = "binding"
+source = "lucide:palette"
+
+[[icon]]
+name = "reset"
+label = "Reset to default"
+group = "binding"
+source = "lucide:rotate-ccw"
+
+[[icon]]
+name = "settings"
+label = "Settings"
+group = "app"
+source = "lucide:settings"
+
+[[icon]]
+name = "theme"
+label = "Toggle theme"
+group = "app"
+source = "lucide:sun-moon"
+
+[[icon]]
+name = "help"
+label = "Help"
+group = "app"
+source = "lucide:circle-question-mark"
+
+[[icon]]
+name = "about"
+label = "About VisuSYS"
+group = "app"
+source = "file"
+
+[[icon]]
+name = "external-link"
+label = "Open externally"
+group = "app"
+source = "lucide:external-link"
+
+[[icon]]
+name = "keyboard"
+label = "Keyboard shortcuts"
+group = "app"
+source = "lucide:keyboard"
+
+[[icon]]
+name = "chevron-down"
+label = "Chevron down"
+group = "chrome"
+source = "lucide:chevron-down"
+
+[[icon]]
+name = "chevron-up"
+label = "Chevron up"
+group = "chrome"
+source = "lucide:chevron-up"
+
+[[icon]]
+name = "chevron-left"
+label = "Chevron left"
+group = "chrome"
+source = "lucide:chevron-left"
+
+[[icon]]
+name = "chevron-right"
+label = "Chevron right"
+group = "chrome"
+source = "lucide:chevron-right"
+
+[[icon]]
+name = "expand"
+label = "Expand all"
+group = "chrome"
+source = "lucide:chevrons-up-down"
+
+[[icon]]
+name = "collapse"
+label = "Collapse all"
+group = "chrome"
+source = "lucide:chevrons-down-up"
+
+[[icon]]
+name = "plus"
+label = "Add"
+group = "chrome"
+source = "lucide:plus"
+
+[[icon]]
+name = "minus"
+label = "Remove"
+group = "chrome"
+source = "lucide:minus"
+
+[[icon]]
+name = "close"
+label = "Close"
+group = "chrome"
+source = "lucide:x"
+
+[[icon]]
+name = "check"
+label = "Check"
+group = "chrome"
+source = "lucide:check"
+
+[[icon]]
+name = "pin"
+label = "Pin"
+group = "chrome"
+source = "lucide:pin"
+
+[[icon]]
+name = "unpin"
+label = "Unpin"
+group = "chrome"
+source = "lucide:pin-off"
+
+[[icon]]
+name = "more"
+label = "More"
+group = "chrome"
+source = "lucide:ellipsis"
+
+[[icon]]
+name = "more-vertical"
+label = "More (vertical)"
+group = "chrome"
+source = "lucide:ellipsis-vertical"
+
+[[icon]]
+name = "drag-handle"
+label = "Drag handle"
+group = "chrome"
+source = "lucide:grip-vertical"
+
+[[icon]]
+name = "bold"
+label = "Bold"
+group = "text"
+source = "file"
+
+[[icon]]
+name = "italic"
+label = "Italic"
+group = "text"
+source = "lucide:italic"
+
+[[icon]]
+name = "underline"
+label = "Underline"
+group = "text"
+source = "lucide:underline"
+
+[[icon]]
+name = "strikethrough"
+label = "Strikethrough"
+group = "text"
+source = "lucide:strikethrough"
+
+[[icon]]
+name = "text-align-left"
+label = "Align text left"
+group = "text"
+source = "lucide:text-align-start"
+
+[[icon]]
+name = "text-align-center"
+label = "Centre text"
+group = "text"
+source = "lucide:text-align-center"
+
+[[icon]]
+name = "text-align-right"
+label = "Align text right"
+group = "text"
+source = "lucide:text-align-end"
+
+[[icon]]
+name = "text-valign-top"
+label = "Align text top"
+group = "text"
+source = "file"
+
+[[icon]]
+name = "text-valign-middle"
+label = "Align text middle"
+group = "text"
+source = "file"
+
+[[icon]]
+name = "text-valign-bottom"
+label = "Align text bottom"
+group = "text"
+source = "file"

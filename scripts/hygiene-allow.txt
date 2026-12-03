@@ -1,0 +1,26 @@
+# Allow-list for scripts/check-hygiene.ps1
+#
+# One entry per line; blank lines and lines starting with '#' are ignored.
+#
+#   <regex>                   allow text matching <regex> in every file
+#   <path-glob> :: <regex>    allow it only in files matching <path-glob>
+#                             (PowerShell -like glob on the repo-relative path,
+#                             forward slashes, e.g. crates/*/tests/*.rs)
+#
+# The regex is matched case-insensitively against the reported text.
+# Keep this list short and give every entry a reason. Never put real names,
+# customer names or private paths here: this file is public.
+
+# GitHub's no-reply addresses and SSH remotes are not personal data.
+@users\.noreply\.github\.com$
+^git@github\.com$
+
+# RFC 2606 example domains used in docs and tests.
+@example\.(com|org|net)$
+
+# Made-up path used as an IPC message argument in tests.
+crates/*/tests/*.rs :: ^C:\\Te[m]p\\symbols\.json$
+
+# The checker's own help text and patterns.
+scripts/check-hygiene.ps1 :: ^\\\\machine\\share$
+scripts/check-hygiene.ps1 :: ^scratch-workspace[s]$

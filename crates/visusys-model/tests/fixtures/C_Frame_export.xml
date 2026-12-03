@@ -1,0 +1,1289 @@
+      <Single Name="Object" Type="{f18bec89-9fef-401d-9953-2f11739a6808}" Method="IArchivable">
+        <Null Name="LastVisuLanguageModelEntry" />
+        <Single Name="UniqueIdGenerator" Type="string">12</Single>
+        <Single Name="VisualElemList" Type="{f285c9a3-7019-446b-b98c-ccec3a0af8fa}" Method="IArchivable">
+          <List Name="VisualElementList" Type="{ef9d0b20-c96e-48db-b361-2ded4063150e}">
+            <Single Type="{f86c2928-8614-4cca-824b-e819ac4d58c4}" Method="IArchivable">
+              <Array Name="ConfiguredComplexInputs" Type="{1de566f6-72a7-494c-9353-9a418172c96e}" />
+              <List Name="Elements" Type="System.Collections.ArrayList" />
+              <Null Name="VisualElementDescription" />
+              <Single Name="VisualElemMemberList" Type="{17e26cd1-bb9b-47fe-a3d5-18fcd63b9c96}" Method="IArchivable">
+                <List Name="VisualElemMemberList" Type="{a4b83bea-3742-489c-9fe8-d96d68dba7ab}">
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">571893170</Single>
+                    <Single Name="Value" Type="string"></Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2341735680</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                        <Single Name="Color" Type="int">-4276546</Single>
+                        <Single Name="CanonicalName" Type="string">Element-Frame-Color</Single>
+                      </Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">438423234</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                        <Single Name="Color" Type="int">-1694395</Single>
+                        <Single Name="CanonicalName" Type="string">Element-Alarm-Frame-Color</Single>
+                      </Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2678395525</Single>
+                    <Single Name="Value" Type="short">1</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2340015797</Single>
+                    <Single Name="Value" Type="string">HCENTER</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2565699834</Single>
+                    <Single Name="Value" Type="string">VCENTER</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">4134387352</Single>
+                    <Single Name="Value" Type="string">NONE</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1603690730</Single>
+                    <Single Name="Value" Type="string">Arial</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">4253639993</Single>
+                    <Single Name="Value" Type="short">12</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2729990903</Single>
+                    <Single Name="Value" Type="uint">0</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1213979116</Single>
+                    <Single Name="Value" Type="uint">0</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">3488306084</Single>
+                    <Single Name="Value" Type="uint">4278190080</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">663104332</Single>
+                    <Single Name="Value" Type="uint">4278190080</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1999528970</Single>
+                    <Single Name="Value" Type="string">&lt;toggle/tap variable&gt;</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1831690182</Single>
+                    <Single Name="Value" Type="short">-1</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2812299069</Single>
+                    <Single Name="Value" Type="uint">4294967295</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">494569607</Single>
+                    <Single Name="Value" Type="uint">4278190080</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">3719097617</Single>
+                    <Single Name="Value" Type="int">0</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1649127785</Single>
+                    <Single Name="Value" Type="int">243</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">357335551</Single>
+                    <Single Name="Value" Type="int">211</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2422045748</Single>
+                    <Single Name="Value" Type="int">585</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2134141914</Single>
+                    <Single Name="Value" Type="int">154</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">394923068</Single>
+                    <Single Name="Value" Type="bool">False</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2322377816</Single>
+                    <Single Name="Value" Type="string">NO_FRAME</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">3549563837</Single>
+                    <Single Name="Value" Type="string">ANISOTROPIC</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1537399681</Single>
+                    <Single Name="Value" Type="bool">True</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">363316305</Single>
+                    <Single Name="Value" Type="{503c5b2e-e80e-4ee7-ae00-c5b93a62b1aa}" Method="IArchivable">
+                      <Single Name="StructuredTypeNodeIsAnimation" Type="bool">False</Single>
+                      <List Name="TypeNodeChildren" Type="System.Collections.ArrayList">
+                        <Single Type="{6c16f79c-dd98-4c29-b3ba-7042e3055542}" Method="IArchivable">
+                          <Single Name="DynamicArrayNodeCounterNode" Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                            <Single Name="Flags" Type="long">0</Single>
+                            <Single Name="BasicTypeNodeValue" Type="short">1</Single>
+                            <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">False</Single>
+                            <Null Name="BasicTypeNodeFastAccess" />
+                            <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                            <Null Name="EnumValueDisplayTextIds" />
+                            <Null Name="EnumValueVisibilityAttributeValues" />
+                            <Null Name="EnumValueLibraryId" />
+                            <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                            <Null Name="EnumValueDisplayName" />
+                            <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                            <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                              <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Int</Single>
+                              <Single Name="QualifiedName" Type="string">INT</Single>
+                              <Single Name="Name" Type="string">INT</Single>
+                            </Single>
+                            <Single Name="TypeNodeName" Type="string">iCount</Single>
+                            <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                              <Single Name="AttrFlags" Type="ulong">1</Single>
+                              <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                <Entry>
+                                  <Key>
+                                    <Single Type="string">Visible</Single>
+                                  </Key>
+                                  <Value>
+                                    <Single Type="string">False</Single>
+                                  </Value>
+                                </Entry>
+                              </Dictionary>
+                              <Single Name="ConvDone" Type="bool">True</Single>
+                            </Single>
+                            <Single Name="TypeNodeId" Type="short">104</Single>
+                            <Single Name="TypeNodeIdLong" Type="long">87295452</Single>
+                            <Single Name="LibraryId" Type="string">visuelembase, 4.10.0.0 (system)</Single>
+                            <Null Name="ElementId" />
+                            <Null Name="DisplayTextId" />
+                            <Null Name="DescriptionTextID" />
+                            <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                          </Single>
+                          <Null Name="DynamicArrayNodeFastAccess" />
+                          <Single Name="ChildTemplate" Type="{f8db32ff-bdd5-49e9-9014-6d9a6dea5d8c}" Method="IArchivable">
+                            <Single Name="VisuNodeReferenceGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                            <Null Name="VisuNodeReference" />
+                            <Null Name="VisNodeRefs33" />
+                            <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                            <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                              <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Userdef</Single>
+                              <Single Name="QualifiedName" Type="string">IVisualisation</Single>
+                              <Single Name="Name" Type="string">IVisualisation</Single>
+                            </Single>
+                            <Single Name="TypeNodeName" Type="string"></Single>
+                            <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                              <Single Name="AttrFlags" Type="ulong">0</Single>
+                              <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                <Entry>
+                                  <Key>
+                                    <Single Type="string">''NORMAL__COMMENT</Single>
+                                  </Key>
+                                  <Value>
+                                    <Single Type="string"> A visualization implements this interface. </Single>
+                                  </Value>
+                                </Entry>
+                                <Entry>
+                                  <Key>
+                                    <Single Type="string">ieccodeconversion_useexistinginterface</Single>
+                                  </Key>
+                                  <Value>
+                                    <Single Type="string">_3S.CoDeSys.VisuGenerated.IVisualisationIEC</Single>
+                                  </Value>
+                                </Entry>
+                              </Dictionary>
+                              <Single Name="ConvDone" Type="bool">True</Single>
+                            </Single>
+                            <Single Name="TypeNodeId" Type="short">1</Single>
+                            <Single Name="TypeNodeIdLong" Type="long">3861935604</Single>
+                            <Null Name="LibraryId" />
+                            <Null Name="ElementId" />
+                            <Null Name="DisplayTextId" />
+                            <Null Name="DescriptionTextID" />
+                            <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                          </Single>
+                          <List Name="TypeNodeChildren" Type="System.Collections.ArrayList">
+                            <Single Type="{f8db32ff-bdd5-49e9-9014-6d9a6dea5d8c}" Method="IArchivable">
+                              <Single Name="VisuNodeReferenceGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                              <Null Name="VisuNodeReference" />
+                              <Single Name="VisNodeRefs33" Type="string">C_FrameTarget</Single>
+                              <List Name="TypeNodeChildren" Type="System.Collections.ArrayList">
+                                <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                                  <Single Name="Flags" Type="long">2</Single>
+                                  <Null Name="BasicTypeNodeValue" />
+                                  <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                                  <Null Name="BasicTypeNodeFastAccess" />
+                                  <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                                  <Null Name="EnumValueDisplayTextIds" />
+                                  <Null Name="EnumValueVisibilityAttributeValues" />
+                                  <Null Name="EnumValueLibraryId" />
+                                  <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                                  <Null Name="EnumValueDisplayName" />
+                                  <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                                  <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                                    <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Reference</Single>
+                                    <Single Name="QualifiedName" Type="string">REAL</Single>
+                                    <Single Name="Name" Type="string">REAL</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeName" Type="string">rWert</Single>
+                                  <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                                    <Single Name="AttrFlags" Type="ulong">0</Single>
+                                    <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                      <Entry>
+                                        <Key>
+                                          <Single Type="string">Editor_TypeMatchVariable</Single>
+                                        </Key>
+                                        <Value>
+                                          <Single Type="string">true</Single>
+                                        </Value>
+                                      </Entry>
+                                    </Dictionary>
+                                    <Single Name="ConvDone" Type="bool">True</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeId" Type="short">255</Single>
+                                  <Single Name="TypeNodeIdLong" Type="long">2047215560</Single>
+                                  <Null Name="LibraryId" />
+                                  <Null Name="ElementId" />
+                                  <Null Name="DisplayTextId" />
+                                  <Null Name="DescriptionTextID" />
+                                  <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                                </Single>
+                                <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                                  <Single Name="Flags" Type="long">2</Single>
+                                  <Null Name="BasicTypeNodeValue" />
+                                  <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                                  <Null Name="BasicTypeNodeFastAccess" />
+                                  <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                                  <Null Name="EnumValueDisplayTextIds" />
+                                  <Null Name="EnumValueVisibilityAttributeValues" />
+                                  <Null Name="EnumValueLibraryId" />
+                                  <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                                  <Null Name="EnumValueDisplayName" />
+                                  <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                                  <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                                    <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Reference</Single>
+                                    <Single Name="QualifiedName" Type="string">STRING</Single>
+                                    <Single Name="Name" Type="string">STRING</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeName" Type="string">sName</Single>
+                                  <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                                    <Single Name="AttrFlags" Type="ulong">0</Single>
+                                    <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                      <Entry>
+                                        <Key>
+                                          <Single Type="string">Editor_TypeMatchVariable</Single>
+                                        </Key>
+                                        <Value>
+                                          <Single Type="string">true</Single>
+                                        </Value>
+                                      </Entry>
+                                    </Dictionary>
+                                    <Single Name="ConvDone" Type="bool">True</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeId" Type="short">256</Single>
+                                  <Single Name="TypeNodeIdLong" Type="long">3398742237</Single>
+                                  <Null Name="LibraryId" />
+                                  <Null Name="ElementId" />
+                                  <Null Name="DisplayTextId" />
+                                  <Null Name="DescriptionTextID" />
+                                  <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                                </Single>
+                                <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                                  <Single Name="Flags" Type="long">1</Single>
+                                  <Null Name="BasicTypeNodeValue" />
+                                  <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                                  <Null Name="BasicTypeNodeFastAccess" />
+                                  <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                                  <Null Name="EnumValueDisplayTextIds" />
+                                  <Null Name="EnumValueVisibilityAttributeValues" />
+                                  <Null Name="EnumValueLibraryId" />
+                                  <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                                  <Null Name="EnumValueDisplayName" />
+                                  <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                                  <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                                    <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Bool</Single>
+                                    <Single Name="QualifiedName" Type="string">BOOL</Single>
+                                    <Single Name="Name" Type="string">BOOL</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeName" Type="string">xEin</Single>
+                                  <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                                    <Single Name="AttrFlags" Type="ulong">0</Single>
+                                    <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                      <Entry>
+                                        <Key>
+                                          <Single Type="string">Editor_TypeMatchVariable</Single>
+                                        </Key>
+                                        <Value>
+                                          <Single Type="string">true</Single>
+                                        </Value>
+                                      </Entry>
+                                    </Dictionary>
+                                    <Single Name="ConvDone" Type="bool">True</Single>
+                                  </Single>
+                                  <Single Name="TypeNodeId" Type="short">257</Single>
+                                  <Single Name="TypeNodeIdLong" Type="long">2879165664</Single>
+                                  <Null Name="LibraryId" />
+                                  <Null Name="ElementId" />
+                                  <Null Name="DisplayTextId" />
+                                  <Null Name="DescriptionTextID" />
+                                  <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                                </Single>
+                              </List>
+                              <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                                <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Userdef</Single>
+                                <Single Name="QualifiedName" Type="string">IVisualisation</Single>
+                                <Single Name="Name" Type="string">IVisualisation</Single>
+                              </Single>
+                              <Single Name="TypeNodeName" Type="string">[0]</Single>
+                              <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                                <Single Name="AttrFlags" Type="ulong">0</Single>
+                                <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                                  <Entry>
+                                    <Key>
+                                      <Single Type="string">ieccodeconversion_useexistinginterface</Single>
+                                    </Key>
+                                    <Value>
+                                      <Single Type="string">_3S.CoDeSys.VisuGenerated.IVisualisationIEC</Single>
+                                    </Value>
+                                  </Entry>
+                                  <Entry>
+                                    <Key>
+                                      <Single Type="string">''NORMAL__COMMENT</Single>
+                                    </Key>
+                                    <Value>
+                                      <Single Type="string"> A visualization implements this interface. </Single>
+                                    </Value>
+                                  </Entry>
+                                </Dictionary>
+                                <Single Name="ConvDone" Type="bool">True</Single>
+                              </Single>
+                              <Single Name="TypeNodeId" Type="short">1</Single>
+                              <Single Name="TypeNodeIdLong" Type="long">2473092364</Single>
+                              <Null Name="LibraryId" />
+                              <Null Name="ElementId" />
+                              <Null Name="DisplayTextId" />
+                              <Null Name="DescriptionTextID" />
+                              <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                            </Single>
+                          </List>
+                          <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                            <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Userdef</Single>
+                            <Single Name="QualifiedName" Type="string">IVisualisation</Single>
+                            <Single Name="Name" Type="string">IVisualisation</Single>
+                          </Single>
+                          <Single Name="TypeNodeName" Type="string">pReferences</Single>
+                          <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                            <Single Name="AttrFlags" Type="ulong">1048577</Single>
+                            <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">Visible</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">False</Single>
+                                </Value>
+                              </Entry>
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">ieccodeconversion_array</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string"></Single>
+                                </Value>
+                              </Entry>
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">VisibleChildren</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">True</Single>
+                                </Value>
+                              </Entry>
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">DefaultArraySize</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">5</Single>
+                                </Value>
+                              </Entry>
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">''NORMAL__COMMENT</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string"> We hide this node to prevent having two References nodes
+ Nevertheless we want to make sure that the children are displayed</Single>
+                                </Value>
+                              </Entry>
+                            </Dictionary>
+                            <Single Name="ConvDone" Type="bool">True</Single>
+                          </Single>
+                          <Single Name="TypeNodeId" Type="short">103</Single>
+                          <Single Name="TypeNodeIdLong" Type="long">1547928903</Single>
+                          <Single Name="LibraryId" Type="string">visuelembase, 4.10.0.0 (system)</Single>
+                          <Null Name="ElementId" />
+                          <Null Name="DisplayTextId" />
+                          <Null Name="DescriptionTextID" />
+                          <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                        </Single>
+                        <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                          <Single Name="Flags" Type="long">0</Single>
+                          <Single Name="BasicTypeNodeValue" Type="short">1</Single>
+                          <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">False</Single>
+                          <Null Name="BasicTypeNodeFastAccess" />
+                          <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                          <Null Name="EnumValueDisplayTextIds" />
+                          <Null Name="EnumValueVisibilityAttributeValues" />
+                          <Null Name="EnumValueLibraryId" />
+                          <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                          <Null Name="EnumValueDisplayName" />
+                          <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                          <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                            <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Int</Single>
+                            <Single Name="QualifiedName" Type="string">INT</Single>
+                            <Single Name="Name" Type="string">INT</Single>
+                          </Single>
+                          <Single Name="TypeNodeName" Type="string">iCount</Single>
+                          <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                            <Single Name="AttrFlags" Type="ulong">1</Single>
+                            <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">Visible</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">False</Single>
+                                </Value>
+                              </Entry>
+                            </Dictionary>
+                            <Single Name="ConvDone" Type="bool">True</Single>
+                          </Single>
+                          <Single Name="TypeNodeId" Type="short">104</Single>
+                          <Single Name="TypeNodeIdLong" Type="long">87295452</Single>
+                          <Single Name="LibraryId" Type="string">visuelembase, 4.10.0.0 (system)</Single>
+                          <Null Name="ElementId" />
+                          <Null Name="DisplayTextId" />
+                          <Null Name="DescriptionTextID" />
+                          <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                        </Single>
+                      </List>
+                      <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                        <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Userdef</Single>
+                        <Single Name="QualifiedName" Type="string">VisuStructReferenceList</Single>
+                        <Single Name="Name" Type="string">VisuStructReferenceList</Single>
+                      </Single>
+                      <Single Name="TypeNodeName" Type="string">m_References</Single>
+                      <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                        <Single Name="AttrFlags" Type="ulong">81920</Single>
+                        <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                          <Entry>
+                            <Key>
+                              <Single Type="string">conditionalshow</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">visu_elemdev</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">DescriptionTextId</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">TL_ElementProperties.Desc_ReferencedVisus</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">SortFlag</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">80</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">AssignDestination</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">Init</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">Category</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">Simple|Standard</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">DynamicArray</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string"></Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">DisplayFrameReferencesConfiguration</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string"></Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">FrameReferences</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string"></Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">DisplayTextId</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">TL_ElementProperties.References</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">Storable</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">True</Single>
+                            </Value>
+                          </Entry>
+                        </Dictionary>
+                        <Single Name="ConvDone" Type="bool">True</Single>
+                      </Single>
+                      <Single Name="TypeNodeId" Type="short">102</Single>
+                      <Single Name="TypeNodeIdLong" Type="long">363316305</Single>
+                      <Single Name="LibraryId" Type="string">visuelems, 4.10.0.0 (system)</Single>
+                      <Null Name="ElementId" />
+                      <Single Name="DisplayTextId" Type="string">TL_ElementProperties.References</Single>
+                      <Single Name="DescriptionTextID" Type="string">TL_ElementProperties.Desc_ReferencedVisus</Single>
+                      <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                    </Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">3729828405</Single>
+                    <List Name="Value" Type="System.Collections.ArrayList">
+                      <Single Type="{9e842eb2-1463-4af2-b605-4fbb17044f94}" Method="IArchivable">
+                        <Single Name="FontStyle" Type="int">0</Single>
+                        <Single Name="AdditionalFontStyle" Type="ushort">0</Single>
+                        <Single Name="ExplicitColor" Type="int">-16777216</Single>
+                        <Single Name="CanonicalName" Type="string">Font-Standard</Single>
+                        <Single Name="FontName" Type="string">Arial</Single>
+                        <Single Name="DisplayName" Type="string"></Single>
+                        <Single Name="FontSize" Type="int">12</Single>
+                        <Single Name="ScriptIdentification" Type="int">0</Single>
+                        <Single Name="DoubleFontSize" Type="double">0</Single>
+                        <Single Name="NamedColor" Type="{fa491db2-51ff-4bc1-9cd0-ce8c94ff6216}" Method="IArchivable">
+                          <Single Name="Color" Type="int">-16777216</Single>
+                          <Single Name="CanonicalName" Type="string">Font-Default-Color</Single>
+                        </Single>
+                      </Single>
+                    </List>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">550940142</Single>
+                    <Single Name="Value" Type="int">318</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">1473355128</Single>
+                    <Single Name="Value" Type="int">226</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">493260384</Single>
+                    <Single Name="Value" Type="uint">4294967295</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">135947015</Single>
+                    <Single Name="Value" Type="uint">4278190080</Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">390574330</Single>
+                    <Single Name="Value" Type="string"></Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2473092364</Single>
+                    <Single Name="Value" Type="{f8db32ff-bdd5-49e9-9014-6d9a6dea5d8c}" Method="IArchivable">
+                      <Single Name="VisuNodeReferenceGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+                      <Null Name="VisuNodeReference" />
+                      <Single Name="VisNodeRefs33" Type="string">C_FrameTarget</Single>
+                      <List Name="TypeNodeChildren" Type="System.Collections.ArrayList">
+                        <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                          <Single Name="Flags" Type="long">2</Single>
+                          <Null Name="BasicTypeNodeValue" />
+                          <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                          <Null Name="BasicTypeNodeFastAccess" />
+                          <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                          <Null Name="EnumValueDisplayTextIds" />
+                          <Null Name="EnumValueVisibilityAttributeValues" />
+                          <Null Name="EnumValueLibraryId" />
+                          <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                          <Null Name="EnumValueDisplayName" />
+                          <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                          <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                            <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Reference</Single>
+                            <Single Name="QualifiedName" Type="string">REAL</Single>
+                            <Single Name="Name" Type="string">REAL</Single>
+                          </Single>
+                          <Single Name="TypeNodeName" Type="string">rWert</Single>
+                          <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                            <Single Name="AttrFlags" Type="ulong">0</Single>
+                            <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">Editor_TypeMatchVariable</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">true</Single>
+                                </Value>
+                              </Entry>
+                            </Dictionary>
+                            <Single Name="ConvDone" Type="bool">True</Single>
+                          </Single>
+                          <Single Name="TypeNodeId" Type="short">255</Single>
+                          <Single Name="TypeNodeIdLong" Type="long">2047215560</Single>
+                          <Null Name="LibraryId" />
+                          <Null Name="ElementId" />
+                          <Null Name="DisplayTextId" />
+                          <Null Name="DescriptionTextID" />
+                          <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                        </Single>
+                        <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                          <Single Name="Flags" Type="long">2</Single>
+                          <Null Name="BasicTypeNodeValue" />
+                          <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                          <Null Name="BasicTypeNodeFastAccess" />
+                          <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                          <Null Name="EnumValueDisplayTextIds" />
+                          <Null Name="EnumValueVisibilityAttributeValues" />
+                          <Null Name="EnumValueLibraryId" />
+                          <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                          <Null Name="EnumValueDisplayName" />
+                          <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                          <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                            <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Reference</Single>
+                            <Single Name="QualifiedName" Type="string">STRING</Single>
+                            <Single Name="Name" Type="string">STRING</Single>
+                          </Single>
+                          <Single Name="TypeNodeName" Type="string">sName</Single>
+                          <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                            <Single Name="AttrFlags" Type="ulong">0</Single>
+                            <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">Editor_TypeMatchVariable</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">true</Single>
+                                </Value>
+                              </Entry>
+                            </Dictionary>
+                            <Single Name="ConvDone" Type="bool">True</Single>
+                          </Single>
+                          <Single Name="TypeNodeId" Type="short">256</Single>
+                          <Single Name="TypeNodeIdLong" Type="long">3398742237</Single>
+                          <Null Name="LibraryId" />
+                          <Null Name="ElementId" />
+                          <Null Name="DisplayTextId" />
+                          <Null Name="DescriptionTextID" />
+                          <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                        </Single>
+                        <Single Type="{f7e1e748-ea0f-4fcb-b563-94837ee17e8d}" Method="IArchivable">
+                          <Single Name="Flags" Type="long">1</Single>
+                          <Null Name="BasicTypeNodeValue" />
+                          <Single Name="BasicTypeNodeAcceptsExpression" Type="bool">True</Single>
+                          <Null Name="BasicTypeNodeFastAccess" />
+                          <Array Name="BasicTypeNodeEnumValues" Type="string" />
+                          <Null Name="EnumValueDisplayTextIds" />
+                          <Null Name="EnumValueVisibilityAttributeValues" />
+                          <Null Name="EnumValueLibraryId" />
+                          <Null Name="DynamicEnumMemberVisibilityCheckerTypeGuid" />
+                          <Null Name="EnumValueDisplayName" />
+                          <List Name="TypeNodeChildren" Type="System.Collections.ArrayList" />
+                          <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                            <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Bool</Single>
+                            <Single Name="QualifiedName" Type="string">BOOL</Single>
+                            <Single Name="Name" Type="string">BOOL</Single>
+                          </Single>
+                          <Single Name="TypeNodeName" Type="string">xEin</Single>
+                          <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                            <Single Name="AttrFlags" Type="ulong">0</Single>
+                            <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                              <Entry>
+                                <Key>
+                                  <Single Type="string">Editor_TypeMatchVariable</Single>
+                                </Key>
+                                <Value>
+                                  <Single Type="string">true</Single>
+                                </Value>
+                              </Entry>
+                            </Dictionary>
+                            <Single Name="ConvDone" Type="bool">True</Single>
+                          </Single>
+                          <Single Name="TypeNodeId" Type="short">257</Single>
+                          <Single Name="TypeNodeIdLong" Type="long">2879165664</Single>
+                          <Null Name="LibraryId" />
+                          <Null Name="ElementId" />
+                          <Null Name="DisplayTextId" />
+                          <Null Name="DescriptionTextID" />
+                          <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                        </Single>
+                      </List>
+                      <Single Name="TypeNodeType" Type="{b12a9636-e818-4598-ae0d-fb6a2446102c}" Method="IArchivable">
+                        <Single Name="TypeClass" Type="{16f7aa24-038f-444e-9d81-b001bc091d35}">Userdef</Single>
+                        <Single Name="QualifiedName" Type="string">IVisualisation</Single>
+                        <Single Name="Name" Type="string">IVisualisation</Single>
+                      </Single>
+                      <Single Name="TypeNodeName" Type="string">[0]</Single>
+                      <Single Name="TypeNodeAttributes" Type="{c1464dbe-c10d-4717-be8f-63efe8638434}" Method="IArchivable">
+                        <Single Name="AttrFlags" Type="ulong">0</Single>
+                        <Dictionary Type="{02a85e84-ef2d-46fc-93f2-acb0bbff3eda}" Name="TypeNodeAttributesData">
+                          <Entry>
+                            <Key>
+                              <Single Type="string">ieccodeconversion_useexistinginterface</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string">_3S.CoDeSys.VisuGenerated.IVisualisationIEC</Single>
+                            </Value>
+                          </Entry>
+                          <Entry>
+                            <Key>
+                              <Single Type="string">''NORMAL__COMMENT</Single>
+                            </Key>
+                            <Value>
+                              <Single Type="string"> A visualization implements this interface. </Single>
+                            </Value>
+                          </Entry>
+                        </Dictionary>
+                        <Single Name="ConvDone" Type="bool">True</Single>
+                      </Single>
+                      <Single Name="TypeNodeId" Type="short">1</Single>
+                      <Single Name="TypeNodeIdLong" Type="long">2473092364</Single>
+                      <Null Name="LibraryId" />
+                      <Null Name="ElementId" />
+                      <Null Name="DisplayTextId" />
+                      <Null Name="DescriptionTextID" />
+                      <Single Name="DescriptionUseParent" Type="bool">False</Single>
+                    </Single>
+                  </Single>
+                  <Single Type="{c694e3a2-5c0b-4177-ab35-cb06bd5a6a02}" Method="IArchivable">
+                    <Single Name="Id" Type="long">2597686782</Single>
+                    <Single Name="Value" Type="bool">True</Single>
+                  </Single>
+                </List>
+              </Single>
+              <Single Name="VisualElementName" Type="string">Frame</Single>
+              <Single Name="VisualElementTypeName" Type="string">VisuFbFrame</Single>
+              <Single Name="VisualElementIsRectangle" Type="bool">True</Single>
+              <Single Name="VisualElementIdentifier" Type="string">GenElemInst_1</Single>
+              <Null Name="VisualElementOfflinePaintCommands" />
+              <Single Name="VisualElementFrameInformation" Type="{7fd6515d-f891-4717-b53f-b14197c6706c}" Method="IArchivable">
+                <List Name="ContainedGuids" Type="System.Collections.ArrayList" />
+                <List Name="ContainedVisualizations" Type="System.Collections.ArrayList" />
+                <Array Name="ContainedVisualizations33" Type="string">
+                  <Single Type="string">C_FrameTarget</Single>
+                </Array>
+              </Single>
+              <Dictionary Type="System.Collections.Hashtable" Name="VisualElementInputActions" />
+              <Single Name="VisualElementIdentification" Type="System.Guid">26b77a85-435a-499b-9371-909efa0f7805</Single>
+              <Single Name="VisualElementOwningObjectGuid" Type="System.Guid">11fe43f3-e137-46b6-862f-0e258469d5db</Single>
+              <Array Name="LMGuids" Type="System.Guid" />
+              <Dictionary Type="System.Collections.Hashtable" Name="SubElements" />
+              <Single Name="VisualElementId" Type="int">0</Single>
+              <List Name="UserManagementAccessRights" Type="System.Collections.ArrayList" />
+              <Single Name="AnimationDuration" Type="string">0</Single>
+              <Single Name="BringToForeground" Type="string"></Single>
+              <Single Name="ElementVersion" Type="byte">1</Single>
+              <Null Name="TabOrder" />
+            </Single>
+          </List>
+          <Single Name="BackgroundBitmapId" Type="string"></Single>
+          <Single Name="BackgroundColor" Type="int">16777215</Single>
+          <Single Name="Background" Type="{1038f12c-dd4b-4f96-87a3-a350fe8f3552}" Method="IArchivable">
+            <Null Name="BgGradient" />
+            <Null Name="BgNamedColor" />
+            <Single Name="BgBmpId" Type="string"></Single>
+            <Single Name="BgUseBmp" Type="bool">False</Single>
+            <Single Name="BgColor" Type="bool">False</Single>
+            <Single Name="BgUseColor" Type="int">16777215</Single>
+            <Single Name="BgUseGradient" Type="bool">False</Single>
+          </Single>
+          <Single Name="AllElementsHaveDynamicVisibility" Type="bool">False</Single>
+        </Single>
+        <Single Name="GeneratedLMMDescriptions" Type="{703465dc-4679-4ff2-bcc3-c57d0a204da3}" Method="IArchivable">
+          <Single Name="GeneratedVisuFbDescription" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
+              <Entry>
+                <Key>
+                  <Single Type="string">GetResult</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">b7eb802f-d2db-4eb0-8ba6-d2f356a42e9b</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">AreAllElementsHidden</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">9f941bec-4d14-468e-8f09-4b2eec57fea6</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">HasVisibilityAccessIntern</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">68cb9a4b-aa45-4057-9d37-3b93589beea0</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetElementName</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">6147c40b-e292-445b-8d95-066391e52194</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">IsAntialiasingInactive</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">110d15af-5239-4dd4-a8b8-c2b0c89e1e5b</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetStaticState</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">b505918d-bb8c-4143-b972-dbac419a8020</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">Paint</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">d5a7641e-dac2-4e4c-a5c0-87897e525059</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">HandleInput</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">187f3986-67a7-4f0f-ae22-402cc8914114</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetDialogInterfaceSize</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">13e00749-e028-4570-a016-00ada68d48be</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetUpdateRects</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">c73d73a0-90ac-437d-94e6-2118932504fb</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetResult</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">bcfef77b-8a94-4a4c-af99-31abb147ff8a</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetName</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">f012b6c6-c8ff-47e3-ba80-b866c76a4a07</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetContainerSize</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">145ae375-c884-48c3-8e30-869e32b3184c</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">Initialize</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">533d8775-03bb-4128-a066-874846d1d7d7</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetDialogInterface</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">611b371b-d621-4136-9d93-19776ba4feae</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetDialogInterface</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">3af47025-64d8-4f33-8876-b958817ac021</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetCallerNamespace</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">ba47ef58-348f-4b7e-a0cc-004f53373b36</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetClientData</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">3fa40a31-b466-472e-98b7-f4928701144c</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">HasInputAccess</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">86e456cb-57fb-43ce-aadd-d184317e423d</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetInstance</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">cf771af4-fb62-4b8b-9efb-a906fe311854</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">HasVisibilityAccess</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">290c8a91-b767-49e3-9800-d3dff5b17ae2</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ElementInfo</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">03ea5556-fa0d-4146-ac72-1eb61828168b</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">SetVisuFlagsInternal</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">3d7b540a-77f4-4e04-ae42-130494a0390f</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">Update</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">245b9748-0a46-46a2-a66f-cfab7674701c</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">HasInputAccessIntern</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">6abc30d4-7445-4ed2-b97f-c8b80676ce0c</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetLocalUsergroup</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">2e41889d-a30b-4a51-b340-0135db6db417</Single>
+                </Value>
+              </Entry>
+            </Dictionary>
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties">
+              <Entry>
+                <Key>
+                  <Single Type="string">__getVisu</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">24f7a7f7-b753-4b4f-8a7d-66da8b6c7754</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">__getContainer</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">b984df2f-a58c-46c0-b94b-be47d8d4737d</Single>
+                </Value>
+              </Entry>
+            </Dictionary>
+            <Single Name="FbName" Type="string">NotImportant</Single>
+            <Single Name="FbGuid" Type="System.Guid">11fe43f3-e137-46b6-862f-0e258469d5db</Single>
+          </Single>
+          <Single Name="GeneratedGlobalVisuVarsGuid" Type="System.Guid">9d39cfae-1cf7-41fa-9ffc-ffa257c6c1f8</Single>
+          <Single Name="GeneratedGlobalTheVisuVarlistGuid" Type="System.Guid">1b30214a-4862-4aa4-a9a6-0184b5794715</Single>
+          <Single Name="GeneratedGlobalVisuConstants" Type="System.Guid">058aca65-1a36-47ee-b329-d67879fe6fd0</Single>
+          <Dictionary Type="System.Collections.Hashtable" Name="GeneratedAllElementsEntries" />
+          <Single Name="VisuRegDesc" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
+              <Entry>
+                <Key>
+                  <Single Type="string">FB_Init</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">234f9988-0c8c-4fc3-a553-e6ae7d01a603</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">FB_Exit</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">547ea7d8-8f94-4ca4-a12f-822046845ea8</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">FB_Reinit</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">6b17306f-7980-4c69-850a-c21e410b6028</Single>
+                </Value>
+              </Entry>
+            </Dictionary>
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
+            <Single Name="FbName" Type="string">NotImportant</Single>
+            <Single Name="FbGuid" Type="System.Guid">17866aee-5fbd-4750-871b-132708e044b8</Single>
+          </Single>
+          <Single Name="VisuRegisterGvl" Type="System.Guid">173763ea-1133-4561-80b8-243fd5f892d0</Single>
+          <Null Name="SettingsPou" />
+          <Null Name="MemManPou" />
+          <Single Name="InputsPou" Type="{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}" Method="IArchivable">
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbMethods">
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteLooseCapture</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">88889163-52d3-4ccd-98c7-5814318b17bf</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseDblClick</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">985e7001-fce1-4e2b-8fa1-3a839b49fac0</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseDown</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">29797163-6328-46a1-bf10-2487a3a29be8</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseUp</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">a0fc6bfa-9e04-42a3-9a7c-40e61432a03d</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">GetElementInfo</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">c1f480dd-82f7-4568-b0d1-929f68aa7ae3</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">abstrGetDefaultCursor</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">a55ab48e-d775-48f9-ae4c-d0ceba643f7f</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteDialogClosed</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">63fc3824-45eb-4645-9d68-5607d6a5b11d</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteKeyUp</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">bae1e90f-7a0b-4376-a8dd-3a146a145077</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteKeyDown</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">6e11b072-8222-4aa2-9a2d-f45ea504752c</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseMove</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">8e3c34c7-aa5a-4f88-96d7-b9c9e033caa8</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">Initialize</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">4702daed-345d-45c2-9b5a-940590132f3f</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteValueChanged</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">392083c0-608b-4a61-8a6a-ff78da2db290</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseEnter</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">12d018e2-fc36-4550-a8a2-30a9d227af95</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseLeave</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">64efb2c4-b4c7-4d38-a327-80cdb31bc918</Single>
+                </Value>
+              </Entry>
+              <Entry>
+                <Key>
+                  <Single Type="string">ExecuteMouseClick</Single>
+                </Key>
+                <Value>
+                  <Single Type="System.Guid">e632cbaa-f093-4a5e-bf18-4212d32ae080</Single>
+                </Value>
+              </Entry>
+            </Dictionary>
+            <Dictionary Type="{7df88604-7ac5-4e36-91c4-55e4fdad3e68}" Name="FbProperties" />
+            <Single Name="FbName" Type="string">NotImportant</Single>
+            <Single Name="FbGuid" Type="System.Guid">284a7329-c1e6-4b54-a8d4-fe48fd0e3cf8</Single>
+          </Single>
+          <Single Name="DialogDut" Type="System.Guid">2a539971-89b2-453f-b1fe-503007100fad</Single>
+        </Single>
+        <Single Name="LastUsedIdForIdentifier" Type="int">1</Single>
+        <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+          <Single Name="TextBlobForSerialisation" Type="string">VAR_IN_OUT
+	
+END_VAR</Single>
+          <Null Name="LineInfoPersistence" />
+        </Single>
+        <Single Name="GvlCreated" Type="bool">False</Single>
+        <Null Name="LMEntry" />
+        <Single Name="ProfileCompatibilityId" Type="long">4140216668</Single>
+        <Single Name="LMVerMinor" Type="int">0</Single>
+        <Single Name="LMVerMajor" Type="int">1</Single>
+        <Single Name="Hotkeys" Type="{6b108d46-58af-4e41-a3f4-174d8f160cc4}" Method="IArchivable">
+          <Single Name="IdMin" Type="long">481037385728</Single>
+          <Single Name="IdMax" Type="long">549755813887</Single>
+          <Single Name="Id" Type="long">481037385728</Single>
+          <Single Name="IdMask" Type="long">549754765312</Single>
+          <Single Name="IdStep" Type="long">1048576</Single>
+          <List2 Name="Inputs" />
+        </Single>
+        <Single Name="VisuSizeManager" Type="{5f612b0e-b404-455f-8177-27864e9f5332}" Method="IArchivable">
+          <Dictionary2 Name="Size">
+            <Entry>
+              <Key>
+                <Single Type="int">0</Single>
+              </Key>
+              <Value>
+                <Single Type="{6ad3e88f-aee2-4766-a7ea-a8790037ef51}" Method="IArchivable">
+                  <Single Name="Width" Type="int">828</Single>
+                  <Single Name="Height" Type="int">365</Single>
+                </Single>
+              </Value>
+            </Entry>
+            <Entry>
+              <Key>
+                <Single Type="int">1</Single>
+              </Key>
+              <Value>
+                <Single Type="{6ad3e88f-aee2-4766-a7ea-a8790037ef51}" Method="IArchivable">
+                  <Single Name="Width" Type="int">828</Single>
+                  <Single Name="Height" Type="int">365</Single>
+                </Single>
+              </Value>
+            </Entry>
+            <Entry>
+              <Key>
+                <Single Type="int">2</Single>
+              </Key>
+              <Value>
+                <Single Type="{6ad3e88f-aee2-4766-a7ea-a8790037ef51}" Method="IArchivable">
+                  <Single Name="Width" Type="int">828</Single>
+                  <Single Name="Height" Type="int">365</Single>
+                </Single>
+              </Value>
+            </Entry>
+          </Dictionary2>
+          <Single Name="Version" Type="int">2</Single>
+        </Single>
+        <Null Name="FrameInterfaceDataModel" />
+      </Single>

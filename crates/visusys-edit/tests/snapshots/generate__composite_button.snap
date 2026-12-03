@@ -1,0 +1,11 @@
+---
+source: crates/visusys-edit/tests/generate.rs
+expression: "summarize(&d, &[g.clone()])"
+---
+VisuFbGroup 100,100 140x44
+  VisuFbElemSimple 0,0 140x44 shape=VISU_ST_ROUNDRECT
+  VisuFbElemImage 8,10 24x24
+  VisuFbLabel 38,0 98x44 text="Start"
+  VisuFbElemSimple 0,0 140x44 shape=VISU_ST_ROUNDRECT [m_pStateVariables..State.bInvisible = NOT (GVL.xRun)]
+  VisuFbElemSimple 0,0 140x44 shape=VISU_ST_ROUNDRECT [m_pStateVariables..State.bInvisible = NOT (NOT GVL.xRun)]
+  VisuFbElemInvisibleInput 0,0 140x44 [m_pStateVariables..State.bInputDeactivated = NOT GVL.xRun] [Tap variable = GVL.xRun]

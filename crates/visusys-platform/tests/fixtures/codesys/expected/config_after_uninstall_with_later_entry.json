@@ -1,0 +1,26 @@
+[
+    {
+        "Desc": "Another tool (slot 0)",
+        "Icon": "other-tool\\other-tool.ico",
+        "Name": "other-tool",
+        "Path": "other-tool\\other-tool.py"
+    },
+    {
+        "Desc": "Placeholder that keeps other Script Commands in place; VisuSYS was uninstalled",
+        "Icon": "VisuSYS.removed\\removed.ico",
+        "Name": "VisuSYS (removed)",
+        "Path": "VisuSYS.removed\\removed.py"
+    },
+    {
+        "Desc": "Placeholder that keeps other Script Commands in place; VisuSYS was uninstalled",
+        "Icon": "VisuSYS.removed\\removed.ico",
+        "Name": "VisuSYS (removed)",
+        "Path": "VisuSYS.removed\\removed.py"
+    },
+    {
+        "Desc": "Later tool",
+        "Icon": "later\\l.ico",
+        "Name": "later",
+        "Path": "later\\l.py"
+    }
+]

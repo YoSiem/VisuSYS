@@ -1,0 +1,15 @@
+---
+source: crates/visusys-edit/tests/generate.rs
+expression: "summarize(&d, &els)"
+---
+VisuFbLabel 32,100 80x24 text="Speed"
+VisuFbLabel 114,100 80x24 text="Temp"
+VisuFbLabel 0,126 30x24 text="1"
+VisuFbElemTextfield 32,126 80x24 text="%.0f" [m_pTextChanges..pVarText = GVL.aPumps[1].rSpeed]
+VisuFbElemTextfield 114,126 80x24 text="%.1f" [m_pTextChanges..pVarText = GVL.aPumps[1].rTemp] <OnMouseClick: write (VisuDialogs.Numpad)>
+VisuFbLabel 0,152 30x24 text="2"
+VisuFbElemTextfield 32,152 80x24 text="%.0f" [m_pTextChanges..pVarText = GVL.aPumps[2].rSpeed]
+VisuFbElemTextfield 114,152 80x24 text="%.1f" [m_pTextChanges..pVarText = GVL.aPumps[2].rTemp] <OnMouseClick: write (VisuDialogs.Numpad)>
+VisuFbLabel 0,178 30x24 text="3"
+VisuFbElemTextfield 32,178 80x24 text="%.0f" [m_pTextChanges..pVarText = GVL.aPumps[3].rSpeed]
+VisuFbElemTextfield 114,178 80x24 text="%.1f" [m_pTextChanges..pVarText = GVL.aPumps[3].rTemp] <OnMouseClick: write (VisuDialogs.Numpad)>

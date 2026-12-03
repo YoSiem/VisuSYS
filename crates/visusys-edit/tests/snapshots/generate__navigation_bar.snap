@@ -1,0 +1,12 @@
+---
+source: crates/visusys-edit/tests/generate.rs
+expression: "summarize(&d3, &els)"
+---
+VisuFbGroup 0,0 120x40
+  VisuFbElemSimple 0,0 120x40 shape=VISU_ST_ROUNDRECT
+  VisuFbLabel 4,0 112x40 text="Main"
+  VisuFbElemInvisibleInput 0,0 120x40 <OnMouseClick: change visu Main>
+VisuFbGroup 0,48 120x40
+  VisuFbElemSimple 0,0 120x40 shape=VISU_ST_ROUNDRECT
+  VisuFbLabel 4,0 112x40 text="Settings"
+  VisuFbElemInvisibleInput 0,0 120x40 <OnMouseClick: change visu Settings>

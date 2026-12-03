@@ -1,0 +1,7 @@
+---
+source: crates/visusys-edit/tests/find.rs
+expression: "rows.join(\"\\n\")"
+---
+GenElemInst_1 [m_pTextChanges..pVarText] PLC_PRG.fbPump1.rActual + PLC_PRG.fbPump10.rActual -> PLC_PRG.fbPump2.rActual + PLC_PRG.fbPump10.rActual
+GenElemInst_1 [m_pStateVariables..State.bInvisible] PLC_PRG.fbPump1.sTag = 'PLC_PRG.fbPump1' -> PLC_PRG.fbPump2.sTag = 'PLC_PRG.fbPump1'
+GenElemInst_2 [OnMouseClick › Toggle variable › variable] PLC_PRG.fbPump1.xEnable -> PLC_PRG.fbPump2.xEnable

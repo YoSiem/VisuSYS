@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc bafc2c1bf095435c3a28bb43dcbc7ce10805577fa4f548ab2ea7d9b638bc4bfd # shrinks to n = Object(Object { name: None, ty: "{--0-}", method: "A", fields: [Scalar(Scalar { name: None, ty: ".", value: double:274432119067330340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, extra_attrs: [], layout: Layout })], extra_attrs: [], layout: Layout })

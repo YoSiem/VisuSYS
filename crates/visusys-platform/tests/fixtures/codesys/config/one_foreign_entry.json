@@ -1,0 +1,8 @@
+[
+    {
+        "Desc": "Another tool (slot 0)",
+        "Icon": "other-tool\\other-tool.ico",
+        "Name": "other-tool",
+        "Path": "other-tool\\other-tool.py"
+    }
+]

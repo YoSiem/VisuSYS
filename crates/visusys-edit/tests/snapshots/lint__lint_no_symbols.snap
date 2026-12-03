@@ -1,0 +1,23 @@
+---
+source: crates/visusys-edit/tests/lint.rs
+expression: r.to_text()
+---
+warning text-placeholder-without-variable Main/GenElemInst_1 [Text]: Text "Temp %.1f" contains a placeholder but no text variable is set (write %% for a percent sign)
+warning text-variable-without-placeholder Main/GenElemInst_2 [Text]: Text variable `GVL.rTemp` is set but the text "Temp" has no placeholder, so its value is not shown
+warning format-invalid Main/GenElemInst_4 [Text]: only one placeholder per text is allowed in "%s %d"
+info toggle-placeholder-without-input Main/GenElemInst_5 [Colour variables › Toggle colour]: the colours follow <toggle/tap variable> but no Tap or Toggle input is configured, so the alarm colours never show
+info action-missing-field Main/GenElemInst_6 [OnMouseClick]: Execute ST code has no code
+error action-missing-field Main/GenElemInst_6 [OnMouseClick]: Write variable has no variable and the element has no text variable
+info numeric-input-without-limits Main/GenElemInst_6 [OnMouseClick]: numeric input without minimum and maximum
+error action-missing-field Main/GenElemInst_7 [OnMouseClick]: Change shown visualization has no target visualization
+warning element-off-page Main/GenElemInst_8: the element (2000,2000 50×50) lies outside the 1024×768 page
+info element-off-page Main/GenElemInst_9: the element (1000,100 50×50) extends beyond the 1024×768 page
+warning element-zero-size Main/GenElemInst_10: the element has size 0×30
+warning element-covered Main/GenElemInst_11: completely covered by GenElemInst_12, which is drawn later
+warning input-covered Main/GenElemInst_13: 38% of the input area is covered by GenElemInst_14 (Label); in the WebVisu clicks there do not reach this element
+error duplicate-element-name Main/Dup: the name "Dup" is already used by the element at z-index 14 (fix: Rename to Dup_2)
+info inconsistent-fonts Main/GenElemInst_19: the texts of this group use 2 fonts: Arial 20 px style 1 ×1, style Font-Standard ×1
+info literal-color-matches-style Main/GenElemInst_20 [m_StaticColors.NormalColors.dwFillColor]: literal colour 0xFFFFFFFF equals style colour "BasicElement-Fill-Color", which other Rectangle elements use for this property (fix: Use style colour "BasicElement-Fill-Color")
+info font-color-ignored Main/GenElemInst_21 [Text properties › Font]: the font names the style colour "Font-Default-Color", so its explicit colour 0xFFFF0000 is not used (fix: Use the explicit colour 0xFFFF0000)
+warning line-rectangle-members Main/GenElemInst_22 [m_StaticElementLook.iLineWidth]: line width 3 is ignored for lines; the effective width is 1 (fix: Use line width 3)
+error binding-syntax Main/GenElemInst_24 [m_pStateVariables..State.bInvisible]: expected an expression after '(' in `GVL.xRun AND (`

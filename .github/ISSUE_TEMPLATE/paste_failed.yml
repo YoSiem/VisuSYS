@@ -1,0 +1,97 @@
+name: Paste into CODESYS failed
+description: Elements copied in VisuSYS do not paste (or paste wrongly) into the CODESYS visualization editor, or the other way round.
+labels: [bug, clipboard]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Clipboard problems depend on the exact CODESYS build and visualization
+        profile, so the versions below are required. Use a throwaway project;
+        **never attach customer projects**.
+
+  - type: input
+    id: visusys-version
+    attributes:
+      label: VisuSYS version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: codesys-version
+    attributes:
+      label: CODESYS version (exact)
+      description: Help > About in CODESYS. VisuSYS supports 3.5.22.30 and newer.
+      placeholder: "3.5.22.30"
+    validations:
+      required: true
+
+  - type: input
+    id: visu-profile
+    attributes:
+      label: Visualization profile
+      description: Project > Project Settings > Visualization Profile.
+      placeholder: "CODESYS Visualization 4.10.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Direction
+      options:
+        - VisuSYS -> CODESYS
+        - CODESYS -> VisuSYS
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: elements
+    attributes:
+      label: Element types involved
+      placeholder: "Group with 2 Rectangles and a Button"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did CODESYS (or VisuSYS) do?
+      options:
+        - Paste is disabled / nothing happens
+        - Error message
+        - Pasted, but properties are wrong or missing
+        - CODESYS hangs or crashes
+        - Other (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Exact error message text (a screenshot is fine), and which properties are wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dumps
+    attributes:
+      label: Clipboard dumps
+      description: |
+        Please attach two zipped dumps made with `visusys-cli clipboard dump <folder>`:
+        1. right after **copying the same elements in CODESYS** (the reference), and
+        2. right after **copying them in VisuSYS** (the one that fails).
+        The dumps contain only clipboard data and a manifest.json. Check that
+        they contain no confidential names or variables.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The attachments come from a throwaway project and contain no customer data.
+          required: true

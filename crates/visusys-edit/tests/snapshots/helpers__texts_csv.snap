@@ -1,0 +1,9 @@
+---
+source: crates/visusys-edit/tests/helpers.rs
+expression: "csv.replace(\"\\r\\n\", \"⏎\\n\")"
+---
+page;element;member;text⏎
+Main;GenElemInst_1;text;"Pump; ""A"""⏎
+Main;GenElemInst_1;tooltip;"first line
+second"⏎
+Main;GenElemInst_2;text;Fan⏎

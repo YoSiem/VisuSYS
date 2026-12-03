@@ -1,0 +1,19 @@
+---
+source: crates/visusys-edit/tests/generate.rs
+expression: "summarize(&d, &fp.elements)"
+---
+VisuFbLabel 10,10 680x30 text="Pump 1"
+VisuFbLabel 10,46 180x30 text="Enable"
+VisuFbElemSimple 194,46 60x30 shape=VISU_ST_ROUNDRECT [Toggle variable = PLC_PRG.fbPump1.xEnable]
+VisuFbLabel 10,82 180x30 text="Setpoint"
+VisuFbElemTextfield 194,82 100x30 text="%.1f" [m_pTextChanges..pVarText = PLC_PRG.fbPump1.rSetpoint] <OnMouseClick: write (VisuDialogs.Numpad)>
+VisuFbLabel 298,82 40x30 text="%"
+VisuFbLabel 10,118 180x30 text="Tag"
+VisuFbElemTextfield 194,118 100x30 text="%s" [m_pTextChanges..pVarText = PLC_PRG.fbPump1.sTag] <OnMouseClick: write (Default)>
+VisuFbLabel 362,46 180x30 text="Running"
+VisuFbElemLamp 546,46 30x30 [m_pVariable..pVariable = PLC_PRG.fbPump1.xRunning]
+VisuFbLabel 362,82 180x30 text="Actual speed"
+VisuFbElemTextfield 546,82 100x30 text="%.1f" [m_pTextChanges..pVarText = PLC_PRG.fbPump1.rActual]
+VisuFbLabel 650,82 40x30 text="rpm"
+VisuFbLabel 362,118 180x30 text="State"
+VisuFbElemTextfield 546,118 100x30 text="%d" [m_pTextChanges..pVarText = PLC_PRG.fbPump1.iState]

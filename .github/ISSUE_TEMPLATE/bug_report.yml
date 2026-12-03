@@ -1,0 +1,89 @@
+name: Bug report
+description: VisuSYS crashes, shows something wrong, or loses data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not attach customer projects or
+        anything confidential**. Reduce the problem to a few elements in a
+        throwaway project. Paste into CODESYS failed? Use the
+        "Paste into CODESYS failed" template instead.
+
+  - type: input
+    id: visusys-version
+    attributes:
+      label: VisuSYS version
+      description: Help > About, or `visusys-cli --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: codesys-version
+    attributes:
+      label: CODESYS version
+      description: Help > About in CODESYS, e.g. 3.5.22.30. Write "none" if CODESYS is not involved.
+      placeholder: "3.5.22.30"
+    validations:
+      required: true
+
+  - type: input
+    id: visu-profile
+    attributes:
+      label: Visualization profile
+      description: Project > Project Settings > Visualization Profile, e.g. "CODESYS Visualization 4.10.0.0".
+      placeholder: "CODESYS Visualization 4.10.0.0"
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2, x64"
+
+  - type: input
+    id: elements
+    attributes:
+      label: Element types involved
+      description: For example Rectangle, Button, Frame, Group, Alarm table.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected, and what you saw instead.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. ...
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: clipboard-dump
+    attributes:
+      label: Clipboard dump (if copy/paste is involved)
+      description: |
+        Copy the affected elements in CODESYS (or VisuSYS), then run
+        `visusys-cli clipboard dump <folder>` and attach the folder as a zip.
+        It contains only the clipboard formats and a manifest.json. Check
+        that it holds no confidential names or variables before you attach it.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: "%LOCALAPPDATA%\\VisuSYS\\logs\\ (latest file). Remove user names and paths if you like."
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: The attachments contain no customer or confidential data.
+          required: true

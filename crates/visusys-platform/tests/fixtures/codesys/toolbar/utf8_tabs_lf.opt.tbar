@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-16"?>
+<Single xml:space="preserve" Type="{e803a5a5-ffef-4481-8a8c-18a2415e300c}" Method="IArchivable">
+	<List Name="Toolbars" Type="{5a0b8e34-8215-4978-a9ff-d487abec7488}">
+		<Single Type="{66f789cf-103c-4468-9061-8f9f2c328b4f}" Method="IArchivable">
+			<Single Name="Name" Type="string">Standard</Single>
+			<Single Name="Visible" Type="bool">True</Single>
+			<List Name="Items" Type="{3bc3f197-341f-431c-886e-6292b155bc7f}">
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">11111111-0000-4000-8000-000000000001</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMOTmV3IFByb2plY3QuLi4bQ3JlYXRlcyBhIG5ldyBlbXB0eSBwcm9qZWN0AAAAAA==</Single>
+				</Single>
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">11111111-0000-4000-8000-000000000002</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMPT3BlbiBQcm9qZWN0Li4uGU9wZW5zIGFuIGV4aXN0aW5nIHByb2plY3QAAAAA</Single>
+				</Single>
+				<Single Type="{e16c184c-db87-476b-8425-06ed4e6b0eec}" Method="IArchivable" />
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">11111111-0000-4000-8000-000000000003</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMEQ29weS9Db3BpZXMgdGhlIGN1cnJlbnQgc2VsZWN0aW9uIGludG8gdGhlIGNsaXBib2FyZAAAAAA=</Single>
+				</Single>
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">ea88ff69-1e93-446d-a4db-58718b3f507c</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMKb3RoZXItdG9vbCBBbm90aGVyIFNjcmlwdCBDb21tYW5kIGluIHNsb3QgMAAAAAA=</Single>
+				</Single>
+			</List>
+			<Single Name="Guid" Type="System.Guid">33333333-0000-4000-8000-000000000001</Single>
+		</Single>
+		<Single Type="{66f789cf-103c-4468-9061-8f9f2c328b4f}" Method="IArchivable">
+			<Single Name="Name" Type="string">Visualization</Single>
+			<Single Name="Visible" Type="bool">True</Single>
+			<List Name="Items" Type="{3bc3f197-341f-431c-886e-6292b155bc7f}">
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">22222222-0000-4000-8000-000000000001</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMKQWxpZ24gbGVmdBxBbGlnbnMgdGhlIHNlbGVjdGVkIGVsZW1lbnRzAAAAAA==</Single>
+				</Single>
+				<Single Type="{e16c184c-db87-476b-8425-06ed4e6b0eec}" Method="IArchivable" />
+				<Single Type="{d7c09fff-b12f-47d8-bd4f-3d60b8672b7f}" Method="IArchivable">
+					<Single Name="CommandGuid" Type="System.Guid">22222222-0000-4000-8000-000000000002</Single>
+					<Single Name="InfoCache" Type="string">AQAAAM5cJaMOQnJpbmcgdG8gZnJvbnQhQnJpbmdzIHRoZSBzZWxlY3Rpb24gdG8gdGhlIGZyb250AAAAAA==</Single>
+				</Single>
+			</List>
+			<Single Name="Guid" Type="System.Guid">33333333-0000-4000-8000-000000000002</Single>
+		</Single>
+	</List>
+	<List Name="ExcludedCommands" Type="{1653dcf1-116c-4f24-b7c8-43548233f9f0}">
+		<Single Type="System.Guid">44444444-0000-4000-8000-000000000001</Single>
+	</List>
+</Single>

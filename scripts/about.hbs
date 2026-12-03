@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisuSYS third-party licences</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1f23; --bg: #ffffff; --muted: #5b6270; --line: #d8dce3; --code: #f4f6f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e4e7ec; --bg: #16181c; --muted: #9aa3b2; --line: #2c3038; --code: #1e2126; }
+  }
+  body { font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0 auto; max-width: 60rem; padding: 2rem 1rem; }
+  h1 { font-size: 1.6rem; margin-top: 0; }
+  h2 { font-size: 1.2rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin-top: 2.5rem; }
+  p.intro, .used-by { color: var(--muted); }
+  ul.overview { columns: 2; padding-left: 1.2rem; }
+  ul.used-by { padding-left: 1.2rem; }
+  pre { background: var(--code); padding: 1rem; overflow-x: auto; white-space: pre-wrap; font-size: 12.5px; border-radius: 6px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Third-party licences</h1>
+<p class="intro">
+  VisuSYS is licensed under the MIT License (see <code>LICENSE</code>). The
+  binaries <code>visusys.exe</code> and <code>visusys-cli.exe</code> contain
+  the following third-party Rust crates. See <code>NOTICE.md</code> for
+  trademark, interoperability and further attribution notices.
+</p>
+
+<h2>Overview</h2>
+<ul class="overview">
+{{#each overview}}
+  <li><a href="#{{id}}">{{name}}</a> ({{count}})</li>
+{{/each}}
+</ul>
+
+{{#each licenses}}
+<h2 id="{{id}}">{{name}}</h2>
+<p class="used-by">Used by:</p>
+<ul class="used-by">
+{{#each used_by}}
+  <li><a href="{{#if crate.repository}}{{crate.repository}}{{else}}https://crates.io/crates/{{crate.name}}{{/if}}">{{crate.name}} {{crate.version}}</a></li>
+{{/each}}
+</ul>
+<pre>{{text}}</pre>
+{{/each}}
+</body>
+</html>

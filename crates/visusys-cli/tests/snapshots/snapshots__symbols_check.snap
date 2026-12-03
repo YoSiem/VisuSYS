@@ -1,0 +1,30 @@
+---
+source: crates/visusys-cli/tests/snapshots.rs
+expression: snap(&v)
+---
+{
+  "bindings_checked": 1,
+  "diagnostics": [
+    {
+      "element": "GenElemInst_1",
+      "expression": "PLC_PRG.xToggle",
+      "fix": null,
+      "level": "error",
+      "location": "OnMouseClick › Toggle variable › variable",
+      "message": "'PLC_PRG' has no member 'xToggle' in `PLC_PRG.xToggle`",
+      "page": "VisuTest",
+      "path": "0",
+      "rule": "binding-unknown-symbol"
+    }
+  ],
+  "errors": 1,
+  "file": "crates/visusys-archive/tests/fixtures/xml/visu_page.export",
+  "rules": [
+    "binding-syntax",
+    "binding-unknown-symbol",
+    "binding-type-mismatch",
+    "binding-not-writable"
+  ],
+  "symbols": "crates/visusys-cli/tests/fixtures/symbols.json",
+  "warnings": 0
+}

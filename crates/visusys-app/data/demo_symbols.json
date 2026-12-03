@@ -1,0 +1,24 @@
+{
+  "schema": "visusys.symbols/1",
+  "generator": { "name": "visusys-demo", "version": "1" },
+  "project": { "name": "AHU_Plant", "path": "C:\\Projects\\AHU_Plant\\AHU_Plant.project" },
+  "applications": [{
+    "name": "Application", "active": true,
+    "objects": [
+      { "guid": "d1", "kind": "dut", "name": "ST_Pump",
+        "declaration": "TYPE ST_Pump :\nSTRUCT\n  xRun : BOOL;          // Running\n  xFault : BOOL;        // Fault\n  rSpeed : REAL;        // Speed [%]\n  rSetpoint : REAL;     // Speed setpoint [%]\n  udiHours : UDINT;     // Operating hours [h]\n  sName : STRING(40);   // Name\nEND_STRUCT\nEND_TYPE" },
+      { "guid": "d2", "kind": "dut", "name": "E_Mode",
+        "declaration": "TYPE E_Mode :\n(\n  Off := 0,\n  Manual := 1,\n  Auto := 2\n);\nEND_TYPE" },
+      { "guid": "f1", "kind": "pou_fb", "name": "FB_Pump",
+        "declaration": "FUNCTION_BLOCK FB_Pump\nVAR_INPUT\n  xEnable : BOOL;       // Enable\n  rSetpoint : REAL;     // Speed setpoint [%]\n  eMode : E_Mode;       // Operating mode\nEND_VAR\nVAR_OUTPUT\n  xRun : BOOL;          // Running\n  xFault : BOOL;        // Fault\n  rSpeed : REAL;        // Actual speed [%]\n  rCurrent : REAL;      // Motor current [A]\nEND_VAR\nVAR_IN_OUT\nEND_VAR\nVAR\n  tonStart : TON;\nEND_VAR" },
+      { "guid": "f2", "kind": "pou_fb", "name": "FB_Damper",
+        "declaration": "FUNCTION_BLOCK FB_Damper\nVAR_INPUT\n  rPosition : REAL;     // Position setpoint [%]\nEND_VAR\nVAR_OUTPUT\n  rFeedback : REAL;     // Position feedback [%]\n  xOpen : BOOL;         // Open\n  xClosed : BOOL;       // Closed\nEND_VAR" },
+      { "guid": "g1", "kind": "gvl", "name": "GVL_Hvac",
+        "declaration": "VAR_GLOBAL\n  rSupplyTemp : REAL;          // Supply temperature [°C]\n  rExhaustTemp : REAL;         // Exhaust temperature [°C]\n  rOutsideTemp : REAL;         // Outside temperature [°C]\n  rSupplySetpoint : REAL := 21.0; // Supply setpoint [°C]\n  rFanSpeed : REAL;            // Fan speed [%]\n  xAlarm : BOOL;               // Collective alarm\n  xAck : BOOL;                 // Acknowledge\n  iMode : INT;                 // Mode\n  sStatus : STRING(80);        // Status text\n  aPumps : ARRAY[1..3] OF ST_Pump;\nEND_VAR\nVAR_GLOBAL CONSTANT\n  cMaxPumps : INT := 3;\nEND_VAR" },
+      { "guid": "p1", "kind": "pou_program", "name": "PLC_PRG",
+        "declaration": "PROGRAM PLC_PRG\nVAR\n  xStartPump : BOOL;     // Start command\n  xStopPump : BOOL;      // Stop command\n  xReset : BOOL;         // Reset faults\n  xPump : BOOL;          // Pump running\n  fbPump1 : FB_Pump;     // Supply pump\n  fbPump2 : FB_Pump;     // Return pump\n  fbPump3 : FB_Pump;     // Spare pump\n  fbDamper : FB_Damper;  // Outside air damper\n  eMode : E_Mode;\n  rValve : REAL;         // Heating valve [%]\nEND_VAR" },
+      { "guid": "v1", "kind": "visu", "name": "Faceplate_Pump",
+        "declaration": "VAR_IN_OUT\n  fbPump : FB_Pump;\nEND_VAR" }
+    ]
+  }]
+}

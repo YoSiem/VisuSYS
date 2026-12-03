@@ -1,0 +1,23 @@
+* text=auto eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.yml text eol=lf
+*.hbs text eol=lf
+*.svg text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# CODESYS files are CRLF / byte-exact fixtures: never normalise
+*.export -text
+*.bin -text
+*.tbar -text
+tests/fixtures/** -text
+**/tests/fixtures/** -text
+*.png binary
+*.ico binary
+*.gz binary
+*.zip binary
+*.dll binary
+*.exe binary

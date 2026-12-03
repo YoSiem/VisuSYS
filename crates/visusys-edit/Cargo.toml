@@ -1,0 +1,34 @@
+[package]
+name = "visusys-edit"
+description = "Editing tools of VisuSYS: arrange, snapping, smart duplication, find & replace, binding lint, generators (faceplates, composite buttons), responsive and style helpers — pure, UI-independent plans over the visusys-model document"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+keywords = ["codesys", "plc", "visualization", "hmi", "editor"]
+categories = ["graphics"]
+
+[dependencies]
+visusys-model.workspace = true
+visusys-schema.workspace = true
+visusys-symbols.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+regex = "1.13"
+
+[dev-dependencies]
+proptest.workspace = true
+insta.workspace = true
+criterion.workspace = true
+pretty_assertions.workspace = true
+
+[[bench]]
+name = "edit"
+harness = false
+
+[lints]
+workspace = true

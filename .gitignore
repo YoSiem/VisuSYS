@@ -1,0 +1,35 @@
+# Build output
+/target/
+/target-*/
+**/*.rs.bk
+*.pdb
+/dist/
+/THIRD_PARTY_LICENSES.html
+
+# Editors and OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Snapshot / golden test output (review, then accept or delete)
+*.snap.new
+*.pending-snap
+*.new.png
+*.diff.png
+*.old.png
+
+# Python
+__pycache__/
+*.pyc
+
+# Private test data: keep corpora OUTSIDE the repository and point
+# VISUSYS_CORPUS at them. These folders are ignored as a safety net only.
+/corpus/
+/local/
+/clipboard-dumps/
+
+# Secrets
+.env
+*.pfx

@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+# Never run two releases of the same tag at once; never cancel a release.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  release:
+    name: Build and publish ${{ github.ref_name }}
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: write # create the GitHub Release and upload assets
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release
+          save-if: false
+
+      - name: Install cargo-about
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: ./scripts/release-notes.ps1 -Version '${{ github.ref_name }}' -OutFile dist/RELEASE_NOTES.md
+
+      # Builds visusys-app and visusys-cli (--release --locked), generates
+      # THIRD_PARTY_LICENSES.html and writes the zip plus SHA-256 files to dist/.
+      # The tag must match [workspace.package].version in Cargo.toml.
+      - name: Build and package
+        shell: pwsh
+        run: ./scripts/package.ps1 -Version '${{ github.ref_name }}' -Target x86_64-pc-windows-msvc -Build -RequireLicenses -OutDir dist
+
+      # No code signing yet: see docs/development.md ("Releases" / SmartScreen).
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: VisuSYS ${{ github.ref_name }}
+          body_path: dist/RELEASE_NOTES.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
+          files: |
+            dist/VisuSYS-*-windows-x64.zip
+            dist/VisuSYS-*-windows-x64.zip.sha256
+            dist/SHA256SUMS.txt
+
+      # Future: publish to winget once releases are signed and stable.
+      # wingetcreate needs a classic PAT with public_repo scope for the fork
+      # of microsoft/winget-pkgs (store it as the WINGET_TOKEN secret).
+      #
+      # - name: Submit to winget
+      #   if: ${{ !contains(github.ref_name, '-') }}
+      #   shell: pwsh
+      #   env:
+      #     WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+      #   run: |
+      #     $v = '${{ github.ref_name }}'.TrimStart('v')
+      #     $url = "https://github.com/${{ github.repository }}/releases/download/v$v/VisuSYS-$v-windows-x64.zip"
+      #     Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+      #     ./wingetcreate.exe update YoSiem.VisuSYS --version $v --urls $url --submit --token $env:WINGET_TOKEN

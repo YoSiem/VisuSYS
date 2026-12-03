@@ -1,0 +1,30 @@
+[package]
+name = "visusys-symbols"
+description = "CODESYS 3.5 ST declaration parser, symbol model, resolver, completion index and binding-expression analysis for VisuSYS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+nucleo-matcher.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "complete"
+harness = false

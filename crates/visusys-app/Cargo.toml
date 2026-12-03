@@ -1,0 +1,75 @@
+[package]
+name = "visusys-app"
+description = "VisuSYS desktop application: fast visualization editor for CODESYS 3.5 (egui/eframe shell, canvas, toolbox, properties, CODESYS clipboard)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords = ["codesys", "plc", "visualization", "hmi", "editor"]
+categories = ["gui"]
+build = "build.rs"
+# Depends on visusys-platform / visusys-assets (publish = false).
+publish = false
+
+[[bin]]
+name = "visusys"
+path = "src/main.rs"
+
+[lib]
+name = "visusys_app"
+path = "src/lib.rs"
+
+[features]
+default = ["gdi-render"]
+# Canvas through the GDI+ page renderer of `visusys-render` (CODESYS-faithful).
+# Without it the canvas uses the built-in preview backend (`canvas::backend::SimpleBackend`).
+gdi-render = ["dep:visusys-render"]
+
+[dependencies]
+visusys-archive.workspace = true
+visusys-schema.workspace = true
+visusys-model.workspace = true
+visusys-platform.workspace = true
+visusys-render = { workspace = true, optional = true }
+visusys-assets.workspace = true
+visusys-edit.workspace = true
+visusys-symbols.workspace = true
+
+# GUI. `clipboard` and `links` are additive on top of the workspace feature set
+# (text fields need the OS clipboard; Help links open the browser).
+eframe = { workspace = true, features = ["clipboard", "links"] }
+egui.workspace = true
+egui_extras.workspace = true
+egui_dock.workspace = true
+# Enables the DX12 backend of wgpu for the renderer fallback (WARP on GPU-less machines).
+wgpu.workspace = true
+rfd.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+ron.workspace = true
+toml.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+directories.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+fontdb.workspace = true
+image.workspace = true
+# Not in [workspace.dependencies]; already in the graph through eframe/winit.
+raw-window-handle = "0.6.2"
+
+[build-dependencies]
+winresource.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+tempfile.workspace = true
+image.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,61 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: "deps"
+    groups:
+      # Everything that is not ignored below arrives as one weekly PR.
+      cargo-minor-and-patch:
+        update-types: [minor, patch]
+      cargo-major:
+        update-types: [major]
+    ignore:
+      # The GUI is pinned to the egui 0.37 family (egui, eframe, egui_extras,
+      # egui_kittest) together with egui_dock 0.22, egui_ltreeview and
+      # egui_table, which have to support the same egui release. egui 0.x
+      # minor releases are breaking, and the dock/tree/table crates lag behind
+      # each new egui by weeks. Upgrade the whole family by hand in one PR
+      # (see docs/development.md, "Upgrading egui"); patch releases still
+      # come through.
+      - dependency-name: "egui"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "eframe"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui_extras"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui_kittest"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui_dock"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui_ltreeview"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui_table"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui-wgpu"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "egui-winit"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # wgpu is tied to the egui release (egui-wgpu re-exports it).
+      - dependency-name: "wgpu"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # windows 0.62 -> 0.101 is a planned, separate migration.
+      - dependency-name: "windows"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [dependencies]
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]

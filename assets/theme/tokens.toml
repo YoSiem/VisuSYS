@@ -1,0 +1,520 @@
+# VisuSYS design tokens - single source of truth for both themes.
+#
+# Consumed by `visusys-assets` (typed: `visusys_assets::theme::{Tokens, Theme}`),
+# explained in docs/design/design-system.md. All lengths are logical pixels
+# (egui points) at 100 % scaling. Colours are sRGB "#RRGGBB" or "#RRGGBBAA"
+# (straight alpha). Every key listed here must exist in the Rust structs and vice
+# versa (`deny_unknown_fields`), so the file and the API cannot drift apart.
+
+[meta]
+name = "VisuSYS"
+schema = 1
+default_theme = "light"   # CODESYS-like light IDE is the default; dark is an option
+
+# ---------------------------------------------------------------------------
+# Shared scales (theme-independent)
+# ---------------------------------------------------------------------------
+
+# 4 px base. Use only these values for padding / gaps / margins.
+[space]
+x0_5 = 2     # icon-to-badge, tight chip padding
+x1 = 4       # icon-to-label gap, property-grid cell padding
+x2 = 8       # control padding, gaps inside toolbars
+x3 = 12      # panel padding, group gap
+x4 = 16      # dialog content gap, empty-state stack gap
+x5 = 20
+x6 = 24      # dialog padding
+x8 = 32      # section gap in dialogs
+x10 = 40
+
+[radius]
+none = 0
+xs = 2       # canvas handles, chips inside a property row
+sm = 3       # property editors, tool buttons, menu items, toolbox category buttons
+md = 4       # buttons, inputs, toolbox tiles
+lg = 6       # menus, popovers, dialogs, toasts
+pill = 999   # status dots only (no pill chips in the IDE look)
+
+[size]
+# Window chrome - designed for 1920 x 1080 at 100 % (primary target), usable at 1280 x 800.
+menubar = 24
+toolbar = 30            # one toolbar row; the shell has two rows like CODESYS
+tool_button = 24        # square icon button (16 px icon)
+statusbar = 24
+tab_strip = 26          # document tabs and dock tab strips
+panel_header = 24       # dock title bar ("Visualization Toolbox", "Properties")
+splitter = 4            # hit area of dock splitters (1 px visible divider)
+ruler = 18              # optional (off by default, CODESYS has none)
+# Controls
+control_compact = 20    # editors inside a property-grid row
+control = 24            # default control height in panels/toolbars
+control_large = 28      # dialog buttons, primary actions
+property_row = 22       # 150 rows -> 3300 px, ~30 visible rows in the properties dock at 1080
+property_label_min = 96
+property_label_default = 150
+tree_row = 20           # project tree, variables, messages
+toolbox_tile_w = 152    # two columns in a 320 px dock
+toolbox_tile_h = 56
+toolbox_row = 24        # list mode
+button_min_w = 76
+scrollbar = 10
+# Canvas overlay (screen pixels, independent of zoom)
+handle = 7              # square resize handle (odd -> centred on a pixel)
+handle_hit = 13         # hit area of a handle
+rotate_zone = 14        # rotation hit band outside the corner handles
+snap_threshold = 6
+selection_stroke = 1
+key_object_stroke = 2
+focus_ring = 2
+
+[icon]
+xs = 12     # inline in property rows (binding/reset affordances), tree twisties
+sm = 16     # toolbars, menus, trees, tabs, status bar, property grid
+md = 20     # hero buttons, dialog headers
+lg = 24     # toolbox list mode, toolbox tiles at small zoom
+xl = 32     # toolbox tiles (default zoom), dialog illustrations
+xxl = 48    # empty states
+stroke_px = 2.0          # on the 24 px design grid
+
+[font]
+ui = ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "sans-serif"]
+display = ["Segoe UI Variable Display", "Segoe UI", "Inter", "Noto Sans", "sans-serif"]
+mono = ["Cascadia Mono", "Consolas", "JetBrains Mono", "DejaVu Sans Mono", "monospace"]
+
+# size / line height in px, weight as CSS weight (400 regular, 600 semibold)
+[text.caption]
+family = "ui"
+size = 11
+line_height = 14
+weight = 400
+[text.body]
+family = "ui"
+size = 12
+line_height = 16
+weight = 400
+[text.body_strong]
+family = "ui"
+size = 12
+line_height = 16
+weight = 600
+[text.ui]
+family = "ui"
+size = 13
+line_height = 18
+weight = 400
+[text.subtitle]
+family = "ui"
+size = 15
+line_height = 20
+weight = 600
+[text.title]
+family = "display"
+size = 18
+line_height = 24
+weight = 600
+[text.display]
+family = "display"
+size = 28
+line_height = 36
+weight = 600
+[text.mono]
+family = "mono"
+size = 12
+line_height = 16
+weight = 400
+[text.mono_small]
+family = "mono"
+size = 11
+line_height = 14
+weight = 400
+
+[motion]
+instant_ms = 0
+fast_ms = 90           # hover / press colour changes
+normal_ms = 150        # popovers, panel collapse, toggle knob
+slow_ms = 220          # dialogs, toasts in/out
+toast_ms = 4000        # auto-dismiss for info/success toasts (errors stay)
+toast_action_ms = 8000 # toasts that carry an action button
+tooltip_delay_ms = 450
+easing = "cubic-bezier(0.2, 0, 0, 1)"   # ease-out; reduce-motion -> all durations 0
+
+# ---------------------------------------------------------------------------
+# Dark theme (option)
+# ---------------------------------------------------------------------------
+[themes.dark.surface]
+backdrop = "#0F1115"       # canvas surround (behind the page)
+chrome = "#16181D"         # menu bar, toolbar, status bar, tab strips
+panel = "#1B1E24"          # dock panel bodies
+raised = "#23272F"         # controls, property value cells, tiles
+raised_hover = "#2A2F38"
+raised_active = "#323844"  # pressed / toggled-on tool buttons
+overlay = "#262A33"        # menus, popovers, tooltips, dialogs, toasts
+scrim = "#05070ACC"        # modal backdrop
+
+[themes.dark.text]
+primary = "#E6E9EF"
+secondary = "#A3ABBA"
+tertiary = "#8A93A3"       # captions, ruler numbers, placeholders (still AA)
+disabled = "#5A6273"       # WCAG-exempt (inactive controls)
+on_accent = "#FFFFFF"
+accent = "#7AA7FF"         # links, selected tree rows, active tab label
+
+[themes.dark.border]
+subtle = "#262A32"         # dividers, panel edges
+default = "#353B47"        # control outlines at rest
+strong = "#4A5263"         # hover outlines, scrollbar thumb
+focus = "#5B94FF"
+
+[themes.dark.accent]
+base = "#2766E8"
+hover = "#2F6FED"
+active = "#1F56CC"
+subtle = "#3D7BFF29"       # selected rows, active tool background
+subtle_hover = "#3D7BFF3D"
+text = "#7AA7FF"
+
+[themes.dark.semantic]
+success = "#3FB950"
+success_subtle = "#3FB95024"
+warning = "#D29922"
+warning_subtle = "#D2992224"
+error = "#FF6A61"
+error_subtle = "#FF6A6124"
+info = "#58A6FF"
+info_subtle = "#58A6FF24"
+
+[themes.dark.binding]      # property bound to a PLC variable
+base = "#B392F0"
+subtle = "#B392F029"
+text = "#C9B2FF"
+
+[themes.dark.style_token]  # property taken from a named CODESYS style entry
+base = "#3CCBBE"
+subtle = "#3CCBBE24"
+text = "#5ED9CE"
+
+[themes.dark.focus]
+ring = "#5B94FF4D"         # 2 px outer glow around the focus border
+
+[themes.dark.canvas]
+selection = "#3D7BFF"      # selection bounds, handle stroke, hover outline
+hover = "#3D7BFFB3"
+guide = "#0097A7"          # user guides dragged from the rulers
+snap = "#E5195F"           # smart guides / snap lines / distance pills
+snap_text = "#FFFFFF"
+halo_light = "#FFFFFFD9"   # two-tone technique: light halo under every overlay line
+halo_dark = "#00000099"    # ... and a dark halo outside it
+handle_fill = "#1B1F24"
+marquee_fill = "#3D7BFF1A"
+marquee_dash_a = "#FFFFFF"
+marquee_dash_b = "#000000CC"
+grid_minor = "#8080802E"
+grid_major = "#80808052"
+page_shadow = "#00000073"
+ruler_bg = "#16181D"
+ruler_tick = "#5A6273"
+ruler_text = "#8A93A3"
+ruler_marker = "#3D7BFF"
+
+[themes.dark.shadow.popover]
+offset_y = 4
+blur = 16
+spread = 0
+color = "#00000073"
+[themes.dark.shadow.dialog]
+offset_y = 16
+blur = 48
+spread = 0
+color = "#0000008C"
+[themes.dark.shadow.toast]
+offset_y = 8
+blur = 24
+spread = 0
+color = "#00000080"
+
+# ---------------------------------------------------------------------------
+# Light theme (default)
+# ---------------------------------------------------------------------------
+[themes.light.surface]
+backdrop = "#E9ECF0"       # editor area around the visualization page
+chrome = "#F3F4F6"         # menu bar, toolbars, status bar, dock title bars, tab strips
+panel = "#FFFFFF"          # tree, property grid, toolbox, messages (white like CODESYS)
+raised = "#FFFFFF"         # input fields (with border.default)
+raised_hover = "#E8F0FD"   # hover on rows, buttons, tiles (light blue, Windows-like)
+raised_active = "#D3E2FB"  # pressed / toggled-on tool buttons
+overlay = "#FFFFFF"        # menus, popovers, tooltips, dialogs, toasts
+scrim = "#0F172A59"
+
+[themes.light.text]
+primary = "#1B1F24"
+secondary = "#4B5563"
+tertiary = "#5F6773"
+disabled = "#A1A8B3"
+on_accent = "#FFFFFF"
+accent = "#1C55C8"
+
+[themes.light.border]
+subtle = "#E1E4E8"         # dividers, grid lines in tables and the property grid
+default = "#C5CBD3"        # input outlines, dock frames
+strong = "#98A1AE"         # hover outlines
+focus = "#1F5FD8"
+
+[themes.light.accent]
+base = "#1F5FD8"           # VisuSYS blue (CODESYS uses red in this role)
+hover = "#1A52BE"
+active = "#15449E"
+subtle = "#1F5FD81F"       # selected rows, toggled tools
+subtle_hover = "#1F5FD82E"
+text = "#1C55C8"
+
+[themes.light.semantic]
+success = "#166F30"
+success_subtle = "#166F301A"
+warning = "#8A5C00"
+warning_subtle = "#D299221F"
+error = "#BB1F2A"
+error_subtle = "#BB1F2A1A"
+info = "#0860C8"
+info_subtle = "#0860C81A"
+
+[themes.light.binding]
+base = "#7C3AED"
+subtle = "#7C3AED1A"
+text = "#6D28D9"
+
+[themes.light.style_token]
+base = "#0F766E"
+subtle = "#0F766E1A"
+text = "#0B6159"
+
+[themes.light.focus]
+ring = "#1F5FD840"
+
+[themes.light.canvas]
+selection = "#1F5FD8"      # primary (key) selection handles, hover outline
+hover = "#1F5FD8B3"
+guide = "#0097A7"          # user guides (optional rulers)
+snap = "#E5195F"           # smart guides / distance pills
+snap_text = "#FFFFFF"
+halo_light = "#FFFFFFD9"   # two-tone technique: light halo under every overlay line
+halo_dark = "#00000099"    # ... and a dark halo outside it
+handle_fill = "#1B1F24"    # secondary selection handles (CODESYS: dark squares), white rim
+marquee_fill = "#1F5FD81A"
+marquee_dash_a = "#FFFFFF" # selection outline / marquee: dotted two-tone line
+marquee_dash_b = "#000000CC"
+grid_minor = "#8080802E"
+grid_major = "#80808052"
+page_shadow = "#0F172A33"
+ruler_bg = "#F3F4F6"
+ruler_tick = "#98A1AE"
+ruler_text = "#5F6773"
+ruler_marker = "#1F5FD8"
+
+[themes.light.shadow.popover]
+offset_y = 4
+blur = 16
+spread = 0
+color = "#1018281F"
+[themes.light.shadow.dialog]
+offset_y = 16
+blur = 48
+spread = 0
+color = "#1018282E"
+[themes.light.shadow.toast]
+offset_y = 8
+blur = 24
+spread = 0
+color = "#10182829"
+
+# ---------------------------------------------------------------------------
+# Contrast contract (checked by `cargo test -p visusys-assets`, both themes).
+# fg/bg are token paths inside a theme. A translucent bg is composited over
+# `over` (default: surface.panel); a translucent fg over the composited bg.
+# kind: "text" (min 4.5, WCAG 1.4.3 AA) or "ui" (min 3.0, WCAG 1.4.11:
+# icons, focus indicators, large text).
+# ---------------------------------------------------------------------------
+[[contrast]]
+fg = "text.primary"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.chrome"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.raised"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.raised_hover"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.raised_active"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.overlay"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "surface.backdrop"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "accent.subtle"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "accent.subtle_hover"
+kind = "text"
+[[contrast]]
+fg = "text.secondary"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "text.secondary"
+bg = "surface.chrome"
+kind = "text"
+[[contrast]]
+fg = "text.secondary"
+bg = "surface.raised"
+kind = "text"
+[[contrast]]
+fg = "text.secondary"
+bg = "surface.overlay"
+kind = "text"
+[[contrast]]
+fg = "text.tertiary"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "text.tertiary"
+bg = "surface.chrome"
+kind = "text"
+[[contrast]]
+fg = "text.tertiary"
+bg = "surface.raised"
+kind = "text"
+[[contrast]]
+fg = "text.accent"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "text.accent"
+bg = "accent.subtle"
+kind = "text"
+[[contrast]]
+fg = "text.on_accent"
+bg = "accent.base"
+kind = "text"
+[[contrast]]
+fg = "text.on_accent"
+bg = "accent.hover"
+kind = "text"
+[[contrast]]
+fg = "text.on_accent"
+bg = "accent.active"
+kind = "text"
+[[contrast]]
+fg = "semantic.success"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "semantic.warning"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "semantic.error"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "semantic.info"
+bg = "surface.panel"
+kind = "text"
+[[contrast]]
+fg = "semantic.success"
+bg = "semantic.success_subtle"
+kind = "text"
+[[contrast]]
+fg = "semantic.warning"
+bg = "semantic.warning_subtle"
+kind = "text"
+[[contrast]]
+fg = "semantic.error"
+bg = "semantic.error_subtle"
+kind = "text"
+[[contrast]]
+fg = "semantic.info"
+bg = "semantic.info_subtle"
+kind = "text"
+[[contrast]]
+fg = "text.primary"
+bg = "semantic.error_subtle"
+kind = "text"
+[[contrast]]
+fg = "semantic.error"
+bg = "surface.overlay"
+kind = "text"
+[[contrast]]
+fg = "semantic.success"
+bg = "surface.overlay"
+kind = "text"
+[[contrast]]
+fg = "binding.text"
+bg = "surface.raised"
+kind = "text"
+[[contrast]]
+fg = "binding.text"
+bg = "binding.subtle"
+kind = "text"
+[[contrast]]
+fg = "style_token.text"
+bg = "surface.raised"
+kind = "text"
+[[contrast]]
+fg = "style_token.text"
+bg = "style_token.subtle"
+kind = "text"
+[[contrast]]
+fg = "canvas.snap_text"
+bg = "canvas.snap"
+kind = "text"
+[[contrast]]
+fg = "canvas.ruler_text"
+bg = "canvas.ruler_bg"
+kind = "text"
+[[contrast]]
+fg = "border.focus"
+bg = "surface.panel"
+kind = "ui"
+[[contrast]]
+fg = "border.focus"
+bg = "surface.raised"
+kind = "ui"
+[[contrast]]
+fg = "text.secondary"
+bg = "surface.raised_active"
+kind = "ui"
+[[contrast]]
+fg = "accent.base"
+bg = "surface.panel"
+kind = "ui"
+[[contrast]]
+fg = "binding.base"
+bg = "surface.raised"
+kind = "ui"
+[[contrast]]
+fg = "style_token.base"
+bg = "surface.raised"
+kind = "ui"
+
+# Page colours the canvas overlay must stay visible on (two-tone technique,
+# checked by the tests: best of core / light halo / dark halo >= 3:1).
+[canvas_check]
+pages = [
+  "#FFFFFF", "#000000", "#808080", "#C0C0C0", "#F0F0F0", "#333333",
+  "#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#00FFFF", "#FF00FF",
+  "#1F5FD8", "#3D7BFF", "#E5195F", "#0097A7", "#FFA500", "#008000", "#000080",
+]
